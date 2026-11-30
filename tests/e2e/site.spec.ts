@@ -91,6 +91,8 @@ test("todos los enlaces internos responden 200", async ({ page, request }) => {
 });
 
 test("sin desbordamiento horizontal de 320 a 1440 px", async ({ page }) => {
+  // 20 visitas recorriendo cada página entera: con 30 s va justa y falla por tiempo al correr en paralelo.
+  test.setTimeout(90_000);
   const issues: string[] = [];
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
