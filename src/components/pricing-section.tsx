@@ -36,6 +36,7 @@ export function PricingSection() {
       id="precios"
       theme="night"
       sheet
+      align="center"
       title="Precios claros"
       intro="Tres planes para tu web y tres para mantenerla en marcha. Sin sorpresas: el precio final con IVA, a la vista."
     >
@@ -43,7 +44,7 @@ export function PricingSection() {
         ref={groupRef}
         role="group"
         aria-label="Tipo de servicio"
-        className="relative mb-12 flex w-full rounded-full bg-night-2 p-1.5 ring-1 ring-white/10 sm:inline-flex sm:w-auto"
+        className="relative mx-auto mb-12 flex w-full rounded-full bg-night-2 p-1.5 ring-1 ring-white/10 sm:w-fit"
       >
         <span aria-hidden="true" className="slider-pill bg-lime [--pill-y:0.375rem] [--pill-h:calc(100%-0.75rem)]" />
         {pricing.groups.map((g) => {

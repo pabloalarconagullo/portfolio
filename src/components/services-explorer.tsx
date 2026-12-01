@@ -113,6 +113,16 @@ export function ServicesExplorer({ services }: { services: ServiceView[] }) {
 function ServiceDetail({ service, compact = false }: { service: ServiceView; compact?: boolean }) {
   return (
     <div className="flex flex-col gap-8">
+      {!compact && service.image && (
+        <div aria-hidden="true" className="-mx-8 -mt-8 overflow-hidden rounded-t-[1.75rem] bg-night px-8 pt-8 xl:-mx-12 xl:-mt-12 xl:px-12 xl:pt-10">
+          <Image
+            src={service.image.src}
+            alt=""
+            sizes="36rem"
+            className="-mb-[18%] aspect-[16/10] w-full rounded-t-lg object-cover object-top shadow-[0_-10px_40px_-10px_rgb(0_0_0/0.5)]"
+          />
+        </div>
+      )}
       <p className={`${compact ? "text-[1.2rem]" : "text-[clamp(1.4rem,1.1rem+0.8vw,1.9rem)]"} font-semibold leading-[1.25] tracking-[-0.02em]`}>
         {service.problem}
       </p>
@@ -141,8 +151,8 @@ function ServiceDetail({ service, compact = false }: { service: ServiceView; com
       </div>
 
       {service.examples.length > 0 && (
-        <div className="grid items-center gap-5 border-t border-line pt-6 sm:grid-cols-[auto_minmax(0,1fr)]">
-          {service.image && (
+        <div className={`grid items-center gap-5 border-t border-line pt-6 ${compact ? "sm:grid-cols-[auto_minmax(0,1fr)]" : ""}`}>
+          {compact && service.image && (
             <div aria-hidden="true">
               <Image
                 src={service.image.src}

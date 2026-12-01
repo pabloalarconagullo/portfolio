@@ -77,6 +77,7 @@ export function SiteHeader({ name }: { name: string | null }) {
     <header
       data-hidden={hidden && !open ? "" : undefined}
       className="site-header fixed inset-x-0 top-0 z-50 text-white"
+      style={{ viewTransitionName: "site-header" }}
     >
       <a
         href="#contenido"

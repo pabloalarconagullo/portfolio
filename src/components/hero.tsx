@@ -26,7 +26,7 @@ export function Hero() {
 
   return (
     <HeroStage>
-      <div className="shell grid gap-14 pb-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+3.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:pb-8">
+      <div className="shell relative z-10 grid gap-14 pb-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+3.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:pb-8">
         <div>
           <p className="hero-fade t-label flex items-center gap-3 text-fg" style={{ ["--d" as string]: "100ms" }}>
             <span aria-hidden="true" className="status-dot shrink-0" />
@@ -96,7 +96,7 @@ export function Hero() {
       </div>
 
       {site.name && (
-        <div aria-hidden="true" className="overflow-hidden pb-[1.5vw]">
+        <div aria-hidden="true" className="relative z-0 overflow-hidden pb-[1.5vw] lg:-mt-[1.5vw]">
           <p className="hero-rise t-mega text-center text-[22vw] md:text-[11.4vw]" style={{ ["--d" as string]: "150ms" }}>
             {site.name.split(" ").map((word, i) => (
               <span key={word} className="block md:inline">

@@ -1,9 +1,10 @@
 import type { ReactNode } from "react";
+import { PageTransition } from "@/components/page-transition";
 
 /** Plantilla de las páginas legales. */
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <>
+    <PageTransition>
       <header className="theme-night pb-24 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+4.5rem)]">
         <div className="shell">
           <h1 className="t-h2">{title}</h1>
@@ -19,6 +20,6 @@ export function LegalPage({ title, children }: { title: string; children: ReactN
           </p>
         </div>
       </div>
-    </>
+    </PageTransition>
   );
 }

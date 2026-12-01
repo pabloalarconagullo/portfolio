@@ -7,6 +7,7 @@ import { AboutSection } from "@/components/about-section";
 import { ContactBlock } from "@/components/contact-section";
 import { Hero } from "@/components/hero";
 import { JsonLd } from "@/components/json-ld";
+import { PageTransition } from "@/components/page-transition";
 import { PricingSection } from "@/components/pricing-section";
 import { ProcessSection } from "@/components/process-section";
 import { ProjectIndex } from "@/components/project-index";
@@ -31,7 +32,7 @@ export default function Home() {
     : null;
 
   return (
-    <>
+    <PageTransition>
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -81,7 +82,21 @@ export default function Home() {
         id="proyectos"
         theme="night"
         title="Trabajo seleccionado"
-        intro="De una web narrativa para una bodega a un editor PDF de escritorio. Capturas reales de cada proyecto."
+        intro={
+          <nav aria-label="Proyectos destacados">
+            <p className="text-[1rem]">Seis proyectos reales, con capturas de cada aplicación:</p>
+            <ul className="mt-4 grid grid-cols-2 gap-x-8 border-t border-line text-[1rem] text-fg">
+              {featuredProjects.map((p) => (
+                <li key={p.slug} className="border-b border-line">
+                  <Link href={`/#${p.slug}`} className="group flex min-h-11 items-center gap-2.5 py-2 font-semibold">
+                    <span aria-hidden="true" className="h-px w-3 bg-lime transition-[width] duration-300 group-hover:w-6" />
+                    <span className="group-hover:text-accent">{p.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        }
       >
         <SelectedWork projects={featuredProjects} />
       </Section>
@@ -125,6 +140,6 @@ export default function Home() {
           <ContactBlock />
         </div>
       </section>
-    </>
+    </PageTransition>
   );
 }

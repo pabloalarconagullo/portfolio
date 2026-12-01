@@ -4,6 +4,7 @@ import { getPlan, planLabel } from "@content/pricing";
 import { getProject } from "@content/projects";
 import { site } from "@content/site";
 import { ContactBlock } from "@/components/contact-section";
+import { PageTransition } from "@/components/page-transition";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -17,6 +18,7 @@ export default async function ContactPage({ searchParams }: PageProps<"/contacto
   const plan = typeof planId === "string" ? getPlan(planId) : undefined;
 
   return (
+    <PageTransition>
     <div className="theme-night pb-24 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+4.5rem)]">
       <div className="shell">
         <div className="mb-14 md:mb-20">
@@ -26,5 +28,6 @@ export default async function ContactPage({ searchParams }: PageProps<"/contacto
         <ContactBlock reference={reference} plan={plan ? { value: plan.id, label: planLabel(plan) } : null} />
       </div>
     </div>
+    </PageTransition>
   );
 }

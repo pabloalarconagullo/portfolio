@@ -6,6 +6,7 @@ import { ViewTransition, type ReactNode } from "react";
 
 import { getProject, visibleProjects } from "@content/projects";
 import { JsonLd } from "@/components/json-ld";
+import { PageTransition } from "@/components/page-transition";
 import { kindsText, ProjectActions } from "@/components/project-links";
 import { absolute, baseUrl, metaDescription } from "@/lib/seo";
 
@@ -45,6 +46,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
   const live = project.links[0];
 
   return (
+    <PageTransition>
     <article>
       <div className="read-progress" aria-hidden="true" />
       <JsonLd
@@ -93,7 +95,12 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
               <p className="t-lead max-w-[46ch]">{project.summary}</p>
               {project.credit && <p className="mt-4 text-sm text-fg-2">{project.credit}</p>}
               <div className="mt-9">
-                <ProjectActions project={project} showCase={false} />
+                <div className="flex flex-wrap items-center gap-3">
+                  <Link href={`/contacto?proyecto=${project.slug}`} className="btn btn-lime btn-sm">
+                    Quiero algo así
+                  </Link>
+                  <ProjectActions project={project} showCase={false} showRequest={false} />
+                </div>
               </div>
             </div>
             <dl className="grid content-start gap-5 sm:grid-cols-2 lg:grid-cols-1">
@@ -268,6 +275,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
         </div>
       </div>
     </article>
+    </PageTransition>
   );
 }
 

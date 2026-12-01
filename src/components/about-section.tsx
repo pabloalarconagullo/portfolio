@@ -12,11 +12,9 @@ export function AboutSection() {
   const { statement, paragraphs, principles, toolkit } = site.about;
 
   return (
-    <Section id="sobre-mi" theme="paper" sheet title={site.name ? `Soy ${site.name}` : "Sobre mí"}>
+    <Section id="sobre-mi" theme="paper" sheet variant="label" title={site.name ? `Sobre mí: ${site.name}` : "Sobre mí"} intro={statement}>
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-        <p data-reveal="" className="t-h3 max-w-[18ch] text-[clamp(1.9rem,1.2rem+2.2vw,3.2rem)] [--wdth:108]">
-          {statement}
-        </p>
+        <div aria-hidden="true" className="hidden lg:block" />
         <div className="flex max-w-[60ch] flex-col gap-5 text-[1.125rem] leading-relaxed text-fg-2">
           {paragraphs.length > 0 ? (
             paragraphs.map((p, i) => (
