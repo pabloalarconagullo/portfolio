@@ -4,6 +4,7 @@ import { ViewTransition } from "react";
 
 import type { Project } from "@content/projects";
 
+import { PhoneFrame } from "./phone-frame";
 import { kindsText, ProjectActions, StackList } from "./project-links";
 
 type Featured = Project & { image: NonNullable<Project["image"]> };
@@ -53,6 +54,7 @@ export function SelectedWork({ projects }: { projects: Project[] }) {
 }
 
 function ProjectStage({ project, sizes, wide = false }: { project: Featured; sizes: string; wide?: boolean }) {
+  const phone = project.gallery?.find((g) => g.mobile);
   return (
     <Link
       href={`/proyectos/${project.slug}`}
@@ -86,6 +88,18 @@ function ProjectStage({ project, sizes, wide = false }: { project: Featured; siz
           </div>
         </ViewTransition>
       </div>
+
+      {/* La misma app en el móvil, delante y con más profundidad de paralaje. */}
+      {phone && (
+        <div
+          data-parallax="12"
+          className={`absolute z-[2] ${wide ? "bottom-[-6%] right-[3%] w-[22%] sm:w-[15%] md:right-[5%]" : "bottom-[-8%] right-[3%] w-[24%] sm:w-[19%]"}`}
+        >
+          <div className="rotate-[3deg] transition-[translate,rotate] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-5 group-hover:rotate-0 motion-reduce:transition-none">
+            <PhoneFrame src={phone.src} alt="" sizes={wide ? "(min-width: 40rem) 14vw, 22vw" : "(min-width: 64rem) 10vw, (min-width: 40rem) 19vw, 24vw"} />
+          </div>
+        </div>
+      )}
       <span aria-hidden="true" className="cursor-label">
         Ver caso
       </span>

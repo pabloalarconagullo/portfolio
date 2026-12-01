@@ -7,6 +7,7 @@ import { ViewTransition, type ReactNode } from "react";
 import { getProject, visibleProjects } from "@content/projects";
 import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
+import { ProjectGallery } from "@/components/project-gallery";
 import { kindsText, ProjectActions } from "@/components/project-links";
 import { absolute, baseUrl, metaDescription } from "@/lib/seo";
 
@@ -190,6 +191,12 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
                   </li>
                 ))}
               </ul>
+            </CaseBlock>
+          )}
+
+          {project.gallery && project.gallery.length > 0 && (
+            <CaseBlock id="pantallas" title="Más pantallas">
+              <ProjectGallery title={project.title} shots={project.gallery} />
             </CaseBlock>
           )}
 

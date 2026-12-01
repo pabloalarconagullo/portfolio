@@ -1,20 +1,38 @@
+import Image from "next/image";
+
 import { visibleProjects } from "@content/projects";
 import { site } from "@content/site";
+
+import photo from "@/assets/pablo-alarcon.webp";
 
 import { Pending } from "./pending";
 import { Section } from "./section";
 
 /**
  * Sobre mí: una frase de entrada, la historia en pocos párrafos, la forma de trabajar y el perfil
- * con las tecnologías. Sin foto (no hay ninguna en el proyecto) y sin fechas ni cifras inventadas.
+ * con las tecnologías. La foto es la misma que publica la web profesional; sin fechas ni cifras inventadas.
  */
 export function AboutSection() {
   const { statement, paragraphs, principles, toolkit } = site.about;
 
   return (
     <Section id="sobre-mi" theme="paper" sheet variant="label" title={site.name ? `Sobre mí: ${site.name}` : "Sobre mí"} intro={statement}>
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
-        <div aria-hidden="true" className="hidden lg:block" />
+      <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,0.75fr)] md:items-start lg:gap-20">
+        <figure data-reveal="figure" className="relative mx-auto w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] bg-night md:order-2 md:mx-0 md:justify-self-end xl:-mt-[25rem]">
+          <Image
+            src={photo}
+            alt={site.name ? `Retrato de ${site.name} con traje oscuro y corbata, en blanco y negro.` : "Retrato en blanco y negro."}
+            placeholder="blur"
+            sizes="(min-width: 64rem) 26rem, (min-width: 48rem) 40vw, 90vw"
+            className="shot h-auto w-full rounded-none"
+          />
+          {site.role && (
+            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pb-4 pt-12 text-sm text-white">
+              <span className="block font-semibold">{site.name}</span>
+              {site.role}
+            </figcaption>
+          )}
+        </figure>
         <div className="flex max-w-[60ch] flex-col gap-5 text-[1.125rem] leading-relaxed text-fg-2">
           {paragraphs.length > 0 ? (
             paragraphs.map((p, i) => (

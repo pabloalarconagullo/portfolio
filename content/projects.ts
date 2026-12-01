@@ -1,25 +1,56 @@
 import type { StaticImageData } from "next/image";
 
-import aPieDeTierraShot from "@/assets/projects/a-pie-de-tierra.png";
 import actasShot from "@/assets/projects/actas.png";
 import clasificadorShot from "@/assets/projects/clasificador.png";
 import elementosEsencialesShot from "@/assets/projects/elementos-esenciales.png";
-import graduadoSocialRedShot from "@/assets/projects/graduado-social-red.png";
-import jarvisShot from "@/assets/projects/jarvis.png";
 import jobpilotShot from "@/assets/projects/jobpilot.png";
 import jurisprudenciaShot from "@/assets/projects/jurisprudencia.png";
 import lexlaboralShot from "@/assets/projects/lexlaboral.png";
 import localpdfShot from "@/assets/projects/localpdf.png";
 import miDiaShot from "@/assets/projects/mi-dia.png";
 import pabloAlarconShot from "@/assets/projects/pablo-alarcon.png";
-import pablokuShot from "@/assets/projects/pabloku.png";
 import panelVisitasShot from "@/assets/projects/panel-visitas.png";
-import pdfStudioShot from "@/assets/projects/pdf-studio.png";
 import all4plansShot from "@/assets/projects/all4plans.png";
 import pricepilotShot from "@/assets/projects/pricepilot.png";
 import reaccionInversaShot from "@/assets/projects/reaccion-inversa.png";
-import tradingSimulatorShot from "@/assets/projects/trading-simulator-pro.png";
 import webBodaShot from "@/assets/projects/web-boda.png";
+
+// Capturas a 2× (scripts/capturas*.mjs, 01-12-2026).
+import aPieDeTierraPortada from "@/assets/projects/a-pie-de-tierra/portada.webp";
+import aPieDeTierraLabranza from "@/assets/projects/a-pie-de-tierra/labranza.webp";
+import aPieDeTierraVendimia from "@/assets/projects/a-pie-de-tierra/vendimia.webp";
+import aPieDeTierraCrianza from "@/assets/projects/a-pie-de-tierra/crianza.webp";
+import aPieDeTierraVinos from "@/assets/projects/a-pie-de-tierra/vinos.webp";
+import aPieDeTierraMovil from "@/assets/projects/a-pie-de-tierra/movil.webp";
+import pdfStudioOrganizar from "@/assets/projects/pdf-studio/organizar.webp";
+import pdfStudioComentar from "@/assets/projects/pdf-studio/comentar.webp";
+import pdfStudioFirmar from "@/assets/projects/pdf-studio/firmar.webp";
+import pdfStudioOcr from "@/assets/projects/pdf-studio/ocr.webp";
+import pdfStudioProteger from "@/assets/projects/pdf-studio/proteger.webp";
+import pdfStudioOscuro from "@/assets/projects/pdf-studio/oscuro.webp";
+import tradingSimulatorProFicha from "@/assets/projects/trading-simulator-pro/ficha.webp";
+import tradingSimulatorProPanel from "@/assets/projects/trading-simulator-pro/panel.webp";
+import tradingSimulatorProCartera from "@/assets/projects/trading-simulator-pro/cartera.webp";
+import tradingSimulatorProEstadisticas from "@/assets/projects/trading-simulator-pro/estadisticas.webp";
+import tradingSimulatorProMovil from "@/assets/projects/trading-simulator-pro/movil.webp";
+import graduadoSocialRedRecursos from "@/assets/projects/graduado-social-red/recursos.webp";
+import graduadoSocialRedInicio from "@/assets/projects/graduado-social-red/inicio.webp";
+import graduadoSocialRedCalculadora from "@/assets/projects/graduado-social-red/calculadora.webp";
+import graduadoSocialRedNormativa from "@/assets/projects/graduado-social-red/normativa.webp";
+import graduadoSocialRedMovil from "@/assets/projects/graduado-social-red/movil.webp";
+import jarvisInicio from "@/assets/projects/jarvis/inicio.webp";
+import jarvisFinanzas from "@/assets/projects/jarvis/finanzas.webp";
+import jarvisAgenda from "@/assets/projects/jarvis/agenda.webp";
+import jarvisMovil from "@/assets/projects/jarvis/movil.webp";
+import jarvisFinanzasMovil from "@/assets/projects/jarvis/finanzas-movil.webp";
+import pablokuPartida from "@/assets/projects/pabloku/partida.webp";
+import pablokuInicio from "@/assets/projects/pabloku/inicio.webp";
+import pablokuMovil from "@/assets/projects/pabloku/movil.webp";
+import pablokuPartidaMovil from "@/assets/projects/pabloku/partida-movil.webp";
+import pabloAlarconInicio from "@/assets/projects/pablo-alarcon/inicio.webp";
+import pabloAlarconQueHago from "@/assets/projects/pablo-alarcon/que-hago.webp";
+import pabloAlarconNomina from "@/assets/projects/pablo-alarcon/nomina.webp";
+import pabloAlarconMovil from "@/assets/projects/pablo-alarcon/movil.webp";
 
 /**
  * Proyectos del portfolio.
@@ -50,6 +81,8 @@ export type ProjectNote = {
   at?: { x: number; y: number };
 };
 
+export type GalleryShot = { src: StaticImageData; alt: string; caption: string; mobile?: boolean };
+
 export type Project = {
   slug: string;
   title: string;
@@ -63,6 +96,8 @@ export type Project = {
   /** Notas técnicas que van al margen. */
   notes: ProjectNote[];
   image?: { src: StaticImageData; alt: string };
+  /** Más pantallas para el caso de estudio. `mobile`: captura de móvil (se muestra en un marco de teléfono). */
+  gallery?: GalleryShot[];
   links: { label: string; href: string }[];
   /** Crédito o aclaración obligatoria que se muestra junto al proyecto. */
   credit?: string;
@@ -91,14 +126,20 @@ export const projects: Project[] = [
     stack: ["HTML", "CSS", "JavaScript", "Node.js", "GitHub Actions"],
     notes: [
       { text: "Unas 600 páginas que un generador propio crea a partir de un único HTML maestro.", at: { x: 15.3, y: 20 } },
-      { text: "Buscador y filtros por tipo de recurso dentro de la propia página.", at: { x: 8.4, y: 63.5 } },
+      { text: "Buscador y filtros por tipo de recurso dentro de la propia página.", at: { x: 10.5, y: 62 } },
       { text: "Cada publicación se despliega sola y solo sube los archivos que han cambiado." },
     ],
     image: {
-      src: graduadoSocialRedShot,
+      src: graduadoSocialRedRecursos,
       alt: "Página de recursos de Graduado Social Red: categorías de herramientas, modelos, checklists y guías, un buscador, filtros por tipo y las primeras calculadoras.",
     },
     links: [{ label: "Visitar la web", href: "https://graduadosocialred.es" }],
+    gallery: [
+      { src: graduadoSocialRedInicio, alt: "Portada de Graduado Social Red con vídeo de fondo y el titular «Divulgación técnica y actualidad jurídica».", caption: "Portada." },
+      { src: graduadoSocialRedCalculadora, alt: "Calculadora de indemnización por despido con datos de ejemplo: importes para cada tipo de extinción y el último día para reclamar.", caption: "Calculadora de despido, con datos de ejemplo." },
+      { src: graduadoSocialRedNormativa, alt: "Sección Normativa: laboral, convenios, Seguridad Social, prevención, Inspección y extranjería.", caption: "Normativa ordenada por áreas." },
+      { src: graduadoSocialRedMovil, alt: "Portada de Graduado Social Red en el móvil.", caption: "Versión móvil.", mobile: true },
+    ],
     visible: true,
   },
   {
@@ -133,6 +174,12 @@ export const projects: Project[] = [
       alt: "Calculadora de indemnización por despido de la web: tipo de despido, fechas y salario a la izquierda y, a la derecha, la indemnización estimada con su desglose por tramos.",
     },
     links: [{ label: "Visitar la web", href: "https://pablo-alarcon.vercel.app" }],
+    gallery: [
+      { src: pabloAlarconInicio, alt: "Portada de la web profesional: «Tus derechos laborales, en buenas manos», con mi foto.", caption: "Portada." },
+      { src: pabloAlarconQueHago, alt: "Asistente «¿Qué hago con mi caso?»: tres preguntas para orientar plazos y siguiente paso.", caption: "Asistente «¿Qué hago con mi caso?»." },
+      { src: pabloAlarconNomina, alt: "Traductor de nómina: se marcan los conceptos del recibo y se explica cada uno.", caption: "Traductor de nómina." },
+      { src: pabloAlarconMovil, alt: "Portada de la web profesional en el móvil.", caption: "Versión móvil.", mobile: true },
+    ],
     visible: true,
   },
   {
@@ -163,10 +210,17 @@ export const projects: Project[] = [
       { text: "Sitio estático: sin servidor, cookies ni analítica, y con cabeceras de seguridad propias." },
     ],
     image: {
-      src: aPieDeTierraShot,
+      src: aPieDeTierraPortada,
       alt: "Portada de la web de A Pie de Tierra: vista del valle con encinas bajo un cielo nublado, el titular «Todo empieza a pie de tierra», el sello redondo de la bodega y el menú de vinos, viña, galería y contacto.",
     },
     links: [],
+    gallery: [
+      { src: aPieDeTierraLabranza, alt: "Escena «Labranza» de la portada: la cepa dibujada crece con el scroll junto a una foto de la viña.", caption: "La viña crece con el scroll: cada escena es un momento del año." },
+      { src: aPieDeTierraVendimia, alt: "Escena «Con el fresco» de la portada: vendimia al amanecer con un tractor cargado de cajas de uva.", caption: "Vendimia: fotos de la bodega a pantalla completa." },
+      { src: aPieDeTierraCrianza, alt: "Escena de bodega: la cifra «6–8 meses» de crianza en roble francés y castaño asturiano sobre fondo color vino.", caption: "Tipografía de gran formato para los datos de la bodega." },
+      { src: aPieDeTierraVinos, alt: "Página «Los vinos» con las botellas de la bodega y sus puntuaciones.", caption: "Fichas de cada vino con descarga en PDF." },
+      { src: aPieDeTierraMovil, alt: "Portada de A Pie de Tierra en el móvil.", caption: "Versión móvil.", mobile: true },
+    ],
     credit: "Fotografías, etiquetas y logotipos: Bodega A Pie de Tierra S.L.",
     visible: true,
   },
@@ -190,15 +244,22 @@ export const projects: Project[] = [
     ],
     stack: ["Electron", "React", "TypeScript", "Vite", "pdf-lib", "MuPDF", "PDF.js", "Tesseract.js", "Vitest"],
     notes: [
-      { text: "OCR con Tesseract en local, en español e inglés.", at: { x: 3, y: 42.5 } },
-      { text: "Separar, unir y reordenar páginas con pdf-lib y MuPDF.", at: { x: 88, y: 55 } },
-      { text: "El documento se procesa en el equipo: nunca sale hacia un servidor.", at: { x: 11.5, y: 98 } },
+      { text: "OCR con Tesseract en local, en español e inglés.", at: { x: 2.9, y: 41 } },
+      { text: "Separar, unir y reordenar páginas con pdf-lib y MuPDF.", at: { x: 86, y: 52.5 } },
+      { text: "El documento se procesa en el equipo: nunca sale hacia un servidor.", at: { x: 5.5, y: 98.2 } },
     ],
     image: {
-      src: pdfStudioShot,
-      alt: "PDF Studio Local con un contrato de ejemplo abierto: miniaturas de páginas a la izquierda, documento en el centro y panel de organización de páginas a la derecha.",
+      src: pdfStudioOrganizar,
+      alt: "PDF Studio Local con un contrato de ejemplo con datos ficticios: barra de herramientas a la izquierda, miniaturas de páginas, el documento en el centro y el panel para organizar páginas a la derecha.",
     },
     links: [],
+    gallery: [
+      { src: pdfStudioComentar, alt: "Panel «Comentar» de PDF Studio: resaltar, subrayar, notas, formas y estilo.", caption: "Comentarios y dibujo sobre el PDF." },
+      { src: pdfStudioFirmar, alt: "Panel «Firmar»: firma visual dibujada, escrita o desde imagen, y firma digital con certificado.", caption: "Firma visual y digital con certificado." },
+      { src: pdfStudioOcr, alt: "Panel «OCR»: idiomas del documento, resolución de análisis y páginas con texto.", caption: "OCR local en español e inglés." },
+      { src: pdfStudioProteger, alt: "Panel «Proteger»: contraseña de apertura, permisos y redacción.", caption: "Cifrado y permisos." },
+      { src: pdfStudioOscuro, alt: "PDF Studio en tema oscuro con el contrato de ejemplo abierto.", caption: "Tema oscuro." },
+    ],
     visible: true,
   },
   {
@@ -219,15 +280,20 @@ export const projects: Project[] = [
     ],
     stack: ["React", "TypeScript", "Vite", "Zustand", "Tailwind CSS", "Supabase", "Vitest", "Playwright"],
     notes: [
-      { text: "Cada pista resta puntuación: el jugador decide cuándo pedirla.", at: { x: 89.5, y: 25 } },
+      { text: "Cada pista resta puntuación: el jugador decide cuándo pedirla.", at: { x: 90.5, y: 25.2 } },
       { text: "El tablero lo valida un motor de reglas propio, con pruebas unitarias.", at: { x: 54, y: 43 } },
       { text: "La clasificación del caso del día se valida en el servidor." },
     ],
     image: {
-      src: pablokuShot,
-      alt: "Partida de Caso Dodi: fichas de sospechosos a la izquierda, plano de la escena en el centro, con sus casillas y objetos, y a la derecha los controles de pistas, notas y validación.",
+      src: pablokuPartida,
+      alt: "Partida de Caso Dodi, «Muerte en el Hospital San Rafael»: fichas de sospechosos a la izquierda, plano del hospital por salas en el centro y, a la derecha, pistas, notas y el botón para acusar al culpable.",
     },
     links: [{ label: "Jugar", href: "https://quien-ha-matado-a-dodi.vercel.app" }],
+    gallery: [
+      { src: pablokuInicio, alt: "Portada de Caso Dodi: expediente con los modos de juego y un plano de ejemplo clavado en un corcho.", caption: "Portada con los modos de juego." },
+      { src: pablokuPartidaMovil, alt: "Partida de Caso Dodi en el móvil: plano de un parque de atracciones y las fichas de sospechosos abajo.", caption: "Partida en el móvil.", mobile: true },
+      { src: pablokuMovil, alt: "Portada de Caso Dodi en el móvil.", caption: "Portada en el móvil.", mobile: true },
+    ],
     credit: "Basado en Murdoku, el puzle de asesinatos creado por Manuel Garand.",
     visible: true,
   },
@@ -252,14 +318,20 @@ export const projects: Project[] = [
     stack: ["Python", "FastAPI", "SQLite", "React", "TypeScript", "Vite", "Ollama", "Tailscale"],
     notes: [
       { text: "Pulsa el núcleo para hablar o escribe: Jarvis responde hablando y vuelve a escuchar.", at: { x: 45.5, y: 31 } },
-      { text: "Estado del servidor y de la base de datos, siempre a la vista.", at: { x: 80.5, y: 42 } },
+      { text: "Estado del servidor y de la base de datos, siempre a la vista.", at: { x: 80.5, y: 64 } },
       { text: "Cada cuenta se crea desde la consola: no hay registro público." },
     ],
     image: {
-      src: jarvisShot,
-      alt: "Inicio de JARVIS en modo oscuro con un usuario de demostración: saludo, núcleo de voz para hablar con el asistente, campo para escribir, accesos a agenda y finanzas y el estado del servidor.",
+      src: jarvisInicio,
+      alt: "Inicio de JARVIS en modo oscuro con un usuario y datos de demostración: saludo, núcleo de voz, campo para escribir, las citas de hoy, el resumen de finanzas y el estado del servidor.",
     },
     links: [],
+    gallery: [
+      { src: jarvisFinanzas, alt: "Finanzas de JARVIS con datos de demostración: gastos, ingresos, balance, gasto por categoría y por día y presupuestos.", caption: "Finanzas, con datos de demostración." },
+      { src: jarvisAgenda, alt: "Agenda de JARVIS con datos de demostración: citas del día, huecos libres, tareas, recordatorios y objetivos.", caption: "Agenda, tareas y objetivos." },
+      { src: jarvisMovil, alt: "Inicio de JARVIS en el móvil: núcleo de voz y citas de hoy, con datos de demostración.", caption: "Inicio en el móvil.", mobile: true },
+      { src: jarvisFinanzasMovil, alt: "Finanzas de JARVIS en el móvil con datos de demostración.", caption: "Finanzas en el móvil.", mobile: true },
+    ],
     visible: true,
   },
   {
@@ -288,10 +360,16 @@ export const projects: Project[] = [
       { text: "Todo el efectivo y las posiciones se mueven en una función SQL con bloqueo; todas las tablas tienen RLS." },
     ],
     image: {
-      src: tradingSimulatorShot,
+      src: tradingSimulatorProFicha,
       alt: "Ficha de Apple (AAPL) en Trading Simulator Pro: precio, compra y venta, botones Comprar y Vender y gráfico de velas diario con volumen. Datos de prueba del modo local.",
     },
     links: [],
+    gallery: [
+      { src: tradingSimulatorProPanel, alt: "Panel con valor total, efectivo, invertido y la evolución de la cartera frente al S&P 500. Datos de prueba.", caption: "Panel: la cartera frente al S&P 500." },
+      { src: tradingSimulatorProCartera, alt: "Cartera con posiciones abiertas en AAPL, MSFT y NVDA y gráficos de reparto por activo, sector y categoría. Datos de prueba.", caption: "Cartera y reparto del riesgo." },
+      { src: tradingSimulatorProEstadisticas, alt: "Estadísticas y riesgo: rentabilidad diaria en barras verdes y rojas. Datos de prueba.", caption: "Estadísticas de rendimiento y riesgo." },
+      { src: tradingSimulatorProMovil, alt: "Ficha de Apple en el móvil, con los botones Comprar y Vender y la barra de navegación inferior. Datos de prueba.", caption: "Versión móvil instalable.", mobile: true },
+    ],
     visible: true,
   },
   {
