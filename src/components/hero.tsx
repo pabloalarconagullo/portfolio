@@ -1,79 +1,112 @@
+import Image from "next/image";
 import Link from "next/link";
 
+import { featuredProjects, type Project } from "@content/projects";
 import { site } from "@content/site";
 
-import { AnnotationLayer } from "./annotation-layer";
-import { Logo } from "./logo";
-import { AnchoredText, NoteList } from "./notes";
-import { Pending } from "./pending";
+import { HeroStage } from "./hero-stage";
+import { kindsText } from "./project-links";
+
+/** Composición de las ventanas: posición, tamaño, inclinación y profundidad del paralaje. */
+const layout = [
+  { slug: "trading-simulator-pro", className: "right-0 top-0 w-[74%]", tilt: "2deg", depth: 0.5, delay: 450 },
+  { slug: "a-pie-de-tierra", className: "left-0 top-[30%] w-[66%]", tilt: "-3deg", depth: 1.1, delay: 600 },
+  { slug: "pdf-studio", className: "right-[3%] top-[56%] w-[58%]", tilt: "1.5deg", depth: 1.8, delay: 750 },
+];
 
 /**
- * Primera pantalla: quién, titular anotado, entradilla y llamadas a la acción.
- * En escritorio las notas van al margen; en móvil van después de los botones, para que la
- * llamada a la acción se vea sin hacer scroll.
+ * Primera pantalla. El titular llega impreso (es el elemento principal y no se retrasa); a su
+ * lado, tres ventanas con capturas reales que se mueven con el cursor, y abajo el nombre a todo
+ * el ancho, que sube desde detrás de su máscara.
  */
 export function Hero() {
-  const { headline, intro, notes } = site.hero;
+  const windows = layout
+    .map((w) => ({ ...w, project: featuredProjects.find((p) => p.slug === w.slug) }))
+    .filter((w): w is typeof w & { project: Project & { image: NonNullable<Project["image"]> } } => !!w.project?.image);
 
   return (
-    <section aria-labelledby="hero-titulo" className="shell pb-14 pt-6 md:pb-20 md:pt-10 margin:pt-12">
-      <AnnotationLayer trigger="mount" baseDelay={650}>
-        <div className="with-margin margin:gap-y-0">
-          <div className="margin:col-start-1 margin:row-start-1">
-            <div className="hero-ink mb-7 flex items-center gap-3.5 md:mb-9" style={{ ["--d" as string]: "100ms" }}>
-              <Logo className="size-12 shrink-0" />
-              <p className="text-[0.95rem] leading-snug">
-                <span className="block font-semibold">
-                  {site.name ?? <Pending what="tu nombre" />}
-                  {site.location && <span className="font-normal text-graphite">, {site.location}</span>}
-                </span>
-                <span className="block text-graphite">{site.role ?? <Pending what="tu rol" />}</span>
-              </p>
-              {site.availability && (
-                <p className="ml-2 hidden rounded-full bg-marker px-3 py-1 text-sm font-semibold text-on-marker sm:block">
-                  {site.availability}
-                </p>
-              )}
-            </div>
+    <HeroStage>
+      <div className="shell grid gap-14 pb-10 pt-[calc(var(--header-h)+3rem)] md:pt-[calc(var(--header-h)+3.5rem)] lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-center lg:gap-10 lg:pb-8">
+        <div>
+          <p className="hero-fade t-label flex items-center gap-3 text-fg" style={{ ["--d" as string]: "100ms" }}>
+            <span aria-hidden="true" className="status-dot shrink-0" />
+            <span>
+              {site.availability ?? site.role}
+              {site.location && <span className="text-fg-2"> en {site.location}</span>}
+            </span>
+          </p>
 
-            <h1 id="hero-titulo" data-split="words" className="t-display">
-              <AnchoredText source={headline} notes={notes} />
-            </h1>
-          </div>
+          <h1 id="hero-titulo" className="t-display mt-6 max-w-[16ch] lg:text-[clamp(2.6rem,0.9rem+3.6vw,5rem)]">
+            {site.name && <span className="sr-only">{site.name}: </span>}
+            {site.hero.headline}
+          </h1>
 
-          <div className="mt-2 margin:col-start-1 margin:row-start-2 margin:mt-10">
-            <p className="t-lead max-w-[46ch]">
-              <AnchoredText source={intro} notes={notes} />
-            </p>
+          <p className="hero-fade t-lead mt-6 max-w-[42ch]" style={{ ["--d" as string]: "200ms" }}>
+            {site.hero.intro}
+          </p>
 
-            <div
-              data-hide-mobile-cta=""
-              className="hero-ink mt-8 flex flex-wrap gap-3"
-              style={{ ["--d" as string]: "250ms" }}
-            >
-              {/* El envoltorio es el que se mueve (data-magnetic): el botón conserva su propia transición. */}
-              <span data-magnetic="" className="inline-block w-full sm:w-auto">
-                <Link href="/contacto" className="btn btn-primary w-full sm:w-auto">
-                  Cuéntame tu proyecto
-                </Link>
-              </span>
-              <span data-magnetic="" className="inline-block w-full sm:w-auto">
-                <Link href="/#proyectos" className="btn btn-quiet w-full sm:w-auto">
-                  Ver proyectos
-                </Link>
-              </span>
-            </div>
-          </div>
-
-          <aside
-            aria-label="Notas al margen"
-            className="hero-ink mt-6 margin:col-start-2 margin:row-span-2 margin:row-start-1 margin:mt-0 margin:pt-24"
-            style={{ ["--d" as string]: "700ms" }}
+          <div
+            data-hide-mobile-cta=""
+            className="hero-fade mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+            style={{ ["--d" as string]: "300ms" }}
           >
-            <NoteList notes={notes} />
-          </aside>
+            <span data-magnetic="" className="inline-block">
+              <Link href="/contacto" className="btn btn-lime w-full sm:w-auto">
+                Empezar un proyecto
+              </Link>
+            </span>
+            <span data-magnetic="" className="inline-block">
+              <Link href="/#proyectos" className="btn btn-ghost w-full sm:w-auto">
+                Ver trabajos
+              </Link>
+            </span>
+          </div>
         </div>
-      </AnnotationLayer>
-    </section>
+
+        {windows.length > 0 && (
+          <div className="relative mx-auto aspect-[10/9] w-full max-w-[40rem] sm:aspect-[5/4] lg:aspect-[6/5]">
+            {windows.map(({ project, className, tilt, depth, delay }, i) => (
+              <div
+                key={project.slug}
+                className={`hero-window absolute ${className}`}
+                style={{ ["--depth" as string]: depth, ["--tilt" as string]: tilt, zIndex: i + 1 }}
+              >
+                <Link
+                  href={`/proyectos/${project.slug}`}
+                  className="hero-window-in hero-window-frame block"
+                  style={{ ["--d" as string]: `${delay}ms`, ["--from-tilt" as string]: tilt }}
+                >
+                  <span className="flex items-center justify-between gap-3 border-b border-white/10 px-3 py-2 text-[0.72rem] leading-none text-white/80 sm:text-[0.8rem]">
+                    <span className="truncate font-semibold text-white">{project.title}</span>
+                    <span className="hidden shrink-0 xl:inline">{kindsText(project)}</span>
+                  </span>
+                  <Image
+                    src={project.image.src}
+                    alt={`Captura de ${project.title}`}
+                    sizes="(min-width: 64rem) 30rem, 70vw"
+                    preload={i === 0}
+                    loading={i === 0 ? undefined : "eager"}
+                    className="aspect-[16/10] h-auto w-full object-cover object-top"
+                  />
+                </Link>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {site.name && (
+        <div aria-hidden="true" className="overflow-hidden pb-[1.5vw]">
+          <p className="hero-rise t-mega text-center text-[22vw] md:text-[11.4vw]" style={{ ["--d" as string]: "150ms" }}>
+            {site.name.split(" ").map((word, i) => (
+              <span key={word} className="block md:inline">
+                {i > 0 && <span className="hidden md:inline"> </span>}
+                {word}
+              </span>
+            ))}
+          </p>
+        </div>
+      )}
+    </HeroStage>
   );
 }

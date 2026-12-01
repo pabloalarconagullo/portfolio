@@ -1,49 +1,99 @@
+import { visibleProjects } from "@content/projects";
 import { site } from "@content/site";
 
 import { Pending } from "./pending";
 import { Section } from "./section";
 
-/** Presentación sin foto: el primer párrafo como entradilla y el resto al lado, con los perfiles. */
+/**
+ * Sobre mí: una frase de entrada, la historia en pocos párrafos, la forma de trabajar y el perfil
+ * con las tecnologías. Sin foto (no hay ninguna en el proyecto) y sin fechas ni cifras inventadas.
+ */
 export function AboutSection() {
-  const [first, ...rest] = site.about.paragraphs;
+  const { statement, paragraphs, principles, toolkit } = site.about;
 
   return (
-    <Section id="sobre-mi" title={site.name ? `Soy ${site.name}` : "Sobre mí"}>
-      {first ? (
-        <div className="grid gap-10 md:grid-cols-2 md:gap-16 margin:gap-24">
-          <p
-            data-reveal=""
-            className="t-wide max-w-[30ch] text-[clamp(1.45rem,1.1rem+1.2vw,2.15rem)] font-semibold leading-[1.25] tracking-[-0.025em] [--wdth:104]"
-          >
-            {first}
-          </p>
-          <div className="max-w-[60ch]">
-            <div className="flex flex-col gap-6 text-[1.15rem] leading-relaxed text-graphite">
-              {rest.map((p, i) => (
-                <p key={p} data-reveal="" style={{ ["--i" as string]: i + 1 }}>
-                  {p}
-                </p>
+    <Section id="sobre-mi" theme="paper" sheet title={site.name ? `Soy ${site.name}` : "Sobre mí"}>
+      <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:gap-20">
+        <p data-reveal="" className="t-h3 max-w-[18ch] text-[clamp(1.9rem,1.2rem+2.2vw,3.2rem)] [--wdth:108]">
+          {statement}
+        </p>
+        <div className="flex max-w-[60ch] flex-col gap-5 text-[1.125rem] leading-relaxed text-fg-2">
+          {paragraphs.length > 0 ? (
+            paragraphs.map((p, i) => (
+              <p key={p} data-reveal="" style={{ ["--i" as string]: i + 1 }}>
+                {p}
+              </p>
+            ))
+          ) : (
+            <Pending what="tu presentación (site.about.paragraphs)" />
+          )}
+        </div>
+      </div>
+
+      <div className="mt-20 md:mt-28">
+        <h3 className="t-h4">Mi forma de trabajar</h3>
+        <ul className="mt-8 grid gap-x-12 sm:grid-cols-2">
+          {principles.map((p, i) => (
+            <li key={p.title} data-reveal="rule" className="border-t border-fg py-6" style={{ ["--i" as string]: i }}>
+              <p className="text-[1.25rem] font-bold tracking-[-0.02em]">{p.title}</p>
+              <p className="mt-2 max-w-[46ch] text-fg-2">{p.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-16 grid gap-12 rounded-[1.75rem] bg-white p-7 md:mt-20 md:p-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 xl:p-14">
+        <div>
+          <h3 className="t-h4">Perfil</h3>
+          <dl className="mt-6 flex flex-col">
+            {[
+              ["Profesión", "Graduado Social, especializado en Derecho del Trabajo y de la Seguridad Social"],
+              ["Desarrollo", "Diseño y programación de principio a fin"],
+              ["Plataformas", "Web, escritorio, móvil y PWA"],
+              ["Base", site.location],
+              ["En este portfolio", `${visibleProjects.length} proyectos`],
+            ]
+              .filter((row): row is [string, string] => !!row[1])
+              .map(([term, value]) => (
+                <div key={term} className="grid gap-1 border-t border-line py-3.5 sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-4">
+                  <dt className="t-label">{term}</dt>
+                  <dd className="font-medium">{value}</dd>
+                </div>
               ))}
-            </div>
-            {site.profiles.length > 0 && (
-              <ul className="mt-10 flex flex-wrap gap-3">
-                {site.profiles.map((profile) => (
-                  <li key={profile.href}>
-                    <a href={profile.href} target="_blank" rel="noopener me" className="btn btn-quiet">
-                      {profile.label}
-                      <span className="sr-only"> (se abre en otra pestaña)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
+          </dl>
+          {site.profiles.length > 0 && (
+            <ul className="mt-8 flex flex-wrap gap-3">
+              {site.profiles.map((profile) => (
+                <li key={profile.href}>
+                  <a href={profile.href} target="_blank" rel="noopener me" className="btn btn-ghost btn-sm">
+                    {profile.label}
+                    <span className="sr-only"> (se abre en otra pestaña)</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+        <div>
+          <h3 className="t-h4">Con qué trabajo</h3>
+          <div className="mt-6 flex flex-col gap-6">
+            {toolkit.map((group, gi) => (
+              <div key={group.group}>
+                <p id={`stack-${gi}`} className="t-label">
+                  {group.group}
+                </p>
+                <ul aria-labelledby={`stack-${gi}`} className="mt-2.5 flex flex-wrap gap-1.5">
+                  {group.items.map((item) => (
+                    <li key={item} className="chip">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-      ) : (
-        <p>
-          <Pending what="tu presentación (site.about.paragraphs)" />
-        </p>
-      )}
+      </div>
     </Section>
   );
 }

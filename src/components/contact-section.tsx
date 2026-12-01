@@ -5,7 +5,7 @@ import { site } from "@content/site";
 import { ContactForm } from "./contact-form";
 import { Pending } from "./pending";
 
-/** Bloque de contacto: formulario + canales directos en el margen. */
+/** Bloque de contacto: formulario en su tarjeta y, al lado, los canales directos. */
 export function ContactBlock({
   reference = null,
   plan = null,
@@ -15,22 +15,14 @@ export function ContactBlock({
   plan?: { value: string; label: string } | null;
 }) {
   return (
-    <div className="with-margin">
-      <ContactForm
-        email={site.email}
-        services={services.map((s) => s.title)}
-        budgets={site.contact.budgets}
-        timelines={site.contact.timelines}
-        reference={reference ? { value: reference.slug, label: reference.title } : null}
-        plan={plan}
-      />
-      <aside aria-label="Otras formas de contacto" className="flex flex-col gap-6">
+    <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <aside aria-label="Otras formas de contacto" className="flex flex-col gap-8 lg:order-1">
         <dl className="flex flex-col gap-6">
           <div>
-            <dt className="text-sm text-graphite">Correo</dt>
-            <dd className="mt-1 break-words text-lg font-semibold">
+            <dt className="t-label">Correo</dt>
+            <dd className="mt-1.5 break-words text-[1.2rem] font-semibold">
               {site.email ? (
-                <a href={`mailto:${site.email}`} className="link-mark">
+                <a href={`mailto:${site.email}`} className="link-line">
                   {site.email}
                 </a>
               ) : (
@@ -40,17 +32,56 @@ export function ContactBlock({
           </div>
           {site.channels.map((channel) => (
             <div key={channel.href}>
-              <dt className="text-sm text-graphite">{channel.label}</dt>
-              <dd className="mt-1 text-lg font-semibold">
-                <a href={channel.href} className="link-mark" target="_blank" rel="noopener">
+              <dt className="t-label">{channel.label}</dt>
+              <dd className="mt-1.5 text-[1.2rem] font-semibold">
+                <a href={channel.href} className="link-line" target="_blank" rel="noopener">
                   {channel.value}
                 </a>
               </dd>
             </div>
           ))}
+          {site.profiles.length > 0 && (
+            <div>
+              <dt className="t-label">Perfiles</dt>
+              <dd className="mt-2.5 flex flex-wrap gap-2">
+                {site.profiles.map((profile) => (
+                  <a key={profile.href} href={profile.href} target="_blank" rel="noopener me" className="btn btn-ghost btn-sm">
+                    {profile.label}
+                    <span className="sr-only"> (se abre en otra pestaña)</span>
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
+          {site.location && (
+            <div>
+              <dt className="t-label">Desde</dt>
+              <dd className="mt-1.5 font-semibold">{site.location}</dd>
+            </div>
+          )}
         </dl>
-        <p className="t-note">Respondo personalmente a cada mensaje. Tus datos solo se usan para contestarte.</p>
+        <ol className="flex flex-col gap-3 border-t border-line pt-6 text-fg-2">
+          <li className="flex gap-3">
+            <span aria-hidden="true" className="num font-bold text-fg">1</span>
+            Me cuentas el problema con tus palabras.
+          </li>
+          <li className="flex gap-3">
+            <span aria-hidden="true" className="num font-bold text-fg">2</span>
+            Te respondo personalmente con preguntas o una primera propuesta.
+          </li>
+        </ol>
+        <p className="-mt-4 text-sm text-fg-2">Tus datos solo se usan para contestarte.</p>
       </aside>
+      <div className="rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-8 lg:order-2 xl:p-12">
+        <ContactForm
+          email={site.email}
+          services={services.map((s) => s.title)}
+          budgets={site.contact.budgets}
+          timelines={site.contact.timelines}
+          reference={reference ? { value: reference.slug, label: reference.title } : null}
+          plan={plan}
+        />
+      </div>
     </div>
   );
 }

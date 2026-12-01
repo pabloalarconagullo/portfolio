@@ -43,9 +43,15 @@ export function ContactForm({
 
   if (state.status === "sent") {
     return (
-      <div ref={resultRef} tabIndex={-1} role="status" className="rounded-[1.25rem] border-2 border-cobalt p-8">
-        <p className="text-2xl font-bold tracking-[-0.02em]">Enviado.</p>
-        <p className="mt-2 text-graphite">He recibido tu mensaje y te responderé al correo que has indicado.</p>
+      <div ref={resultRef} tabIndex={-1} role="status" className="sent-card rounded-[1.75rem] bg-lime p-8 text-ink md:p-12">
+        <svg aria-hidden="true" viewBox="0 0 52 52" className="size-14" fill="none" stroke="currentColor" strokeWidth="3">
+          <circle cx="26" cy="26" r="24" className="sent-circle" pathLength={1} />
+          <path d="m15 27 7 7 15-16" className="sent-check" pathLength={1} />
+        </svg>
+        <p className="t-h3 mt-8 text-[clamp(2rem,1.4rem+2vw,3rem)]">Mensaje enviado</p>
+        <p className="mt-3 max-w-[44ch] text-[1.1rem]">
+          Lo he recibido. Te responderé personalmente al correo que has indicado.
+        </p>
       </div>
     );
   }
@@ -61,7 +67,7 @@ export function ContactForm({
   return (
     <form ref={formRef} action={action} className="flex flex-col gap-6" noValidate>
       {(state.status === "not_configured" || state.status === "error") && (
-        <div ref={resultRef} tabIndex={-1} role="alert" className="rounded-[1.25rem] border-2 border-cobalt p-5">
+        <div ref={resultRef} tabIndex={-1} role="alert" className="rounded-[1.25rem] border border-line-strong bg-surface p-5">
           <p className="font-semibold">
             {state.status === "not_configured"
               ? "El envío del formulario aún no está conectado: no se ha enviado nada."
@@ -70,7 +76,7 @@ export function ContactForm({
           {mailto ? (
             <p className="mt-2">
               Puedes{" "}
-              <a href={mailto} className="link-mark font-semibold">
+              <a href={mailto} className="link-line font-semibold">
                 enviarlo desde tu correo
               </a>{" "}
               con lo que has escrito ya incluido, o escribir a {email}.
@@ -84,7 +90,7 @@ export function ContactForm({
       )}
 
       {linked && (
-        <div className="flex flex-wrap items-center gap-3 rounded-[0.75rem] bg-marker px-4 py-3 text-on-marker">
+        <div className="flex flex-wrap items-center gap-3 rounded-[0.85rem] bg-lime px-4 py-3 text-ink">
           <input type="hidden" name="proyecto" value={linked.value} />
           <span>
             Quieres algo como <strong>{linked.label}</strong>.
@@ -96,7 +102,7 @@ export function ContactForm({
       )}
 
       {chosenPlan && (
-        <div className="flex flex-wrap items-center gap-3 rounded-[0.75rem] bg-marker px-4 py-3 text-on-marker">
+        <div className="flex flex-wrap items-center gap-3 rounded-[0.85rem] bg-lime px-4 py-3 text-ink">
           <input type="hidden" name="plan" value={chosenPlan.value} />
           <span>
             Te interesa el plan <strong>{chosenPlan.label}</strong>.
@@ -135,14 +141,11 @@ export function ContactForm({
         </Field>
       </div>
 
-      <div className={`grid gap-6 ${budgets.length > 0 ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
-        <Field id={fieldId("tipo")} label="Qué necesitas" optional>
-          <Select id={fieldId("tipo")} name="tipo" options={[...services, "Otra cosa"]} value={values.tipo} />
-        </Field>
+      <Choices legend="Tipo de proyecto" name="tipo" options={[...services, "Otra cosa"]} value={values.tipo} />
+
+      <div className={`grid gap-6 ${budgets.length > 0 ? "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""}`}>
         {budgets.length > 0 && (
-          <Field id={fieldId("presupuesto")} label="Presupuesto orientativo" optional>
-            <Select id={fieldId("presupuesto")} name="presupuesto" options={budgets} value={values.presupuesto} />
-          </Field>
+          <Choices legend="Presupuesto aproximado" name="presupuesto" options={budgets} value={values.presupuesto} />
         )}
         <Field id={fieldId("plazo")} label="Plazo" optional>
           <Select id={fieldId("plazo")} name="plazo" options={timelines} value={values.plazo} />
@@ -162,7 +165,7 @@ export function ContactForm({
           aria-describedby={[`${fieldId("mensaje")}-hint`, describe("mensaje")].filter(Boolean).join(" ")}
           className="field resize-y"
         />
-        <p id={`${fieldId("mensaje")}-hint`} className="mt-1.5 text-sm text-graphite">
+        <p id={`${fieldId("mensaje")}-hint`} className="mt-1.5 text-sm text-fg-2">
           Qué haces hoy, qué te gustaría que cambiara y quién lo usaría.
         </p>
       </Field>
@@ -184,11 +187,11 @@ export function ContactForm({
             required
             aria-invalid={!!errors.privacidad}
             aria-describedby={describe("privacidad")}
-            className="mt-0.5 size-5 shrink-0 accent-[var(--cobalt)]"
+            className="mt-0.5 size-5 shrink-0 accent-[var(--lime)]"
           />
           <span className="text-[0.95rem]">
             Acepto que uses estos datos solo para responder a mi solicitud, según la{" "}
-            <Link href="/privacidad" className="link-mark">
+            <Link href="/privacidad" className="link-line">
               política de privacidad
             </Link>
             .
@@ -198,8 +201,8 @@ export function ContactForm({
       </div>
 
       <div>
-        <button type="submit" className="btn btn-primary min-w-48" disabled={pending}>
-          {pending ? "Enviando…" : "Enviar"}
+        <button type="submit" className="btn btn-lime w-full sm:w-auto sm:min-w-56" disabled={pending}>
+          {pending ? "Enviando…" : "Enviar mensaje"}
         </button>
       </div>
     </form>
@@ -223,7 +226,7 @@ function Field({
     <div>
       <label htmlFor={id} className="mb-2 block font-semibold">
         {label}
-        {optional && <span className="font-normal text-graphite"> (opcional)</span>}
+        {optional && <span className="font-normal text-fg-2"> (opcional)</span>}
       </label>
       {children}
       {error && <FieldError id={`${id}-error`} text={error} />}
@@ -233,7 +236,7 @@ function Field({
 
 function FieldError({ id, text }: { id: string; text: string }) {
   return (
-    <p id={id} className="mt-1.5 text-[0.95rem] font-semibold text-cobalt">
+    <p id={id} className="mt-1.5 text-[0.95rem] font-semibold text-[#ff9b9b] [.theme-paper_&]:text-[#b4232c]">
       {text}
     </p>
   );
@@ -250,5 +253,25 @@ function Select({ id, name, options, value }: { id: string; name: string; option
         </option>
       ))}
     </select>
+  );
+}
+
+/** Grupo de opciones en píldora (radios). Es opcional: se puede enviar sin elegir ninguna. */
+function Choices({ legend, name, options, value }: { legend: string; name: string; options: string[]; value?: string }) {
+  return (
+    // La clave reaplica el valor devuelto por el servidor tras un envío con errores.
+    <fieldset key={value ?? ""}>
+      <legend className="mb-3 font-semibold">
+        {legend} <span className="font-normal text-fg-2">(opcional)</span>
+      </legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((o) => (
+          <label key={o} className="choice">
+            <input type="radio" name={name} value={o} defaultChecked={value === o} />
+            <span>{o}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }

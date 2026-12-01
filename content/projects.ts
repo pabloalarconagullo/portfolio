@@ -30,7 +30,7 @@ import webBodaShot from "@/assets/projects/web-boda.png";
  * no constan en ningún sitio: añádelos tú si quieres mostrarlos.
  *
  * - `visible: false` oculta un proyecto en toda la web (y en el sitemap).
- * - `featured: true` lo muestra a página completa en la portada (necesita `image`).
+ * - `featured: true` lo destaca en la portada (necesita `image` y estar en `selectedSlugs`).
  * - `notes[].at` coloca la nota sobre la captura (porcentaje desde la esquina superior izquierda).
  */
 
@@ -67,12 +67,16 @@ export type Project = {
   /** Crédito o aclaración obligatoria que se muestra junto al proyecto. */
   credit?: string;
   featured?: boolean;
+  /** Color del escenario de la captura en la portada (sacado de la propia interfaz). */
+  tone?: string;
   visible: boolean;
 };
 
 export const projects: Project[] = [
   {
     slug: "graduado-social-red",
+    featured: true,
+    tone: "#1d3a72",
     title: "Graduado Social Red",
     kinds: ["web"],
     summary: "Portal de divulgación laboral: calculadoras, convenios colectivos, sentencias comentadas y novedades del BOE.",
@@ -95,7 +99,6 @@ export const projects: Project[] = [
       alt: "Página de recursos de Graduado Social Red: categorías de herramientas, modelos, checklists y guías, un buscador, filtros por tipo y las primeras calculadoras.",
     },
     links: [{ label: "Visitar la web", href: "https://graduadosocialred.es" }],
-    featured: true,
     visible: true,
   },
   {
@@ -130,12 +133,12 @@ export const projects: Project[] = [
       alt: "Calculadora de indemnización por despido de la web: tipo de despido, fechas y salario a la izquierda y, a la derecha, la indemnización estimada con su desglose por tramos.",
     },
     links: [{ label: "Visitar la web", href: "https://pablo-alarcon.vercel.app" }],
-    featured: true,
     visible: true,
   },
   {
     slug: "a-pie-de-tierra",
     featured: true,
+    tone: "#7a5a36",
     title: "A Pie de Tierra",
     kinds: ["web"],
     summary:
@@ -169,6 +172,8 @@ export const projects: Project[] = [
   },
   {
     slug: "pdf-studio",
+    featured: true,
+    tone: "#e0522b",
     title: "PDF Studio Local",
     kinds: ["escritorio", "local"],
     summary: "Editor PDF de escritorio, local y privado.",
@@ -194,11 +199,12 @@ export const projects: Project[] = [
       alt: "PDF Studio Local con un contrato de ejemplo abierto: miniaturas de páginas a la izquierda, documento en el centro y panel de organización de páginas a la derecha.",
     },
     links: [],
-    featured: true,
     visible: true,
   },
   {
     slug: "pabloku",
+    featured: true,
+    tone: "#a8323e",
     title: "Caso Dodi",
     kinds: ["juego", "web", "pwa"],
     summary: "Juego web de deducción con aspecto de expediente policial: colocas a cada sospechoso en el plano y descubres al culpable.",
@@ -223,12 +229,12 @@ export const projects: Project[] = [
     },
     links: [{ label: "Jugar", href: "https://quien-ha-matado-a-dodi.vercel.app" }],
     credit: "Basado en Murdoku, el puzle de asesinatos creado por Manuel Garand.",
-    featured: true,
     visible: true,
   },
   {
     slug: "jarvis",
     featured: true,
+    tone: "#2563eb",
     title: "JARVIS",
     kinds: ["pwa", "local"],
     summary: "Asistente personal que corre en mi ordenador y se usa desde el móvil como app instalable.",
@@ -259,6 +265,7 @@ export const projects: Project[] = [
   {
     slug: "trading-simulator-pro",
     featured: true,
+    tone: "#13a874",
     title: "Trading Simulator Pro",
     kinds: ["web", "pwa"],
     summary: "Simulador de bolsa personal con dinero ficticio: órdenes, cartera, estadísticas y precios de fuentes gratuitas.",
@@ -338,7 +345,6 @@ export const projects: Project[] = [
       alt: "Pantalla de revisión de Jurisprudencia social con el menú lateral y tablas de incidencias detectadas en documentos, páginas y resoluciones.",
     },
     links: [],
-    featured: true,
     visible: true,
   },
   {
@@ -386,7 +392,6 @@ export const projects: Project[] = [
   },
   {
     slug: "web-boda",
-    featured: true,
     title: "Web de boda",
     kinds: ["web"],
     summary: "Web de boda con invitación, cuenta atrás, confirmación de asistencia y panel para los novios.",
@@ -414,7 +419,6 @@ export const projects: Project[] = [
   },
   {
     slug: "all4plans",
-    featured: true,
     title: "All4Plans",
     kinds: ["movil"],
     summary: "App móvil para organizar planes y viajes en grupo, con el reparto de gastos incluido.",
@@ -441,7 +445,6 @@ export const projects: Project[] = [
   },
   {
     slug: "pricepilot",
-    featured: true,
     title: "PricePilot",
     kinds: ["movil"],
     summary: "Comparador de precios para Android: «Nunca compres caro».",
@@ -549,7 +552,6 @@ export const projects: Project[] = [
   },
   {
     slug: "reaccion-inversa",
-    featured: true,
     title: "Reacción inversa",
     kinds: ["web"],
     summary: "Puzle diario para el navegador: adivina qué bola se lanzó para provocar la reacción en cadena.",
@@ -575,7 +577,6 @@ export const projects: Project[] = [
   },
   {
     slug: "panel-visitas",
-    featured: true,
     title: "Panel de visitas de la web",
     kinds: ["local"],
     summary: "Panel personal que cruza Google Search Console y Analytics para ver cómo llegan visitas a la web y qué publicar después.",
@@ -690,7 +691,19 @@ export const projects: Project[] = [
 ];
 
 export const visibleProjects = projects.filter((p) => p.visible);
-export const featuredProjects = visibleProjects.filter((p) => p.featured && p.image);
+/** Proyectos destacados en la portada, en este orden. */
+export const selectedSlugs = [
+  "a-pie-de-tierra",
+  "pdf-studio",
+  "trading-simulator-pro",
+  "graduado-social-red",
+  "jarvis",
+  "pabloku",
+];
+
+export const featuredProjects = selectedSlugs
+  .map((slug) => visibleProjects.find((p) => p.slug === slug))
+  .filter((p): p is Project => !!p && p.featured === true && !!p.image);
 
 export function getProject(slug: string) {
   return visibleProjects.find((p) => p.slug === slug);

@@ -11,13 +11,11 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
 /**
  * Efectos con GSAP que se declaran con atributos en el marcado, sin JavaScript en cada componente:
  *
- * - `data-split="words"`: las palabras aparecen desenfocadas y se enfocan en cascada (titular).
  * - `data-split="lines"`: cada línea sube desde detrás de una máscara al llegar (títulos de sección).
  * - `data-parallax="8"`: el elemento se desplaza ese porcentaje con el scroll, más despacio que la página.
- * - `data-marquee`: cinta continua que acelera y cambia de sentido con la velocidad del scroll.
  * - `data-magnetic`: el botón se deja atraer por el puntero.
+ * - `data-cursor`: su `.cursor-label` sigue al puntero dentro del elemento (capturas enlazadas).
  * - `data-process`: línea de tiempo fijada; el scroll rellena el progreso y enciende cada paso.
- * - `data-strip`: tira de capturas que se desliza en horizontal con el scroll.
  * - `data-stretch`: la anchura variable de la fuente se abre con el scroll (firma del pie).
  *
  * Todo vive dentro de un `matchMedia` de «sin preferencia de movimiento»: con «reducir movimiento»
@@ -35,22 +33,6 @@ export function MotionEffects() {
         const root = document.documentElement;
         root.setAttribute("data-motion", "");
         const cleanups: (() => void)[] = [];
-
-        // Titular: palabras que se enfocan. Solo opacidad y desenfoque: no cambia la geometría,
-        // así los subrayados del bolígrafo se miden bien.
-        for (const el of gsap.utils.toArray<HTMLElement>("[data-split='words']")) {
-          // Palabras en línea (.split-word): no cambian los saltos de línea ni separan los números de las notas.
-          const split = SplitText.create(el, { type: "words", tag: "span", wordsClass: "split-word" });
-          gsap.from(split.words, {
-            opacity: 0,
-            filter: "blur(10px)",
-            duration: 0.9,
-            ease: "power2.out",
-            stagger: 0.045,
-            delay: 0.1,
-            onComplete: () => split.revert(),
-          });
-        }
 
         // Títulos de sección: líneas que suben desde detrás de una máscara.
         for (const el of gsap.utils.toArray<HTMLElement>("[data-split='lines']")) {
@@ -79,51 +61,6 @@ export function MotionEffects() {
           );
         }
 
-        // Cinta de tecnologías: bucle infinito cuya velocidad sigue a la del scroll.
-        for (const el of gsap.utils.toArray<HTMLElement>("[data-marquee]")) {
-          const loop = gsap.to(el, { xPercent: -50, ease: "none", duration: 40, repeat: -1 });
-          let direction = 1;
-          ScrollTrigger.create({
-            trigger: el,
-            start: "top bottom",
-            end: "bottom top",
-            onUpdate: (self) => {
-              direction = self.direction;
-              const boost = gsap.utils.clamp(1, 6, 1 + Math.abs(self.getVelocity()) / 300);
-              gsap.to(loop, { timeScale: boost * direction, duration: 0.2, overwrite: true });
-              gsap.to(loop, { timeScale: direction, duration: 1.2, delay: 0.2, ease: "power2.out" });
-            },
-          });
-          // Se para bajo el ratón para poder leerla.
-          const pause = () => gsap.to(loop, { timeScale: 0, duration: 0.6, overwrite: true });
-          const resume = () => gsap.to(loop, { timeScale: direction, duration: 0.6, overwrite: true });
-          el.addEventListener("mouseenter", pause);
-          el.addEventListener("mouseleave", resume);
-          cleanups.push(() => {
-            el.removeEventListener("mouseenter", pause);
-            el.removeEventListener("mouseleave", resume);
-          });
-        }
-
-        // Tira de capturas: avanza en horizontal mientras su franja cruza la pantalla.
-        for (const el of gsap.utils.toArray<HTMLElement>("[data-strip]")) {
-          gsap.fromTo(
-            el,
-            { x: () => window.innerWidth * 0.1 },
-            {
-              x: () => -(el.scrollWidth - window.innerWidth * 0.9),
-              ease: "none",
-              scrollTrigger: {
-                trigger: el.closest("section") ?? el,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: 0.6,
-                invalidateOnRefresh: true,
-              },
-            },
-          );
-        }
-
         // Firma del pie: el eje de anchura de la fuente se abre de estrecha a expandida con el scroll.
         for (const el of gsap.utils.toArray<HTMLElement>("[data-stretch]")) {
           gsap.fromTo(
@@ -148,7 +85,7 @@ export function MotionEffects() {
             // De cuando el bloque se fija (mismo «top» que el sticky del CSS) a cuando se suelta.
             start: () => {
               const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-              return `top ${Math.max(4.25 * rem + 2 * rem, window.innerHeight / 2 - 13 * rem)}px`;
+              return `top ${Math.max(4.5 * rem + 2 * rem, window.innerHeight / 2 - 15 * rem)}px`;
             },
             end: "bottom bottom",
             invalidateOnRefresh: true,
@@ -185,6 +122,18 @@ export function MotionEffects() {
             el.removeEventListener("pointermove", move);
             el.removeEventListener("pointerleave", leave);
           });
+        }
+        // Etiqueta «Ver caso» que sigue al puntero sobre las capturas enlazadas.
+        for (const el of gsap.utils.toArray<HTMLElement>("[data-cursor]")) {
+          const label = el.querySelector<HTMLElement>(".cursor-label");
+          if (!label) continue;
+          const move = (e: PointerEvent) => {
+            const r = el.getBoundingClientRect();
+            label.style.setProperty("--cx", `${e.clientX - r.left}px`);
+            label.style.setProperty("--cy", `${e.clientY - r.top}px`);
+          };
+          el.addEventListener("pointermove", move);
+          cleanups.push(() => el.removeEventListener("pointermove", move));
         }
         return () => cleanups.forEach((c) => c());
       });
