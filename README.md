@@ -113,3 +113,19 @@ porque no hay clave en este equipo.
   formulario asociados a cada campo.
 - Páginas estáticas salvo `/contacto` (lee `?proyecto=`). Imágenes optimizadas con `next/image` (AVIF/WebP) y
   fuentes autoalojadas con `next/font`.
+
+## Capturas de los proyectos
+
+Las capturas de los proyectos destacados están a 2× (2880×1800 en escritorio, 1170×2532 en móvil) y en WebP, en
+`src/assets/projects/<slug>/`. Se rehacen con:
+
+- `node scripts/capturas.mjs gsr web dodi`: webs publicadas (Graduado Social Red, web profesional, Caso Dodi).
+- `node scripts/capturas.mjs apt`: A Pie de Tierra, con su compilación servida en local (`npm run build` y
+  `npx astro preview --host 127.0.0.1 --port 4321` en su carpeta).
+- `node scripts/capturas.mjs trading`: Trading Simulator Pro en su modo local (`npm run dev:local`, datos en memoria y
+  precios de prueba). En la unidad de red X: sus workspaces de npm no se instalan: hay que copiar el código a un disco local.
+- `scripts/capturas-pdf-studio.mjs` (Electron con un perfil temporal y su PDF de ejemplo) y `scripts/capturas-jarvis.mjs`
+  (interfaz de JARVIS sin servidor, con respuestas de demostración inventadas).
+
+`SOLO=<nombre>` repite una sola captura. Nunca se capturan datos reales: solo modos de demostración o datos de ejemplo.
+La foto de «Sobre mí» es la misma que publica la web profesional.

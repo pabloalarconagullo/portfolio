@@ -306,3 +306,19 @@ test("formulario: el tipo de proyecto y el presupuesto se conservan tras un erro
   await expect(page.getByRole("radio", { name: "Automatización de procesos" })).toBeChecked();
   await expect(page.getByRole("radio", { name: "Aún no lo sé" })).toBeChecked();
 });
+
+test("galería del caso: amplía, pasa con las flechas, Esc cierra y devuelve el foco", async ({ page }) => {
+  await page.goto("/proyectos/a-pie-de-tierra");
+  const triggers = page.locator("#pantallas").locator("..").getByRole("button", { name: /^Ampliar:/ });
+  expect(await triggers.count()).toBeGreaterThanOrEqual(3);
+  await triggers.first().click();
+  const dialog = page.locator("dialog[open]");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("1 de");
+  await expect(dialog.locator("img")).toBeVisible();
+  await page.keyboard.press("ArrowRight");
+  await expect(dialog).toContainText("2 de");
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  await expect(triggers.nth(1)).toBeFocused();
+});
