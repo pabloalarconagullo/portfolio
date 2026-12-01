@@ -1,24 +1,16 @@
 /**
- * Monograma «pa»: la p en blanco y la a en lima sobre ultramar. Es el mismo dibujo que
- * src/app/icon.svg (favicon); si cambias uno, cambia el otro.
+ * Sello «PA»: las iniciales en lima sobre ultramar, con un anillo discontinuo. Es el mismo dibujo
+ * que src/app/icon.svg (favicon); si cambias uno, cambia el otro.
  */
 export function Logo({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" className={className}>
-      <rect width="64" height="64" rx="16" fill="var(--cobalt)" />
-      <g fill="#fff">
-        <path
-          fillRule="evenodd"
-          d="M9.5 25.5a11 11 0 1 0 22 0 11 11 0 1 0-22 0ZM16 25.5a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0Z"
-        />
-        <rect x="9.5" y="25.5" width="6.5" height="24" />
-      </g>
-      <g fill="var(--marker)">
-        <path
-          fillRule="evenodd"
-          d="M32.5 25.5a11 11 0 1 0 22 0 11 11 0 1 0-22 0ZM39 25.5a4.5 4.5 0 1 0 9 0 4.5 4.5 0 1 0-9 0Z"
-        />
-        <rect x="48" y="25.5" width="6.5" height="11" />
+      <rect width="64" height="64" rx="32" fill="var(--volt)" />
+      <circle cx="32" cy="32" r="26" fill="none" stroke="var(--lime)" strokeWidth="1.6" strokeDasharray="2 2.6" opacity="0.8" />
+      <g fill="none" stroke="var(--lime)" strokeWidth="4" strokeLinejoin="miter">
+        <path d="M17.5 43V22.5H24.5a5.25 5.25 0 0 1 0 10.5H17.5" />
+        <path d="M32 43L39 22.5L46 43" />
+        <path d="M35 36.5H43" />
       </g>
     </svg>
   );

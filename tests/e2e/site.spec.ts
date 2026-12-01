@@ -126,7 +126,7 @@ test("menú móvil: abre, Esc cierra y devuelve el foco, los enlaces cierran el 
 test("botón fijo de móvil: no repite la llamada del hero ni del formulario", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const bar = page.locator("div.fixed.bottom-0");
+  const bar = page.locator("[data-mobile-cta]");
   await expect(bar).toHaveAttribute("aria-hidden", "true");
   await page.evaluate(() => document.getElementById("servicios")!.scrollIntoView({ behavior: "instant" }));
   await expect(bar).toHaveAttribute("aria-hidden", "false");
@@ -168,7 +168,7 @@ test("formulario: valida, conserva datos y no finge el envío sin credenciales",
   await page.getByRole("button", { name: "Enviar" }).click();
 
   await expect(page.locator("form [role=alert]")).toContainText("no se ha enviado nada");
-  await expect(page.getByText("Enviado.")).toHaveCount(0);
+  await expect(page.getByText("Mensaje enviado")).toHaveCount(0);
   await expect(page.getByLabel("Nombre")).toHaveValue("Persona de prueba");
   await expect(page.getByLabel("Plazo")).toHaveValue("Lo antes posible");
 
@@ -191,19 +191,11 @@ test("teclado: el primer Tab muestra el salto al contenido", async ({ page }) =>
   await expect(page).toHaveURL(/#contenido$/);
 });
 
-test("anotaciones: trazos en escritorio, ninguno en móvil", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  await expect(page.locator(".ann-drawn .ann-path").first()).toBeAttached();
-  await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator(".ann-path")).toHaveCount(0);
-});
-
 test("movimiento reducido: sin animaciones de entrada ni scroll suave", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const styles = await page.evaluate(() => ({
-    hero: getComputedStyle(document.querySelector(".hero-ink")!).animationName,
+    hero: getComputedStyle(document.querySelector(".hero-fade")!).animationName,
     scroll: getComputedStyle(document.documentElement).scrollBehavior,
   }));
   expect(styles).toEqual({ hero: "none", scroll: "auto" });
@@ -262,18 +254,55 @@ test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimient
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-motion", "");
   await expect(html).toHaveClass(/\blenis\b/);
-  // La cinta se mueve sola.
-  const track = page.locator("[data-marquee]");
-  const x0 = await track.evaluate((el) => el.getBoundingClientRect().x);
-  await page.waitForTimeout(600);
-  expect(await track.evaluate((el) => el.getBoundingClientRect().x)).toBeLessThan(x0);
   // Los títulos divididos se restauran al terminar: el DOM vuelve a ser el de React.
-  await expect(page.locator("h1 .split-word")).toHaveCount(0, { timeout: 5000 });
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("no pueden fallar");
+  await page.locator("#servicios-titulo").scrollIntoViewIfNeeded();
+  await expect(page.locator("#servicios-titulo div")).toHaveCount(0, { timeout: 5000 });
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("lo resuelve");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(html).not.toHaveAttribute("data-motion", "");
   await expect(html).not.toHaveClass(/\blenis\b/);
-  await expect(page.locator(".marquee-track > [aria-hidden='true']").first()).toBeHidden();
+});
+
+test("servicios: pestañas con teclado en escritorio y acordeón en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#servicios");
+  const tabs = page.getByRole("tab");
+  await expect(tabs).toHaveCount(7);
+  await tabs.first().focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(tabs.nth(1)).toBeFocused();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("tabpanel")).toContainText("hoja de cálculo");
+  await page.keyboard.press("End");
+  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  const items = page.locator("#servicios details");
+  await expect(items).toHaveCount(7);
+  await expect(items.first()).toHaveAttribute("open", "");
+  await items.nth(2).locator("summary").click();
+  await expect(items.nth(2)).toHaveAttribute("open", "");
+  // Acordeón exclusivo: al abrir uno se cierra el anterior.
+  await expect(items.first()).not.toHaveAttribute("open", "");
+});
+
+test("proyectos destacados: seis, con captura y caso de estudio", async ({ page }) => {
+  await page.goto("/");
+  const stages = page.locator("#proyectos a[data-cursor]");
+  await expect(stages).toHaveCount(6);
+  for (const slug of ["a-pie-de-tierra", "pdf-studio", "trading-simulator-pro", "graduado-social-red", "jarvis", "pabloku"]) {
+    await expect(page.locator(`#proyectos a[data-cursor][href='/proyectos/${slug}']`)).toHaveCount(1);
+  }
+});
+
+test("formulario: el tipo de proyecto y el presupuesto se conservan tras un error", async ({ page }) => {
+  await page.goto("/contacto");
+  await page.getByRole("radio", { name: "Automatización de procesos" }).check({ force: true });
+  await page.getByRole("radio", { name: "Aún no lo sé" }).check({ force: true });
+  await page.getByRole("button", { name: "Enviar" }).click();
+  await expect(page.getByLabel("Nombre")).toBeFocused();
+  await expect(page.getByRole("radio", { name: "Automatización de procesos" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Aún no lo sé" })).toBeChecked();
 });

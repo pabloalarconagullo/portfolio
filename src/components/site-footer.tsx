@@ -3,60 +3,77 @@ import Link from "next/link";
 import { site } from "@content/site";
 import { navItems } from "@/lib/nav";
 
+/**
+ * Pie: una última llamada a gran tamaño («Hablemos», que se ensancha con el scroll y lleva al
+ * contacto), el correo y la navegación. El nombre a todo el ancho ya está en el hero: aquí no se repite.
+ */
 export function SiteFooter() {
   return (
-    <footer className="blue-field relative overflow-hidden pb-28 pt-20 sm:pb-10 md:pt-28">
-      <div className="shell grid gap-14 md:grid-cols-[minmax(0,1fr)_auto] md:gap-20">
-        <div>
-          <p className="t-h2 max-w-[13ch]">¿Tienes algo entre manos?</p>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-            <span data-magnetic="" className="inline-block">
-              <Link href="/contacto" className="btn btn-on-blue">
-                Pedir presupuesto
-              </Link>
-            </span>
-            {site.email && (
-              <a href={`mailto:${site.email}`} className="py-2 font-semibold underline decoration-white/40 underline-offset-[0.25em] hover:decoration-marker">
-                {site.email}
-              </a>
-            )}
-          </div>
+    <footer className="theme-night relative overflow-hidden border-t border-line pb-28 pt-20 sm:pb-10 md:pt-28">
+      <div className="shell">
+        <p className="t-lead max-w-[34ch]">¿Tienes un problema que merece su propia herramienta?</p>
+        <Link
+          href="/contacto"
+          className="group mt-6 block w-fit max-w-full text-white transition-colors duration-300 hover:text-lime focus-visible:text-lime"
+        >
+          <span data-stretch="" className="wordmark block text-[clamp(3.5rem,15vw,15rem)]">
+            Hablemos
+          </span>
+          <span className="sr-only">: empezar un proyecto</span>
+        </Link>
+        <div data-hide-mobile-cta="" className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+          <Link href="/contacto" className="btn btn-lime">
+            Empezar un proyecto
+          </Link>
+          {site.email && (
+            <a href={`mailto:${site.email}`} className="link-line py-2 text-[1.1rem] font-semibold">
+              {site.email}
+            </a>
+          )}
         </div>
-        <nav aria-label="Pie de página" className="grid grid-cols-2 gap-x-12 gap-y-8 text-[0.95rem] md:flex md:flex-col">
+      </div>
+
+      <div className="shell mt-20 grid gap-10 border-t border-line pt-10 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto]">
+        <div className="max-w-[30ch]">
+          <p className="font-bold">{site.name ?? "Portfolio"}</p>
+          <p className="mt-1 text-fg-2">
+            {site.role}
+            {site.location && `. ${site.location}`}
+          </p>
+        </div>
+        <nav aria-label="Pie de página" className="grid grid-cols-2 gap-x-12 gap-y-8 text-[0.95rem] sm:grid-cols-3 md:gap-x-16">
           <ul className="flex flex-col">
             {navItems.map((item) => (
               <li key={item.id}>
-                <Link href={item.href} className="footer-link inline-block py-1">
+                <Link href={item.href} className="footer-link inline-block py-1.5">
                   {item.label}
                 </Link>
               </li>
             ))}
+          </ul>
+          <ul className="flex flex-col">
             <li>
-              <Link href="/proyectos" className="footer-link inline-block py-1">
+              <Link href="/proyectos" className="footer-link inline-block py-1.5">
                 Todos los proyectos
               </Link>
             </li>
+            {site.profiles.map((profile) => (
+              <li key={profile.href}>
+                <a href={profile.href} target="_blank" rel="noopener me" className="footer-link inline-block py-1.5">
+                  {profile.label}
+                  <span className="sr-only"> (se abre en otra pestaña)</span>
+                </a>
+              </li>
+            ))}
           </ul>
-          {site.profiles.length > 0 && (
-            <ul className="flex flex-col">
-              {site.profiles.map((profile) => (
-                <li key={profile.href}>
-                  <a href={profile.href} target="_blank" rel="noopener me" className="footer-link inline-block py-1">
-                    {profile.label}
-                    <span className="sr-only"> (se abre en otra pestaña)</span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )}
-          <ul className="flex flex-col text-white/80">
+          <ul className="flex flex-col text-fg-2">
             <li>
-              <Link href="/aviso-legal" className="footer-link inline-block py-1">
+              <Link href="/aviso-legal" className="footer-link inline-block py-1.5">
                 Aviso legal
               </Link>
             </li>
             <li>
-              <Link href="/privacidad" className="footer-link inline-block py-1">
+              <Link href="/privacidad" className="footer-link inline-block py-1.5">
                 Privacidad
               </Link>
             </li>
@@ -64,16 +81,9 @@ export function SiteFooter() {
         </nav>
       </div>
 
-      {site.name && (
-        // Firma gigante: decorativa (el nombre ya está en la cabecera); el scroll la ensancha.
-        <p aria-hidden="true" data-stretch="" className="wordmark mt-20 select-none px-2 text-center text-[11.5vw] text-white md:mt-28">
-          {site.name}
-        </p>
-      )}
-
-      <div className="shell mt-10 flex flex-wrap justify-between gap-4 border-t border-white/20 pt-6 text-sm text-white/80">
+      <div className="shell mt-12 flex flex-wrap justify-between gap-4 text-sm text-fg-2">
         <p>
-          © {new Date().getFullYear()} {site.name ?? site.legal.owner ?? "Portfolio"}
+          © {new Date().getFullYear()} {site.legal.owner ?? site.name ?? "Portfolio"}
         </p>
         <p>Diseñado y programado a mano.</p>
       </div>

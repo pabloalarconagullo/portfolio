@@ -2,29 +2,29 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { navItems } from "@/lib/nav";
 
+import { Logo } from "./logo";
+
+/**
+ * Cabecera flotante: el sello y el nombre a la izquierda y, a la derecha, un «dock» oscuro
+ * translúcido con la navegación y la llamada a la acción. Se lee igual sobre las secciones
+ * oscuras y sobre las claras. Se aparta al bajar y vuelve al subir.
+ */
 export function SiteHeader({ name }: { name: string | null }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [active, setActive] = useState<string | null>(null);
-  const [hovered, setHovered] = useState<string | null>(null);
-  const navRef = useRef<HTMLDivElement>(null);
-  const toggleRef = useRef<HTMLButtonElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Al bajar, la cabecera se aparta para dejar sitio al contenido; al subir, vuelve.
     let last = window.scrollY;
     const onScroll = () => {
       const y = window.scrollY;
-      setScrolled(y > 8);
       if (Math.abs(y - last) > 6) {
-        setHidden(y > last && y > 480);
+        setHidden(y > last && y > 520);
         last = y;
       }
     };
@@ -57,8 +57,8 @@ export function SiteHeader({ name }: { name: string | null }) {
   // Menú móvil: Esc cierra, el foco entra en el panel y vuelve al botón.
   useEffect(() => {
     if (!open) return;
-    const toggle = toggleRef.current;
-    panelRef.current?.querySelector<HTMLElement>("a")?.focus();
+    const toggle = document.getElementById("menu-toggle");
+    document.querySelector<HTMLElement>("#menu-movil a")?.focus();
     document.documentElement.style.overflow = "hidden";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
@@ -71,84 +71,71 @@ export function SiteHeader({ name }: { name: string | null }) {
     };
   }, [open]);
 
-  // La píldora de la navegación sigue al ratón y, si no, se queda en la sección visible.
-  const target = hovered ?? active;
-  useLayoutEffect(() => {
-    const list = navRef.current;
-    if (!list) return;
-    const place = () => {
-      const link = target ? list.querySelector<HTMLElement>(`[data-nav="${target}"]`) : null;
-      list.style.setProperty("--pill-x", `${link?.offsetLeft ?? 0}px`);
-      list.style.setProperty("--pill-w", `${link?.offsetWidth ?? 0}px`);
-      list.style.setProperty("--pill-o", link ? "1" : "0");
-    };
-    place();
-    const resize = new ResizeObserver(place);
-    resize.observe(list);
-    return () => resize.disconnect();
-  }, [target]);
-
   const close = () => setOpen(false);
 
   return (
     <header
       data-hidden={hidden && !open ? "" : undefined}
-      className={`site-header sticky top-0 z-50 bg-paper/85 backdrop-blur-md backdrop-saturate-150 ${
-        scrolled || open ? "border-b border-rule" : "border-b border-transparent"
-      }`}
+      className="site-header fixed inset-x-0 top-0 z-50 text-white"
+      style={{ viewTransitionName: "site-header" }}
     >
       <a
         href="#contenido"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:bg-ink focus:px-3 focus:py-2 focus:text-paper"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-10 focus:rounded-full focus:bg-lime focus:px-4 focus:py-2 focus:text-ink"
       >
         Saltar al contenido
       </a>
-      <div className="shell flex h-[var(--header-h)] items-center justify-between gap-6">
-        <Link href="/" className="t-wide flex items-center gap-2.5 text-[1.05rem] font-extrabold tracking-[-0.03em] [--wdth:110]" onClick={close}>
-          <span aria-hidden="true" className="relative grid size-9 shrink-0 place-items-center rounded-full bg-cobalt">
-            <span className="absolute inset-[3px] rounded-full border border-dashed border-marker/70" />
-            <span className="text-[0.7rem] leading-none font-extrabold tracking-[-0.02em] text-marker">PA</span>
-          </span>
+      <div className="shell flex h-[var(--header-h)] items-center justify-between gap-4 pt-3">
+        <Link
+          href="/"
+          onClick={close}
+          className="dock flex min-h-12 items-center gap-2.5 rounded-full py-1.5 pl-1.5 pr-4 text-[1rem] font-bold tracking-[-0.02em]"
+        >
+          <Logo className="size-9 shrink-0" />
           {name ?? <span className="pending">Pendiente: tu nombre</span>}
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
-          <div ref={navRef} onMouseLeave={() => setHovered(null)} className="relative rounded-full bg-paper-2 p-1">
-            <span aria-hidden="true" className="slider-pill bg-paper opacity-[var(--pill-o,0)] shadow-[0_2px_10px_-2px_rgb(15_20_32/0.18)] [--pill-y:0.25rem] [--pill-h:calc(100%-0.5rem)]" />
+        <div className="dock flex min-h-12 items-center gap-1 rounded-full p-1.5">
+          <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex items-center text-[0.95rem]">
               {navItems.map((item) => (
                 <li key={item.id}>
                   <Link
                     href={item.href}
-                    data-nav={item.id}
-                    onMouseEnter={() => setHovered(item.id)}
-                    onFocus={() => setHovered(item.id)}
-                    onBlur={() => setHovered(null)}
-                    className={`relative z-10 inline-block rounded-full px-4 py-2 font-medium transition-colors ${
-                      active === item.id ? "text-cobalt" : "text-ink"
-                    }`}
                     aria-current={active === item.id ? "true" : undefined}
+                    className={`inline-flex min-h-9 items-center rounded-full px-3.5 font-medium transition-colors xl:px-4 ${
+                      active === item.id ? "bg-white/12 text-white" : "text-white/75 hover:text-white"
+                    }`}
                   >
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <Link href="/contacto" className="btn btn-primary hidden min-h-11 px-5 py-2 text-[0.95rem] sm:inline-flex" onClick={close}>
-            Pedir presupuesto
+          </nav>
+          <Link href="/contacto" onClick={close} className="btn btn-lime btn-sm hidden sm:inline-flex">
+            Empezar un proyecto
           </Link>
           <button
-            ref={toggleRef}
+            id="menu-toggle"
             type="button"
-            className="btn btn-quiet min-h-11 px-5 py-2 text-[0.95rem] lg:hidden"
+            className="inline-flex min-h-9 items-center gap-2 rounded-full px-4 font-semibold lg:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             onClick={() => setOpen((v) => !v)}
           >
+            <span aria-hidden="true" className="relative block h-2.5 w-4">
+              <span
+                className={`absolute left-0 h-[2px] w-4 rounded bg-current transition-transform duration-300 ${
+                  open ? "top-1 rotate-45" : "top-0"
+                }`}
+              />
+              <span
+                className={`absolute left-0 h-[2px] w-4 rounded bg-current transition-transform duration-300 ${
+                  open ? "top-1 -rotate-45" : "top-2"
+                }`}
+              />
+            </span>
             {open ? "Cerrar" : "Menú"}
           </button>
         </div>
@@ -156,24 +143,29 @@ export function SiteHeader({ name }: { name: string | null }) {
 
       <div
         id="menu-movil"
-        ref={panelRef}
         data-lenis-prevent=""
         hidden={!open}
-        className="h-[calc(100dvh-var(--header-h))] overflow-y-auto border-t border-rule bg-paper lg:hidden"
+        className="theme-night fixed inset-x-0 bottom-0 top-0 -z-10 overflow-y-auto pt-[calc(var(--header-h)+1.5rem)] lg:hidden"
       >
-        <nav aria-label="Menú móvil" className="shell py-8">
+        <nav aria-label="Menú móvil" className="shell flex min-h-full flex-col pb-10">
           <ul className="flex flex-col">
-            {navItems.map((item) => (
-              <li key={item.id} className="border-b border-rule">
-                <Link href={item.href} onClick={close} className="t-wide block py-4 text-[2.4rem] font-extrabold leading-none tracking-[-0.045em] hover:text-cobalt">
+            {navItems.map((item, i) => (
+              <li key={item.id} className="menu-item border-b border-line" style={{ ["--i" as string]: i }}>
+                <Link
+                  href={item.href}
+                  onClick={close}
+                  className="t-wide block py-4 text-[clamp(2.2rem,9vw,3.5rem)] font-extrabold leading-none tracking-[-0.05em] [--wdth:122] hover:text-volt-soft"
+                >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <Link href="/contacto" onClick={close} className="btn btn-primary mt-8 w-full">
-            Pedir presupuesto
-          </Link>
+          <div className="menu-item mt-auto pt-10" style={{ ["--i" as string]: navItems.length }}>
+            <Link href="/contacto" onClick={close} className="btn btn-lime w-full">
+              Empezar un proyecto
+            </Link>
+          </div>
         </nav>
       </div>
     </header>

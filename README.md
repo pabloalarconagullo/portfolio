@@ -1,11 +1,13 @@
-# Portfolio · «Notas al margen»
+# Portfolio · «Del problema a la herramienta»
 
-Portfolio personal de desarrollo web. La web se lee como un documento cuidado: el texto principal habla al cliente
-y, al margen, un bolígrafo azul anota las decisiones técnicas de cada proyecto. En las capturas, unas marcas numeradas
-señalan lo que comenta cada nota.
+Portfolio personal de desarrollo web. Dos superficies que se apilan como hojas de un expediente: tinta azul nocturna
+() y papel blanco frío, con el ultramar de la marca para la acción y la lima solo como señal (foco, selección,
+botón principal). Una sola familia tipográfica, Archivo variable, usada con su eje de anchura: expandida para titulares,
+normal para leer. El atrevimiento está en el hero: el nombre a todo el ancho y tres ventanas con capturas reales que se
+mueven con el cursor. Cada proyecto destacado lleva el color de su propia interfaz como escenario.
 
 Stack: Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. Animaciones con GSAP (ScrollTrigger y
-SplitText) y scroll suave con Lenis; los trazos del bolígrafo y las entradas sencillas son CSS. Fondo siempre blanco.
+SplitText) y scroll suave con Lenis; las entradas sencillas y la entrada del hero son CSS.
 
 ## Comandos
 
@@ -22,7 +24,7 @@ npm run test:e2e   # pruebas de extremo a extremo (compila y arranca producción
 Las pruebas (`tests/e2e/site.spec.ts`, Playwright + axe-core) recorren todas las páginas del sitemap y comprueban:
 errores de consola, red e hidratación; accesibilidad WCAG 2.2 AA en claro y oscuro; SEO básico; enlaces internos;
 desbordamiento horizontal de 320 a 1440 px; menú móvil; botón fijo de móvil; filtros; formulario; teclado;
-anotaciones y movimiento reducido. Si defines `RESEND_API_KEY`, la prueba del formulario se salta para no enviar correos.
+servicios (pestañas con teclado y acordeón móvil), proyectos destacados y movimiento reducido. Si defines `RESEND_API_KEY`, la prueba del formulario se salta para no enviar correos.
 
 ## Qué tienes que personalizar
 
@@ -32,8 +34,8 @@ discontinuo, para que no se publique sin querer.
 | Archivo | Qué |
 |---|---|
 | `content/site.ts` | Rol y presentación «Sobre mí» (**PROPUESTOS**), nombre, ubicación, **dominio** (`url`), correo, canales (WhatsApp, agenda…), perfiles, disponibilidad, rangos de presupuesto y datos legales (titular, NIF, dirección). |
-| `content/site.ts` → `hero` | Titular, entradilla y notas al margen. Textos **PROPUESTOS**: cámbialos por los tuyos. `[texto](id)` anota una palabra con la nota de ese `id`. |
-| `content/services.ts` | Servicios, entregables y pasos del proceso. Textos **PROPUESTOS**. |
+| `content/site.ts` → `hero` y `about` | Titular, entradilla, descripción para buscadores, frase de «Sobre mí», forma de trabajar y tecnologías. Textos **PROPUESTOS**. |
+| `content/services.ts` | Siete servicios (problema, para quién, qué desarrollo, qué aporta y proyectos que lo demuestran) y los cinco pasos del proceso. Textos **PROPUESTOS**. |
 | `content/projects.ts` | Proyectos. Los textos salen de los README de tus carpetas en `X:\PABLO\PROYECTO` y las capturas de sus propias pruebas o de la app arrancada en local con datos de ejemplo ficticios. Revisa que todo sea publicable. |
 | `src/app/privacidad`, `src/app/aviso-legal` | Textos legales **provisionales**: revísalos antes de publicar. |
 
@@ -81,25 +83,25 @@ porque no hay clave en este equipo.
 - `src/app/page.tsx`: portada (hero, proyectos, servicios, proceso, sobre mí, contacto).
 - `src/app/proyectos/page.tsx` y `src/app/proyectos/[slug]/page.tsx`: índice filtrable y caso de cada proyecto.
 - `src/app/contacto/page.tsx` y `src/app/actions.ts`: página de contacto y acción de servidor del formulario.
-- `src/components/annotation-layer.tsx`: subrayados y guías del bolígrafo (solo en pantallas de 70rem o más).
-- `src/components/annotated-figure.tsx`: captura con marcas numeradas y notas al margen.
-- `src/app/globals.css`: tokens de color (claro y oscuro), tipografía y estilos del sistema.
+- `src/components/hero.tsx` y `hero-stage.tsx`: primera pantalla y paralaje de las ventanas con el cursor.
+- `src/components/selected-work.tsx`: los seis proyectos destacados (`selectedSlugs` y `tone` en `content/projects.ts`).
+- `src/components/services-explorer.tsx`: servicios en pestañas (escritorio) y acordeón (móvil).
+- `src/app/globals.css`: tokens de color (superficies `.theme-night`, `.theme-paper`), tipografía y estilos del sistema.
 
 ## Accesibilidad y rendimiento
 
-- Las notas son texto normal: sin JavaScript la web se lee entera. Las líneas son decorativas (`aria-hidden`).
+- Sin JavaScript la web se lee entera: nada se oculta hasta que el script confirma que puede mostrarlo.
 - Animaciones con GSAP y Lenis (`src/components/motion/`), declaradas con atributos:
-  - `data-split="words"`: el titular se enfoca palabra a palabra; `data-split="lines"`: los títulos de sección suben
-    por líneas desde detrás de una máscara. Al terminar se restaura el texto original.
-  - `data-marquee`: cinta de tecnologías que acelera y cambia de sentido con la velocidad del scroll y se para bajo
-    el ratón. `data-parallax`: el elemento se desplaza más despacio que la página. `data-magnetic`: botones que siguen al puntero.
+  - `data-split="lines"`: los títulos de sección suben por líneas desde detrás de una máscara. Al terminar se restaura el texto original.
+  - `data-parallax`: el elemento se desplaza más despacio que la página. `data-magnetic`: botones que siguen al puntero.
+    `data-cursor`: la etiqueta «Ver caso» sigue al puntero sobre las capturas.
   - `data-process`: en escritorio, la línea de tiempo se queda fija mientras el scroll rellena el progreso y enciende
     cada paso.
   - Los precios cuentan hasta su importe al aparecer y al cambiar de grupo; la cabecera se aparta al bajar y vuelve
-    al subir; las marcas de las capturas laten al aparecer; barra de progreso de lectura en la portada.
+    al subir; barra de progreso de lectura en la portada y en los casos.
 - Animaciones CSS:
-  - Los bloques suben al llegar a ellos; las capturas se revelan de arriba abajo y después aparecen sus marcas
-    numeradas; los pasos del proceso dibujan su filete. Se controla con
+  - Los bloques suben al llegar a ellos; las capturas se descubren de abajo arriba con un ligero zoom; los
+    principios de «Sobre mí» dibujan su filete. Se controla con
     `data-reveal` (`""`, `"fade"`, `"figure"`, `"rule"`) y `--i` para escalonar; lo activa
     `src/components/reveal-observer.tsx`.
   - Al abrir un caso desde la portada, su captura viaja a la nueva página (View Transitions de React, Chromium,

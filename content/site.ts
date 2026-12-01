@@ -4,15 +4,9 @@
  * Todo lo que vale `null` es un dato que solo tú conoces: mientras no lo rellenes,
  * la web muestra una marca visible «Pendiente» en su lugar (o lo oculta si es opcional).
  *
- * Los textos marcados con «PROPUESTO» los he redactado yo a partir de tus proyectos:
- * revísalos y cámbialos por tus palabras.
+ * Los textos marcados con «PROPUESTO» los he redactado a partir de tus proyectos y de tu
+ * web profesional, sin añadir años de experiencia, clientes ni cifras: cámbialos por tus palabras.
  */
-
-export type HeroNote = {
-  /** Debe coincidir con la marca `[texto](id)` del titular. */
-  id: string;
-  text: string;
-};
 
 export type ContactChannel = {
   label: string;
@@ -21,10 +15,12 @@ export type ContactChannel = {
   value: string;
 };
 
+export type Principle = { title: string; text: string };
+
 export const site = {
   /** Tu nombre tal y como quieres que aparezca. */
   name: "Pablo Alarcón" as string | null,
-  /** Cómo te presentas en una línea. PROPUESTO. */
+  /** Cómo te presentas en una línea. */
   role: "Graduado Social y desarrollador web" as string | null,
   /** Ciudad o zona desde la que trabajas. Opcional. */
   location: "Elche, Alicante" as string | null,
@@ -53,55 +49,68 @@ export const site = {
   availability: null as string | null,
 
   hero: {
-    /**
-     * PROPUESTO. Las partes `[texto](id)` se anotan al margen con la nota del mismo id.
-     */
-    headline:
-      "[Construyo](pruebas) aplicaciones web para el trabajo de cada día: [documentos](local), plazos y datos que no pueden fallar.",
+    /** PROPUESTO. Titular principal (es el h1 de la portada). */
+    headline: "Del problema real a la herramienta que lo resuelve.",
     /** PROPUESTO. */
     intro:
-      "Webs, herramientas internas y [aplicaciones](plataformas) a medida, diseñadas y programadas de principio a fin: de la primera conversación a la puesta en marcha.",
-    /** PROPUESTO, a partir de lo que hacen tus proyectos. */
-    notes: [
-      {
-        id: "pruebas",
-        text: "Con pruebas automáticas en un navegador real (Playwright) en varios de los proyectos.",
-      },
-      {
-        id: "local",
-        text: "Varias aplicaciones procesan los archivos en tu propio equipo, sin subirlos a ningún servidor.",
-      },
-      {
-        id: "plataformas",
-        text: "Web, escritorio (Electron) y móvil instalable (PWA).",
-      },
-    ] satisfies HeroNote[],
+      "Diseño y programo webs, aplicaciones a medida y automatizaciones. Como Graduado Social, conozco por dentro el trabajo de una empresa: construyo herramientas que se usan cada día.",
+    /** Descripción para buscadores y redes sociales (50–160 caracteres). PROPUESTO. */
+    description:
+      "Webs profesionales, aplicaciones a medida, automatización y software de escritorio y móvil, diseñados y programados de principio a fin por Pablo Alarcón.",
   },
 
   about: {
+    /** PROPUESTO. Frase de entrada de la sección «Sobre mí». */
+    statement: "Entiendo el problema antes de escribir la primera línea de código.",
     /**
      * Párrafos sobre ti. PROPUESTOS: redactados solo con datos de tu web profesional y de tus
      * proyectos (sin años de experiencia, clientes ni cifras). Cámbialos por tus palabras.
      */
     paragraphs: [
       "Soy Graduado Social en Elche (Alicante), especializado en Derecho del Trabajo y de la Seguridad Social. Contratos, nóminas, despidos y plazos son mi trabajo diario, y de ahí salen muchas de las herramientas que ves en esta web.",
-      "Diseño y programo cada proyecto de principio a fin: webs profesionales como la mía o Graduado Social Red, aplicaciones de escritorio, herramientas que funcionan sin conexión y hasta un juego de deducción.",
-      "Conozco por dentro el trabajo de un despacho: notificaciones con plazos que no pueden pasarse, documentos con datos personales y sentencias que hay que citar con exactitud. Por eso construyo herramientas que se pueden comprobar, que no sacan los datos del equipo cuando no hace falta y que se explican sin letra pequeña.",
-      "Si en tu despacho o en tu empresa hay una tarea que te roba horas cada semana, cuéntamela.",
+      "Diseño y programo cada proyecto de principio a fin: webs profesionales, aplicaciones de escritorio, apps móviles, herramientas que funcionan sin conexión y hasta juegos de lógica.",
+      "Conozco por dentro el trabajo de un despacho: notificaciones con plazos que no pueden pasarse, documentos con datos personales y sentencias que hay que citar con exactitud. Por eso construyo herramientas que se pueden comprobar y que se explican sin letra pequeña.",
     ] as string[],
+    /** Forma de trabajar. PROPUESTO: cada punto sale de lo que hacen tus proyectos. */
+    principles: [
+      {
+        title: "Se puede comprobar",
+        text: "Pruebas automáticas, también en un navegador real con Playwright, en los proyectos que lo necesitan.",
+      },
+      {
+        title: "Tus datos, donde deben estar",
+        text: "Si los documentos son sensibles, la aplicación trabaja en tu equipo y no los sube a ningún servidor.",
+      },
+      {
+        title: "Sin letra pequeña",
+        text: "Cuando un dato no consta o no es fiable, la herramienta lo dice en lugar de inventarlo.",
+      },
+      {
+        title: "Una sola persona responsable",
+        text: "Diseño, código, publicación y mantenimiento: hablas siempre con quien construye.",
+      },
+    ] satisfies Principle[],
+    /** Tecnologías agrupadas (todas aparecen en los proyectos publicados). */
+    toolkit: [
+      { group: "Webs e interfaces", items: ["Next.js", "React", "TypeScript", "Astro", "Tailwind CSS", "GSAP"] },
+      { group: "Escritorio y móvil", items: ["Electron", "Expo", "React Native", "PWA"] },
+      { group: "Servidor y datos", items: ["Node.js", "Python", "FastAPI", "Supabase", "SQLite", "Cloudflare Workers"] },
+      { group: "Inteligencia artificial", items: ["Claude API", "Ollama", "Whisper"] },
+      { group: "Calidad", items: ["Vitest", "Playwright"] },
+    ],
   },
 
   contact: {
     /** PROPUESTO. */
-    title: "Cuéntame qué necesitas",
+    title: "Cuéntame qué quieres construir",
     /** PROPUESTO. */
     intro:
       "Explícame el problema con tus palabras, aunque aún no sepas cómo resolverlo. Te contesto con preguntas concretas o con una primera propuesta.",
     /**
-     * Rangos de presupuesto que ofreces en el formulario, p. ej. ["Menos de 2.000 €", "2.000–5.000 €"].
-     * Si la lista está vacía, el campo no aparece.
+     * Rangos de presupuesto que ofreces en el formulario. PROPUESTOS: cámbialos o deja la lista
+     * vacía para que el campo no aparezca.
      */
-    budgets: [] as string[],
+    budgets: ["Menos de 500 €", "Entre 500 y 2.000 €", "Más de 2.000 €", "Aún no lo sé"] as string[],
     timelines: ["Lo antes posible", "En los próximos 1–3 meses", "Sin fecha, estoy explorando"],
   },
 

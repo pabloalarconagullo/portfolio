@@ -36,7 +36,8 @@ export const pricing = {
   /**
    * Aclaración fiscal bajo los precios. Mientras sea `null` se muestra «Pendiente».
    */
-  taxNote: "Precios sin IVA. Bajo cada importe tienes el total con el 21 % de IVA incluido." as string | null,
+  taxNote:
+    "Los importes no incluyen IVA. Bajo cada precio tienes el total con el 21 % de IVA incluido, que es lo que pagas si contratas como particular." as string | null,
   groups: [
     {
       id: "diseno",

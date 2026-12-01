@@ -35,13 +35,18 @@ export function MobileCta() {
 
   return (
     <div
+      data-mobile-cta=""
       className={`fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] sm:hidden ${
-        hidden ? "translate-y-full" : ""
+        hidden ? "translate-y-[120%]" : ""
       }`}
       aria-hidden={hidden}
     >
-      <Link href="/contacto" className="btn btn-primary w-full shadow-[0_12px_30px_-8px_rgb(29_47_214/0.6)]" tabIndex={hidden ? -1 : undefined}>
-        Pedir presupuesto
+      <Link
+        href="/contacto"
+        className="btn btn-lime w-full shadow-[0_14px_34px_-10px_rgb(8_11_31/0.7)]"
+        tabIndex={hidden ? -1 : undefined}
+      >
+        Empezar un proyecto
       </Link>
     </div>
   );
