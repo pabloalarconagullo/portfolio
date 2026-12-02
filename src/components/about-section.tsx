@@ -10,7 +10,7 @@ import { Section } from "./section";
 
 /**
  * Sobre mí: una frase de entrada, la historia en pocos párrafos, la forma de trabajar y el perfil
- * con las tecnologías. La foto es la misma que publica la web profesional; sin fechas ni cifras inventadas.
+ * con las tecnologías. La foto es la de su perfil de freelance; sin fechas ni cifras inventadas.
  */
 export function AboutSection() {
   const { statement, paragraphs, principles, toolkit } = site.about;
@@ -21,7 +21,7 @@ export function AboutSection() {
         <figure data-reveal="figure" className="relative mx-auto w-full max-w-[26rem] overflow-hidden rounded-[1.75rem] bg-night md:order-2 md:mx-0 md:justify-self-end xl:-mt-[25rem]">
           <Image
             src={photo}
-            alt={site.name ? `Retrato de ${site.name} con traje oscuro y corbata, en blanco y negro.` : "Retrato en blanco y negro."}
+            alt={site.name ? `${site.name} sentado en su puesto de trabajo, con camisa azul clara, delante de dos monitores con código.` : "Retrato en su puesto de trabajo, delante de dos monitores con código."}
             placeholder="blur"
             sizes="(min-width: 64rem) 26rem, (min-width: 48rem) 40vw, 90vw"
             className="shot h-auto w-full rounded-none"
