@@ -24,6 +24,7 @@ const MOBILE = { width: 390, height: 844, dpr: 3, mobile: true };
 const BASES = {
   apiedetierra: process.env.APT_URL ?? "http://127.0.0.1:4321",
   trading: process.env.TRADING_URL ?? "http://127.0.0.1:5173",
+  cym: process.env.CYM_URL ?? "http://127.0.0.1:4318",
 };
 
 /** Rechaza avisos de cookies si aparecen (nunca acepta analítica). */
@@ -71,6 +72,37 @@ const groups = {
       { name: "que-hago", url: "https://pablo-alarcon.vercel.app/que-hago", device: DESKTOP },
       { name: "nomina", url: "https://pablo-alarcon.vercel.app/tu-nomina-explicada", device: DESKTOP },
       { name: "movil", url: "https://pablo-alarcon.vercel.app/", device: MOBILE },
+      {
+        // Imagen principal de la ficha: las notas de content/projects.ts van colocadas sobre ella, así
+        // que el encuadre (la etiqueta «Tipo de despido» arriba del todo) debe mantenerse.
+        name: "calculadora",
+        url: "https://pablo-alarcon.vercel.app/calculadora-indemnizacion-despido",
+        device: DESKTOP,
+        // Datos de ejemplo inventados: el cálculo se hace en el navegador y no se envía nada.
+        before: async (page) => {
+          await page.getByLabel("Fecha de inicio en la empresa").fill("2019-03-01");
+          await page.getByLabel("Fecha del despido").fill("2026-11-10");
+          await page.getByLabel(/Bruto mensual/).fill("1800");
+          await page.waitForTimeout(800);
+          await page.getByText("Tipo de despido", { exact: true }).first().evaluate((el) =>
+            window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 10),
+          );
+        },
+      },
+    ],
+  },
+  // Local: en CYM-WEB, `npm run build` y `npx next start -H 127.0.0.1 -p 4318`. Sin «Equipo» ni
+  // «Nosotros»: ahí salen nombres de personas reales. Las calculadoras llevan sus datos de ejemplo.
+  cym: {
+    slug: "cym-web",
+    local: true,
+    shots: [
+      { name: "inicio", url: `${BASES.cym}/`, device: DESKTOP },
+      { name: "servicio", url: `${BASES.cym}/servicios/asesoria-laboral/`, device: DESKTOP, scroll: 330 },
+      { name: "factura", url: `${BASES.cym}/herramientas/factura-iva-irpf/`, device: DESKTOP, scroll: 600 },
+      { name: "coste-trabajador", url: `${BASES.cym}/herramientas/coste-trabajador/`, device: DESKTOP, scroll: 640 },
+      { name: "calendario", url: `${BASES.cym}/calendario-fiscal/`, device: DESKTOP, scroll: 620 },
+      { name: "movil", url: `${BASES.cym}/`, device: MOBILE },
     ],
   },
   // Local: en «A pie de tierra/web», `npm run build` y `npx astro preview --host 127.0.0.1 --port 4321`.

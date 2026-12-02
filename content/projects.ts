@@ -8,7 +8,6 @@ import jurisprudenciaShot from "@/assets/projects/jurisprudencia.png";
 import lexlaboralShot from "@/assets/projects/lexlaboral.png";
 import localpdfShot from "@/assets/projects/localpdf.png";
 import miDiaShot from "@/assets/projects/mi-dia.png";
-import pabloAlarconShot from "@/assets/projects/pablo-alarcon.png";
 import panelVisitasShot from "@/assets/projects/panel-visitas.png";
 import all4plansShot from "@/assets/projects/all4plans.png";
 import pricepilotShot from "@/assets/projects/pricepilot.png";
@@ -51,6 +50,13 @@ import pabloAlarconInicio from "@/assets/projects/pablo-alarcon/inicio.webp";
 import pabloAlarconQueHago from "@/assets/projects/pablo-alarcon/que-hago.webp";
 import pabloAlarconNomina from "@/assets/projects/pablo-alarcon/nomina.webp";
 import pabloAlarconMovil from "@/assets/projects/pablo-alarcon/movil.webp";
+import pabloAlarconCalculadora from "@/assets/projects/pablo-alarcon/calculadora.webp";
+import cymInicio from "@/assets/projects/cym-web/inicio.webp";
+import cymServicio from "@/assets/projects/cym-web/servicio.webp";
+import cymFactura from "@/assets/projects/cym-web/factura.webp";
+import cymCosteTrabajador from "@/assets/projects/cym-web/coste-trabajador.webp";
+import cymCalendario from "@/assets/projects/cym-web/calendario.webp";
+import cymMovil from "@/assets/projects/cym-web/movil.webp";
 
 /**
  * Proyectos del portfolio.
@@ -162,16 +168,17 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Lenis", "Motion", "Resend"],
     notes: [
-      { text: "La cifra se calcula en el navegador: no se envía ningún dato.", at: { x: 75, y: 21 } },
+      { text: "La cifra se calcula en el navegador: no se envía ningún dato.", at: { x: 74, y: 41 } },
       {
         text: "Tramo de 45 días antes del 12/02/2012 y topes de 720 y 1.260 días (art. 56 y DT 11.ª ET).",
-        at: { x: 80, y: 41 },
+        at: { x: 81.5, y: 31 },
       },
-      { text: "El botón abre el formulario con el asunto «Despido» ya elegido.", at: { x: 63.6, y: 49 } },
+      { text: "Debajo, el resultado con su desglose: antigüedad computada, salario diario y días de indemnización.", at: { x: 27.5, y: 75 } },
+      { text: "El botón «Revisar mi caso contigo» abre el formulario con el asunto «Despido» ya elegido." },
     ],
     image: {
-      src: pabloAlarconShot,
-      alt: "Calculadora de indemnización por despido de la web: tipo de despido, fechas y salario a la izquierda y, a la derecha, la indemnización estimada con su desglose por tramos.",
+      src: pabloAlarconCalculadora,
+      alt: "Calculadora de indemnización por despido de la web con datos de ejemplo: tipo de despido, fechas y salario a la izquierda, una calculadora en 3D con la cifra y la curva de días a la derecha y, debajo, la indemnización estimada con su desglose.",
     },
     links: [{ label: "Visitar la web", href: "https://pablo-alarcon.vercel.app" }],
     gallery: [
@@ -762,7 +769,18 @@ export const projects: Project[] = [
       { text: "Analítica solo tras el consentimiento; sin él no se carga." },
       { text: "Transiciones entre páginas con View Transitions de React." },
     ],
+    image: {
+      src: cymInicio,
+      alt: "Portada de la web de la asesoría C&M: «Asesoría fiscal, laboral y contable en Elche», sobre una foto de una mano firmando documentos.",
+    },
     links: [],
+    gallery: [
+      { src: cymServicio, alt: "Página del servicio de asesoría laboral: cabecera con botón de consulta y teléfono, índice por pasos y resumen del servicio.", caption: "Página de servicio con índice por pasos." },
+      { src: cymFactura, alt: "Calculadora de factura con IVA y retención: base imponible, tipo de IVA y de IRPF, y la factura de ejemplo con el total y adónde va cada euro.", caption: "Calculadora de factura con IVA y retención." },
+      { src: cymCosteTrabajador, alt: "Calculadora del coste de un trabajador: salario bruto anual, tipo de contrato y grupo de cotización, con el coste total para la empresa y su desglose.", caption: "Coste de un trabajador para la empresa." },
+      { src: cymCalendario, alt: "Calendario fiscal: filtro por tipo de contribuyente, botón para añadir los plazos al calendario y lista de próximos vencimientos.", caption: "Calendario fiscal filtrado por contribuyente." },
+      { src: cymMovil, alt: "Portada de la web de la asesoría en el móvil, con botones de llamar y WhatsApp.", caption: "Versión móvil.", mobile: true },
+    ],
     visible: true,
   },
 
