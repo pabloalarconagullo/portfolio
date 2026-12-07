@@ -104,21 +104,24 @@ test.describe("primera pantalla de /negocios", () => {
     const h1 = page.getByRole("heading", { level: 1 });
     await expect(h1).toContainText("Webs para bares, talleres y comercios");
     await expect(page.locator("header[data-hide-mobile-cta]")).toContainText("350 €");
-    // Al menos un móvil de ejemplo y el botón de llamar, dentro de la primera pantalla.
-    await expect(page.locator(".hero-phones-strip a").first()).toBeInViewport();
+    // Al menos una web de ejemplo y el botón de llamar, dentro de la primera pantalla.
+    await expect(page.locator(".hero-sites-strip a").first()).toBeInViewport();
     await expect(page.getByRole("link", { name: /^Llamar/ }).first()).toBeInViewport();
   });
 
-  test("en escritorio, el selector cambia el móvil y su enlace", async ({ page }) => {
+  test("en escritorio, el selector cambia la web completa y su enlace", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/negocios");
-    const phone = page.locator(".hero-phone");
+    const phone = page.locator(".hero-site");
     await expect(phone).toBeInViewport();
     await expect(phone).toHaveAttribute("href", "/ejemplos/bar");
     await page.getByRole("button", { name: "Taller" }).click();
     await expect(page.getByRole("button", { name: "Taller" })).toHaveAttribute("aria-pressed", "true");
     await expect(phone).toHaveAttribute("href", "/ejemplos/taller");
-    await expect(phone.locator("img[data-active]")).toHaveAttribute("src", /taller/);
+    await expect(phone.locator(".hero-browser img[data-active]")).toHaveAttribute("src", /taller-completa/);
+    // La captura es la web entera (mucho más alta que ancha), no solo la primera pantalla.
+    const ratio = await phone.locator(".hero-browser img[data-active]").evaluate((i) => (i as HTMLImageElement).naturalHeight / (i as HTMLImageElement).naturalWidth);
+    expect(ratio).toBeGreaterThan(1.5);
   });
 });
 

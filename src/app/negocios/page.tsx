@@ -7,7 +7,7 @@ import { formatPrice, formatPriceWithVat, pricing } from "@content/pricing";
 import { getProject } from "@content/projects";
 import { site } from "@content/site";
 import { ContactButtons } from "@/components/contact-buttons";
-import { HeroPhones } from "@/components/hero-phones";
+import { HeroSites } from "@/components/hero-sites";
 import { PageTransition } from "@/components/page-transition";
 import { Section } from "@/components/section";
 
@@ -29,15 +29,15 @@ export default function NegociosPage() {
         className="theme-night pb-14 pt-[calc(var(--header-h)+1.75rem)] md:pb-24 lg:pt-[calc(var(--header-h)+3.5rem)]"
       >
         <div className="shell grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-x-8">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-5">
             <h1 className="t-h2 max-w-[16ch]">{negocios.headline}</h1>
             <p className="t-lead mt-5 max-w-[44ch] lg:mt-7">{negocios.intro}</p>
             <div className="mt-8 hidden lg:block">
               <ContactButtons lime />
             </div>
           </div>
-          <div className="lg:col-span-5">
-            <HeroPhones items={negocios.examples.map(({ slug, short, name }) => ({ slug, short, name }))} />
+          <div className="min-w-0 lg:col-span-7">
+            <HeroSites items={negocios.examples.map(({ slug, short, name }) => ({ slug, short, name }))} />
           </div>
           <div className="lg:hidden">
             <ContactButtons lime />
