@@ -1,76 +1,91 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 
+import { homeHero } from "@content/home";
 import { getProject } from "@content/projects";
 import { site } from "@content/site";
 
-import { ContactButtons } from "./contact-buttons";
-
 /**
- * Primera pantalla de la portada, para negocios: qué hago, para quién y desde cuánto, con
- * «Pide presupuesto» y el contacto directo. A la derecha, un collage de trabajo real: una web
- * publicada en un navegador y dos webs de ejemplo en el móvil.
+ * Primera pantalla de la portada, al estilo de las webs de agencia: a la izquierda el titular
+ * grande (las dos últimas líneas en el color de acento); a la derecha qué hago, los botones y dos
+ * garantías; debajo, una fila de tres webs en pantallas que se sale por los lados y por abajo.
  *
- * Un solo gesto al cargar: el titular abre su anchura (eje «wdth» de Archivo) y el collage se
- * monta pieza a pieza. Con «reducir movimiento», todo llega quieto.
+ * Un solo gesto al cargar: el titular abre su anchura y las pantallas suben una tras otra.
+ * Con «reducir movimiento», todo llega quieto.
  */
 export function Hero() {
-  const main = getProject(site.hero.work[0] ?? "");
+  const phone = site.channels.find((c) => c.href.startsWith("tel:"));
+  const headline = homeHero.lines.join(" ");
+  type Screen = { key: string; src: StaticImageData | string; label: string };
+  const screens = homeHero.screens.flatMap((s): Screen[] => {
+    if ("src" in s) return [{ key: s.label, src: s.src, label: s.label }];
+    const p = getProject(s.project);
+    return p?.image ? [{ key: s.label, src: p.image.src, label: s.label }] : [];
+  });
 
   return (
-    <section aria-labelledby="hero-titulo" className="hero theme-night lg:flex lg:min-h-svh lg:items-center">
-      <div className="shell grid w-full gap-14 pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 lg:grid-cols-12 lg:gap-x-8 lg:pt-[calc(var(--header-h)+4rem)]">
-        <div className="lg:col-span-6 lg:self-center">
-          <p className="t-label">
-            {site.role}
-            {site.location && ` en ${site.location}`}
-          </p>
-
-          <h1 id="hero-titulo" className="hero-title t-display mt-7 lg:text-[clamp(2.6rem,0.4rem+4vw,5rem)]">
-            <span className="sr-only">{site.hero.headline}</span>
+    <section aria-labelledby="hero-titulo" className="hero theme-night overflow-hidden">
+      <div className="shell grid gap-10 pt-[calc(var(--header-h)+2.5rem)] lg:grid-cols-12 lg:gap-x-8 lg:pt-[calc(var(--header-h)+4rem)]">
+        <div className="lg:col-span-7">
+          <p className="t-label">{homeHero.label}</p>
+          <h1 id="hero-titulo" className="hero-title t-display mt-6 lg:text-[clamp(2.6rem,0.4rem+4vw,5rem)]">
+            <span className="sr-only">{headline}</span>
             <span aria-hidden="true">
-              {site.hero.headlineLines.map((line) => (
-                <span key={line} className="lg:block lg:whitespace-nowrap">
+              {homeHero.lines.map((line, i) => (
+                <span key={line} className={`lg:block lg:whitespace-nowrap ${i >= homeHero.accentFrom ? "text-lime" : ""}`}>
                   {line}{" "}
                 </span>
               ))}
             </span>
           </h1>
-
-          <p className="t-lead mt-8 max-w-[42ch]">{site.hero.intro}</p>
-
-          <div data-hide-mobile-cta="" className="mt-10 flex flex-wrap gap-3">
-            <Link href="/#contacto" className="btn btn-lime">
-              Pide presupuesto
-            </Link>
-            <ContactButtons quiet email={false} />
-          </div>
-          <Link href="/#proyectos" className="link-line mt-6 inline-block py-2 font-semibold">
-            Ver trabajos y ejemplos
-          </Link>
         </div>
 
-        <div className="relative lg:col-span-6 lg:self-center" aria-hidden="true">
-          <div className="hero-collage">
-            {main?.image && (
-              <div className="hero-browser">
-                <span className="hero-browser-bar">
-                  <i />
-                  <i />
-                  <i />
-                </span>
-                <Image src={main.image.src} alt="" sizes="(min-width: 64rem) 45vw, 90vw" priority placeholder="blur" className="block h-auto w-full" />
-              </div>
+        <div className="lg:col-span-5 lg:self-end lg:pb-3">
+          <p className="t-lead max-w-[40ch] text-fg">{homeHero.intro}</p>
+          <div data-hide-mobile-cta="" className="mt-8 flex flex-wrap gap-3">
+            {phone && (
+              <a href={phone.href} className="btn btn-lime">
+                Llámame · {phone.value}
+              </a>
             )}
-            <div className="hero-mobile hero-mobile-a">
-              <Image src="/ejemplos/capturas/bar.webp" alt="" width={780} height={1688} sizes="11rem" priority className="h-auto w-full" />
-            </div>
-            <div className="hero-mobile hero-mobile-b">
-              <Image src="/ejemplos/capturas/peluqueria.webp" alt="" width={780} height={1688} sizes="11rem" className="h-auto w-full" />
-            </div>
+            <Link href="/#contacto" className="btn btn-ghost">
+              Pide presupuesto gratis
+            </Link>
           </div>
+          <p className="mt-4 flex flex-wrap gap-x-6">
+            <Link href="/#precios" className="link-line py-2 font-semibold">
+              Ver precios
+            </Link>
+            <Link href="/#proyectos" className="link-line py-2 font-semibold">
+              Ver trabajos y ejemplos
+            </Link>
+          </p>
+          <ul className="mt-5 flex flex-col gap-1.5 text-[0.95rem] text-fg-2">
+            {homeHero.checks.map((c) => (
+              <li key={c} className="flex gap-2.5">
+                <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[0.3em] size-4 shrink-0 text-lime" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="m3 8.5 3.2 3L13 4.5" />
+                </svg>
+                {c}
+              </li>
+            ))}
+          </ul>
         </div>
+      </div>
 
+      {/* Tres webs reales o de ejemplo en pantallas; decorativas (están enlazadas más abajo). */}
+      <div className="hero-screens" aria-hidden="true">
+        {screens.map((s, i) => (
+          <figure key={s.key} className={`hero-screen ${i === 1 ? "hero-screen-main" : ""}`}>
+            <span className="hero-browser-bar">
+              <i />
+              <i />
+              <i />
+            </span>
+            <Image src={s.src} alt="" {...(typeof s.src === "string" ? { width: 1200, height: 750 } : {})} sizes={i === 1 ? "(min-width: 64rem) 40vw, 90vw" : "30vw"} priority={i === 1} className="block h-auto w-full" />
+            <figcaption>{s.label}</figcaption>
+          </figure>
+        ))}
       </div>
     </section>
   );

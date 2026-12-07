@@ -53,13 +53,8 @@ export const site = {
 
   hero: {
     /** Titular principal (es el h1 de la portada). La portada habla sobre todo a negocios locales. */
-    headline: "Webs para negocios que quieren más clientes.",
-    /** El mismo titular en sus líneas: en escritorio se componen así, sin depender del ancho. */
-    headlineLines: ["Webs para negocios", "que quieren", "más clientes."],
-    /** Captura grande del collage de la primera pantalla (por slug; necesita captura). */
-    work: ["a-pie-de-tierra"],
-    intro:
-      "Bares, talleres, clínicas y comercios de Elche y alrededores. Lista en 1–2 semanas, desde 350 € + IVA, y hablas siempre conmigo.",
+    headline: "Webs para negocios que convierten visitas en clientes.",
+    /* Las líneas del titular, la entradilla y las pantallas de la portada están en content/home.ts (homeHero). */
     /** Descripción para buscadores y redes sociales (50–160 caracteres). */
     description:
       "Webs rápidas y a medida para negocios de Elche y alrededores, desde 350 € + IVA. También aplicaciones y herramientas a medida. Por Pablo Alarcón.",

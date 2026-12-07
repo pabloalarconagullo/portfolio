@@ -1,43 +1,146 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { homeCases, homeReview, homeServices, homeWhy } from "@content/home";
-import { getProject } from "@content/projects";
+import { homeAbout, homeBand, homeCustom, homeFaq, homeIncluded, homeReview, homeSteps, homeStrategy, homeTypes } from "@content/home";
+import { formatPrice, formatPriceWithVat, pricing } from "@content/pricing";
 import { showcase } from "@content/showcase";
 import { site } from "@content/site";
+
+import photo from "@/assets/pablo-alarcon.webp";
 
 import { ReviewForm } from "./review-form";
 import { Section } from "./section";
 import { Showcase } from "./showcase";
+import { StrategyChart } from "./strategy-charts";
 
-/** Tres servicios para negocios, cada uno con lo que incluye y un enlace a la prueba. */
-export function HomeServices() {
+function Check({ className = "" }: { className?: string }) {
   return (
-    <Section
-      id="servicios"
-      theme="white"
-      sheet
-      title="Qué hago por tu negocio"
-      intro="Tres cosas, bien hechas. Si necesitas otra, pregúntame: probablemente la he hecho ya para mí."
-    >
-      <ul className="grid gap-x-8 gap-y-14 border-t border-line pt-10 md:grid-cols-3">
-        {homeServices.map((s) => (
-          <li key={s.id} className="flex flex-col">
-            <h3 className="t-h4">{s.title}</h3>
-            <p className="mt-3 max-w-[38ch] text-fg-2">{s.text}</p>
-            <ul className="mt-6 flex flex-col border-t border-line">
-              {s.points.map((p) => (
-                <li key={p} className="border-b border-line py-2.5">
-                  {p}
-                </li>
-              ))}
-            </ul>
-            <Link href={s.link.href} className="link-line mt-6 self-start py-2 font-semibold">
-              {s.link.label}
-            </Link>
+    <svg aria-hidden="true" viewBox="0 0 16 16" className={`mt-[0.3em] size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="m3 8.5 3.2 3L13 4.5" />
+    </svg>
+  );
+}
+
+/** Franja de color con los servicios, justo bajo la primera pantalla. */
+export function HomeBand() {
+  return (
+    <div className="home-band">
+      <p className="sr-only">Servicios:</p>
+      <ul className="shell flex flex-wrap items-center justify-center gap-x-5 gap-y-1 py-4 text-[0.95rem] font-semibold">
+        {homeBand.map((s, i) => (
+          <li key={s} className="flex items-center gap-5">
+            {i > 0 && <span aria-hidden="true">•</span>}
+            {s}
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Nombres de webs publicadas (reales), en lugar de logos de clientes. */
+export function HomeClients() {
+  const names = showcase.filter((s) => s.category === "negocio").map((s) => s.title);
+  return (
+    <section aria-label="Webs publicadas" className="theme-white border-b border-line">
+      <div className="shell flex flex-col gap-5 py-10 md:flex-row md:items-center md:gap-12">
+        <p className="t-label shrink-0 md:max-w-[12rem]">Algunas webs publicadas para negocios y profesionales</p>
+        <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
+          {names.map((n) => (
+            <li key={n} className="t-wide text-[1.15rem] font-extrabold tracking-[-0.03em] text-fg-2 [--wdth:112]">
+              {n}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Tipos de web en filas: imagen, qué es, qué incluye y precio con su botón. */
+export function HomeTypes() {
+  const plans = pricing.groups[0].plans;
+  const rows = homeTypes.flatMap((t) => {
+    const plan = plans.find((p) => p.id === t.plan);
+    return plan ? [{ ...t, plan }] : [];
+  });
+
+  return (
+    <Section id="precios" theme="white" align="split" title="Tipos de web y precios" intro="Estos son los encargos más habituales, con lo que incluye cada uno y su precio cerrado. Si no tienes claro cuál te conviene, lo vemos juntos en la primera llamada.">
+      <ul className="home-types">
+        {rows.map(({ plan, image, text }) => (
+          <li key={plan.id} className="home-type">
+            <Image src={image} alt="" width={1200} height={750} sizes="(min-width: 64rem) 10rem, 40vw" className="home-type-img" />
+            <div>
+              <h3 className="t-h4">{plan.name}</h3>
+              <p className="mt-2 max-w-[38ch] text-[0.97rem] text-fg-2">{text}</p>
+            </div>
+            <ul className="home-type-features">
+              {plan.features.map((f) => (
+                <li key={f} className="flex gap-2.5">
+                  <Check className="text-volt" />
+                  {f}
+                </li>
+              ))}
+            </ul>
+            <div className="home-type-price">
+              <p className="num">
+                <span className="t-wide text-[2rem] font-extrabold leading-none tracking-[-0.05em] [--wdth:112]">{formatPrice(plan)}</span>
+                <span className="ml-1.5 text-sm font-semibold text-fg-2">
+                  {plan.per && `/${plan.per} `}+ IVA
+                </span>
+              </p>
+              <p className="num mt-1 text-[0.82rem] text-fg-2">
+                {formatPriceWithVat(plan)}
+                {plan.per && `/${plan.per}`} con IVA
+              </p>
+              <Link href={`/contacto?plan=${plan.id}`} aria-label={`Pedir presupuesto: ${plan.name}`} className="btn btn-ghost btn-sm mt-4">
+                Pedir presupuesto
+              </Link>
+            </div>
+          </li>
+        ))}
+        <li className="home-type">
+          <Image src={homeCustom.image} alt="" width={1200} height={750} sizes="(min-width: 64rem) 10rem, 40vw" className="home-type-img" />
+          <div>
+            <h3 className="t-h4">{homeCustom.name}</h3>
+            <p className="mt-2 max-w-[38ch] text-[0.97rem] text-fg-2">{homeCustom.text}</p>
+          </div>
+          <div className="hidden lg:block" />
+          <div className="home-type-price">
+            <p className="t-wide whitespace-nowrap text-[1.45rem] font-extrabold leading-none tracking-[-0.04em] [--wdth:108]">A presupuesto</p>
+            <Link href="/contacto" aria-label={`Pedir presupuesto: ${homeCustom.name}`} className="btn btn-ghost btn-sm mt-4">
+              Pedir presupuesto
+            </Link>
+          </div>
+        </li>
+      </ul>
+      <p className="mt-8 max-w-[80ch] text-sm text-fg-2">
+        {pricing.taxNote} {pricing.terms.join(" ")}
+      </p>
+    </Section>
+  );
+}
+
+/** Estrategia: tres tarjetas escalonadas, cada una con su gráfica ilustrativa. */
+export function HomeStrategy() {
+  return (
+    <Section id="estrategia" theme="paper" sheet align="split" title={homeStrategy.title} intro={homeStrategy.intro}>
+      <ul className="grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-8">
+        {homeStrategy.cards.map((c, i) => (
+          <li key={c.title} className="strategy-card" style={{ "--i": i } as React.CSSProperties}>
+            <div className="strategy-chart-box">
+              <StrategyChart kind={c.chart} />
+              <span className="strategy-tag">Gráfico ilustrativo</span>
+            </div>
+            <h3 className="mt-6 text-[1.5rem] font-bold leading-tight tracking-[-0.02em]">{c.title}</h3>
+            <p className="mt-3 text-fg-2">
+              {c.text.map(([t, strong]) => (strong ? <strong key={t} className="font-semibold text-fg">{t}</strong> : <span key={t}>{t}</span>))}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-10 text-sm text-fg-2 md:mt-16">{homeStrategy.note}</p>
     </Section>
   );
 }
@@ -47,50 +150,60 @@ export function HomeShowcase() {
   return (
     <Section
       id="proyectos"
-      theme="paper"
+      theme="white"
       sheet
-      title="Todas las webs"
-      intro="Webs publicadas para negocios, ejemplos por sector que puedes abrir y probar, y las aplicaciones que he programado."
+      align="split"
+      title="Algunas webs que he diseñado"
+      intro="Webs publicadas para negocios y profesionales, ejemplos por sector que puedes abrir y probar, y las aplicaciones que he programado."
     >
       <Showcase items={showcase} />
     </Section>
   );
 }
 
-/** Tres casos reales en bloques alternos de imagen y texto. */
-export function HomeCases() {
-  const cases = homeCases.flatMap((c) => {
-    const p = getProject(c.slug);
-    return p?.image ? [{ ...c, image: p.image }] : [];
-  });
-
+/** Lo que llevan todas las webs: bloque oscuro con la lista de garantías. */
+export function HomeIncluded() {
   return (
-    <Section id="casos" theme="night" title="Casos destacados" intro="Tres webs publicadas, contadas por dentro.">
-      <ol className="flex flex-col gap-20 md:gap-28">
-        {cases.map((c, i) => (
-          <li key={c.slug} className="grid items-center gap-8 md:grid-cols-12 md:gap-x-10">
-            <Link
-              href={`/proyectos/${c.slug}`}
-              tabIndex={-1}
-              aria-hidden="true"
-              className={`group block overflow-hidden rounded-[0.7rem] ring-1 ring-line md:col-span-7 ${i % 2 ? "md:order-2" : ""}`}
-            >
-              <Image
-                src={c.image.src}
-                alt=""
-                sizes="(min-width: 48rem) 55vw, calc(100vw - 2.5rem)"
-                placeholder="blur"
-                className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02] motion-reduce:transition-none"
-              />
-            </Link>
-            <div className="md:col-span-5">
-              <p className="t-label">{c.kicker}</p>
-              <h3 className="t-h3 mt-4">{c.title}</h3>
-              <p className="mt-5 max-w-[44ch] text-fg-2">{c.text}</p>
-              <Link href={`/proyectos/${c.slug}`} className="link-line mt-7 inline-block py-2 font-semibold">
-                Ver el caso<span className="sr-only">: {c.title}</span>
-              </Link>
-            </div>
+    <section id="incluido" aria-labelledby="incluido-titulo" className="theme-night sheet pb-24 pt-20 md:pb-32 md:pt-28">
+      <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-4">
+          <p className="t-label text-lime">Incluido en todas las webs</p>
+          <h2 id="incluido-titulo" className="t-h3 mt-4 max-w-[12ch]">
+            {homeIncluded.title}
+          </h2>
+          <p className="mt-6 max-w-[40ch] text-fg-2">{homeIncluded.text}</p>
+        </div>
+        <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
+          {homeIncluded.items.map((it) => (
+            <li key={it.title} className="flex gap-3 border-b border-line py-6">
+              <Check className="text-lime" />
+              <div>
+                <h3 className="text-[1.1rem] font-bold">{it.title}</h3>
+                <p className="mt-1.5 text-[0.97rem] text-fg-2">{it.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
+/** Método en cinco pasos, en línea: la numeración es información (es una secuencia). */
+export function HomeSteps() {
+  return (
+    <Section id="proceso" theme="paper" sheet align="split" title="Cómo hago tu web, paso a paso" intro="Desde la primera llamada hasta que la web está publicada, sabes en qué fase estamos y qué necesito de ti en cada momento.">
+      <ol className="home-steps">
+        {homeSteps.map((s, i) => (
+          <li key={s.title}>
+            <span aria-hidden="true" className={`home-step-n num ${i === homeSteps.length - 1 ? "is-last" : ""}`}>
+              {i + 1}
+            </span>
+            <h3 className="mt-5 text-[1.15rem] font-bold">
+              <span className="sr-only">Paso {i + 1}: </span>
+              {s.title}
+            </h3>
+            <p className="mt-2 text-[0.97rem] text-fg-2">{s.text}</p>
           </li>
         ))}
       </ol>
@@ -98,18 +211,75 @@ export function HomeCases() {
   );
 }
 
-/** Por qué conmigo: tres razones que se pueden comprobar. */
-export function HomeWhy() {
+/** Sobre mí: foto con cifras debajo y, encima, la tarjeta de acento con el texto. */
+export function HomeAbout() {
   return (
-    <Section id="por-que" theme="white" sheet title="Por qué trabajar conmigo">
-      <ul className="grid gap-x-8 gap-y-10 md:grid-cols-3">
-        {homeWhy.map((w) => (
-          <li key={w.title} className="border-t-2 border-fg pt-6">
-            <h3 className="t-h4">{w.title}</h3>
-            <p className="mt-3 max-w-[38ch] text-fg-2">{w.text}</p>
-          </li>
+    <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" className="theme-white sheet pb-24 pt-20 md:pb-32 md:pt-28">
+      <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-x-8">
+        <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
+          <figure className="relative overflow-hidden rounded-[1.25rem] bg-night">
+            <Image
+              src={photo}
+              alt={`${site.name ?? "Pablo"} en su puesto de trabajo, con camisa azul clara, delante de dos monitores con código.`}
+              placeholder="blur"
+              sizes="(min-width: 64rem) 55vw, 100vw"
+              className="aspect-[4/3] h-auto w-full object-cover object-[50%_30%]"
+            />
+            <figcaption className="absolute bottom-4 left-4 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-ink">
+              {site.name} · {site.location}
+            </figcaption>
+          </figure>
+          <dl className="mt-8 grid grid-cols-2 gap-6 border-t-2 border-fg pt-6 sm:grid-cols-4">
+            {homeAbout.stats.map((s) => (
+              <div key={s.label}>
+                <dt className="sr-only">{s.label}</dt>
+                <dd className="t-wide num text-[1.9rem] font-extrabold leading-none tracking-[-0.04em] [--wdth:110]">{s.value}</dd>
+                <dd aria-hidden="true" className="mt-2 text-sm text-fg-2">
+                  {s.label}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div className="about-card z-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:mt-24 lg:self-start">
+          <p className="text-sm font-semibold">{homeAbout.label}</p>
+          <h2 id="sobre-mi-titulo" className="t-h3 mt-3 text-[clamp(1.9rem,1.2rem+1.8vw,2.8rem)]">
+            {homeAbout.title}
+          </h2>
+          {homeAbout.paragraphs.map((p) => (
+            <p key={p} className="mt-5 max-w-[48ch]">
+              {p}
+            </p>
+          ))}
+          <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Link href="/#contacto" className="btn btn-ink">
+              Empezar mi proyecto
+            </Link>
+            <Link href="/#proyectos" className="link-line py-2 font-semibold">
+              Ver mis trabajos
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Preguntas frecuentes en acordeón nativo (details/summary): funciona sin JavaScript. */
+export function HomeFaq() {
+  return (
+    <Section id="preguntas" theme="paper" sheet title="Preguntas frecuentes">
+      <div className="home-faq border-t-2 border-fg">
+        {homeFaq.map((f) => (
+          <details key={f.q} className="border-b border-line">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.15rem] font-semibold">
+              {f.q}
+              <span aria-hidden="true" className="faq-icon" />
+            </summary>
+            <p className="max-w-[70ch] pb-7 text-fg-2">{f.a}</p>
+          </details>
         ))}
-      </ul>
+      </div>
     </Section>
   );
 }
@@ -117,7 +287,7 @@ export function HomeWhy() {
 /** Revisión gratuita de la web que ya tiene el negocio. */
 export function HomeReview() {
   return (
-    <section id="revision" aria-labelledby="revision-titulo" className="theme-paper sheet pb-24 pt-20 md:pb-32 md:pt-28">
+    <section id="revision" aria-labelledby="revision-titulo" className="theme-white sheet pb-24 pt-20 md:pb-32 md:pt-28">
       <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-5">
           <h2 id="revision-titulo" className="t-h3 max-w-[18ch]">

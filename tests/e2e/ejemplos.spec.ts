@@ -204,5 +204,5 @@ test("portada: menú corto con «Para negocios» y acceso a los trabajos desde l
   const link = page.locator(".hero").getByRole("link", { name: /Ver trabajos y ejemplos/ });
   await expect(link).toHaveAttribute("href", "/#proyectos");
   await expect(link).toBeInViewport();
-  await expect(page.locator(".hero .t-label").first()).toHaveText(/^Desarrollador web/);
+  await expect(page.locator(".hero .t-label").first()).toHaveText(/^Diseño web para negocios/);
 });
