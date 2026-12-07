@@ -50,4 +50,16 @@
           ? `Cerrado · abre mañana a las ${next.at}`
           : `Cerrado · abre el ${days[next.day]} a las ${next.at}`;
   }
+
+  // Fila de hoy en la tabla de horario: <tr data-days="2 3 4"> (0 = domingo).
+  const today = String(new Date().getDay());
+  for (const row of document.querySelectorAll("tr[data-days]")) {
+    if (row.getAttribute("data-days").split(" ").includes(today)) row.setAttribute("data-today", "");
+  }
+
+  // Fecha de hoy escrita a mano en la pizarra: «Domingo, 7 de diciembre».
+  for (const el of document.querySelectorAll("[data-today-date]")) {
+    const text = new Date().toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long" });
+    el.textContent = text.charAt(0).toUpperCase() + text.slice(1);
+  }
 })();

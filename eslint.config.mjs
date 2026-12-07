@@ -14,6 +14,8 @@ const eslintConfig = defineConfig([
     "next-env.d.ts",
     // Salida de OpenNext y Wrangler al desplegar en Cloudflare (código compilado).
     ".open-next/**",
+    // GSAP minificado, copiado tal cual para las webs de ejemplo (código de terceros).
+    "public/ejemplos/vendor/**",
     ".wrangler/**",
   ]),
 ]);
