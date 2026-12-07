@@ -65,10 +65,81 @@ test.describe("webs de ejemplo por sector", () => {
     await expect(page.locator(".track li[data-on]")).toHaveCount(5);
 
     await page.goto("/ejemplos/fisio");
-    await page.getByRole("button", { name: "Rodilla" }).click();
+    const zonas = page.locator("#zonas");
+    await zonas.getByRole("button", { name: "Rodilla" }).click();
     await expect(page.locator("#z-rodilla")).toBeVisible();
     await expect(page.locator("#z-espalda")).toBeHidden();
-    await expect(page.getByRole("button", { name: "Rodilla" })).toHaveAttribute("aria-pressed", "true");
+    await expect(zonas.getByRole("button", { name: "Rodilla" })).toHaveAttribute("aria-pressed", "true");
+  });
+
+  test("bar: menú del día, alérgenos y reserva de mesa", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-10T13:00:00")); // jueves
+    await page.goto("/ejemplos/bar");
+    await expect(page.locator('.menu-dia [role="tab"][aria-selected="true"]')).toContainText("hoy");
+    await expect(page.locator('.menu-dia [role="tabpanel"]:visible')).toHaveCount(1);
+    await page.locator('.filters button[data-tag="veg"]').click();
+    await expect(page.locator(".filter-count")).toContainText("vegetariano");
+    const form = page.locator("[data-book]");
+    await form.locator('[name="dia"]').fill("2026-12-14"); // lunes, cerrado
+    await form.locator('[name="nombre"]').fill("Ana");
+    await form.getByRole("button", { name: "Confirmar reserva" }).click();
+    await expect(form.locator(".err")).toContainText("cerramos");
+    await form.locator('[name="dia"]').fill("2026-12-12");
+    await form.getByRole("button", { name: "Confirmar reserva" }).click();
+    await expect(page.locator(".reserva .ok")).toContainText("Mesa reservada (de prueba)");
+  });
+
+  test("taller: presupuesto al momento y comparador", async ({ page }) => {
+    await page.goto("/ejemplos/taller");
+    const quote = page.locator("[data-quote]");
+    await quote.getByRole("radio", { name: /SUV/ }).check();
+    await quote.getByRole("checkbox", { name: /Aceite/ }).check();
+    await quote.getByRole("checkbox", { name: /Pre-ITV/ }).check();
+    await expect(quote.locator(".total")).toContainText("122 €");
+    const range = page.locator("[data-ba]");
+    await range.focus();
+    await page.keyboard.press("End");
+    await expect(range).toHaveAttribute("aria-valuetext", /100/);
+  });
+
+  test("fisio: calendario de citas y ejercicios por zona", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-09T12:10:00")); // miércoles
+    await page.goto("/ejemplos/fisio");
+    const cal = page.locator("[data-cal]");
+    await expect(cal.locator("[data-cal-title]")).toHaveText("Semana del 7 de diciembre al 11 de diciembre");
+    await cal.getByRole("button", { name: "Reservar este hueco" }).click();
+    await expect(cal.locator(".book-msg")).toContainText("Elige primero");
+    await cal.locator("input:not(:disabled)").first().check({ force: true });
+    await cal.getByRole("button", { name: "Reservar este hueco" }).click();
+    await expect(cal.locator(".book-msg")).toContainText("Cita reservada (de prueba)");
+    await cal.getByRole("button", { name: "Semana siguiente" }).click();
+    await expect(cal.locator("[data-cal-title]")).toContainText("14 de diciembre");
+    await page.locator("#ejercicios").getByRole("button", { name: "Hombro" }).click();
+    await expect(page.locator(".ex:visible h3").first()).toHaveText("Péndulo");
+  });
+
+  test("peluquería: reserva en tres pasos y tarjeta regalo", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-09T12:10:00"));
+    await page.goto("/ejemplos/peluqueria");
+    const form = page.locator("[data-book]");
+    // Hasta elegir servicio, los pasos 2 y 3 están bloqueados.
+    await expect(form.getByRole("radio", { name: /Alba/ })).toBeDisabled();
+    await form.getByRole("checkbox", { name: /Mechas/ }).check();
+    await form.getByRole("checkbox", { name: /Hidratación/ }).check();
+    // Sergio no hace color: no se le puede elegir para unas mechas.
+    await expect(form.getByRole("radio", { name: /Sergio/ })).toBeDisabled();
+    await expect(form.locator('[data-sum="total"]')).toHaveText("87 €");
+    await expect(form.locator('[data-sum="duracion"]')).toHaveText("3 h");
+    await form.getByRole("button", { name: "Confirmar cita" }).click();
+    await expect(form.locator(".msg")).toHaveText("Elige el día.");
+    await form.locator("[data-days] button").nth(1).click();
+    await form.locator("[data-times] button").first().click();
+    await form.getByRole("button", { name: "Confirmar cita" }).click();
+    await expect(form.locator(".msg")).toContainText("Cita reservada (de prueba)");
+    await page.locator('[data-gift] [data-amount="80"]').click();
+    await page.locator("[data-gift] input").fill("Marta");
+    await expect(page.locator(".gift .card")).toContainText("80 €");
+    await expect(page.locator(".gift .card")).toContainText("Para Marta");
   });
 
   test("no están en el sitemap y /negocios enlaza las cuatro", async ({ page, request }) => {

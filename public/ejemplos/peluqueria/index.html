@@ -99,6 +99,90 @@
   footer.site { padding-block: 2.5rem; font-size: 0.92rem; color: var(--grey); }
   footer.site .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   .demo-dock .btn { width: 100%; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Antes y después: el deslizador descubre el color nuevo. */
+  .ba-wrap { display: grid; gap: 2.5rem; margin-top: 2.6rem; }
+  @media (min-width: 56rem) { .ba-wrap { grid-template-columns: 1.5fr 1fr; align-items: center; gap: 4rem; } }
+  .ba { position: relative; aspect-ratio: 3 / 2; overflow: hidden; --pos: 50%; }
+  .ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .ba .before { filter: hue-rotate(-28deg) saturate(0.35) brightness(0.78); }
+  .ba .after { clip-path: inset(0 0 0 var(--pos)); }
+  .ba .handle { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 1px; background: #fff; pointer-events: none; }
+  .ba .handle::after { content: ""; position: absolute; top: 50%; left: 50%; width: 2.6rem; height: 2.6rem; translate: -50% -50%; border: 1px solid #fff; border-radius: 50%; background: rgb(17 17 17 / 0.35); backdrop-filter: blur(4px); }
+  .ba input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+  .ba input:focus-visible + .handle::after { outline: 2px solid #fff; outline-offset: 3px; }
+  .ba .tag { position: absolute; bottom: 1rem; color: #fff; font-family: var(--display); font-style: italic; font-size: 1.5rem; text-shadow: 0 1px 8px rgb(0 0 0 / 0.4); pointer-events: none; }
+  .ba .tag.l { left: 1.2rem; } .ba .tag.r { right: 1.2rem; }
+  .ba-text dl { margin: 1.6rem 0 0; display: grid; gap: 1rem; }
+  .ba-text dt { font-size: 0.85rem; color: var(--grey); }
+  .ba-text dd { margin: 0.15rem 0 0; }
+
+  /* Equipo. */
+  .team { display: grid; gap: 2rem; margin-top: 2.6rem; list-style: none; padding: 0; }
+  @media (min-width: 48rem) { .team { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; } }
+  .team .ini { display: block; font-family: var(--display); font-style: italic; font-size: 4.5rem; line-height: 0.9; color: #c9a9a2; }
+  .team h3 { margin: 0.8rem 0 0; font-size: 1.15rem; font-weight: 600; }
+  .team .role { margin: 0.1rem 0 0; color: var(--grey); }
+  .team p:last-child { margin: 0.7rem 0 0; }
+
+  /* Reserva paso a paso. */
+  .booking { background: var(--blush); }
+  .booking .sub { color: #545454; }
+  .booking form { display: grid; gap: 2.5rem; margin-top: 2.6rem; }
+  @media (min-width: 60rem) { .booking form { grid-template-columns: 1fr 20rem; align-items: start; gap: 3.5rem; } }
+  .steps-col { display: grid; gap: 2.4rem; }
+  .booking fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .booking fieldset:disabled { opacity: 0.4; }
+  .booking legend { display: flex; align-items: baseline; gap: 0.7rem; margin-bottom: 1rem; font-family: var(--display); font-style: italic; font-size: 1.8rem; line-height: 1; }
+  .booking legend span { font-family: "Jost", sans-serif; font-style: normal; font-size: 0.85rem; color: #545454; }
+  .opts { display: grid; gap: 0.4rem; }
+  @media (min-width: 40rem) { .opts.two { grid-template-columns: 1fr 1fr; } }
+  .opts label { display: flex; align-items: center; gap: 0.7rem; min-height: 3rem; padding: 0.4rem 0.9rem; background: #fff; border: 1px solid transparent; cursor: pointer; }
+  .opts label:has(input:checked) { border-color: var(--black); }
+  .opts label:has(input:disabled) { opacity: 0.45; cursor: not-allowed; }
+  .opts label small { margin-left: auto; color: var(--grey); white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .opts input { accent-color: var(--black); width: 1.05rem; height: 1.05rem; }
+  .days { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .days button, .times button { flex: none; min-height: 3rem; padding: 0.3rem 0.9rem; border: 1px solid transparent; background: #fff; font: inherit; color: var(--black); cursor: pointer; }
+  .days button { display: grid; text-align: center; line-height: 1.2; }
+  .days button small { color: var(--grey); font-size: 0.8rem; }
+  .days button[aria-pressed="true"], .times button[aria-pressed="true"] { background: var(--black); color: #fff; }
+  .days button[aria-pressed="true"] small { color: #ccc; }
+  .times { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: 0.4rem; margin-top: 0.8rem; }
+  .times p { grid-column: 1 / -1; margin: 0; color: var(--grey); }
+  .summary { padding: 1.6rem; background: #fff; }
+  @media (min-width: 60rem) { .summary { position: sticky; top: 1.5rem; } }
+  .summary h3 { margin: 0; font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.8rem; }
+  .summary dl { margin: 1rem 0 0; display: grid; gap: 0.7rem; }
+  .summary dt { font-size: 0.82rem; color: var(--grey); }
+  .summary dd { margin: 0.1rem 0 0; }
+  .summary .total { display: flex; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .summary .btn { width: 100%; margin-top: 1.2rem; }
+  .summary .msg { margin: 1rem 0 0; font-size: 0.95rem; }
+  .summary .msg.err { color: #a3222b; font-weight: 600; }
+
+  /* Tarjeta regalo y opiniones. */
+  .gift { display: grid; gap: 3rem; margin-top: 2.6rem; }
+  @media (min-width: 56rem) { .gift { grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; } }
+  .gift .card { aspect-ratio: 1.6; display: flex; flex-direction: column; justify-content: space-between; padding: 1.6rem; background: var(--black); color: #fff; }
+  .gift .card .name { font-family: var(--display); font-style: italic; font-size: 1.6rem; line-height: 1; }
+  .gift .card .amount { font-family: var(--display); font-size: clamp(3rem, 2rem + 4vw, 4.5rem); line-height: 1; font-variant-numeric: tabular-nums; }
+  .gift .card .to { font-size: 0.9rem; color: #bbb; min-height: 1.4em; }
+  .gift fieldset { margin: 0; padding: 0; border: 0; }
+  .gift legend { margin-bottom: 0.7rem; font-weight: 600; }
+  .gift .amounts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .gift .amounts button { min-height: 3rem; min-width: 4.5rem; border: 1px solid var(--black); background: #fff; font: inherit; cursor: pointer; }
+  .gift .amounts button[aria-pressed="true"] { background: var(--black); color: #fff; }
+  .gift label { display: grid; gap: 0.4rem; margin-top: 1.4rem; font-weight: 600; }
+  .gift input { min-height: 3rem; padding: 0 0.8rem; border: 1px solid var(--rule); font: inherit; font-weight: 400; }
+  .gift .btn { margin-top: 1.4rem; }
+  .quotes { display: grid; gap: 2.2rem; margin-top: 5rem; padding-top: 3rem; border-top: 1px solid var(--rule); }
+  @media (min-width: 52rem) { .quotes { grid-template-columns: repeat(3, 1fr); gap: 3rem; } }
+  .quotes figure { margin: 0; }
+  .quotes blockquote { margin: 0; font-family: var(--display); font-style: italic; font-size: 1.5rem; line-height: 1.25; }
+  .quotes figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: var(--grey); }
 </style>
 </head>
 <body>
@@ -109,10 +193,11 @@
       <a class="brand" href="#inicio">Estudio Alba</a>
       <nav class="links" aria-label="Secciones">
         <a href="#servicios">Servicios</a>
-        <a href="#estudio">El estudio</a>
-        <a href="#visita">Horario</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#reservar">Reservar</a>
+        <a href="#regalo">Regalar</a>
       </nav>
-      <button class="btn" type="button" data-demo="En vuestra web, este botón abriría la reserva online: servicio, profesional, día y hora.">Reservar</button>
+      <a class="btn" href="#reservar">Reservar</a>
     </header>
   </div>
 
@@ -123,7 +208,7 @@
         <p class="lead">Peluquería en Elche. Te escuchamos antes de cortar y te explicamos cómo cuidarlo en casa.</p>
         <p class="status" data-hours='{"2":[["10:00","20:00"]],"3":[["10:00","20:00"]],"4":[["10:00","20:00"]],"5":[["10:00","20:00"]],"6":[["09:00","14:00"]]}'>Horario más abajo</p>
         <div class="actions">
-          <button class="btn" type="button" data-demo="En vuestra web, este botón abriría la reserva online: servicio, profesional, día y hora.">Reservar cita</button>
+          <a class="btn" href="#reservar">Reservar cita</a>
           <a class="btn btn-line" href="#servicios">Ver precios</a>
         </div>
       </div>
@@ -173,6 +258,27 @@
       </div>
     </section>
 
+    <section id="antes-despues" aria-labelledby="ba-t">
+      <div class="wrap ba-wrap">
+        <div class="ba">
+          <img class="before" src="/ejemplos/img/pelu-pelo.webp" width="1600" height="1068" loading="lazy" alt="Antes: melena castaña apagada, sin brillo">
+          <img class="after" src="/ejemplos/img/pelu-pelo.webp" width="1600" height="1068" loading="lazy" alt="Después: melena con color cálido, ondas y brillo">
+          <span class="tag l" aria-hidden="true">Antes</span><span class="tag r" aria-hidden="true">Después</span>
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar antes y después" data-ba>
+          <span class="handle" aria-hidden="true"></span>
+        </div>
+        <div class="ba-text">
+          <h2 id="ba-t">Antes y después</h2>
+          <p class="sub">Desliza para comparar. Imagen de ejemplo.</p>
+          <dl>
+            <div><dt>Qué hicimos</dt><dd>Baño de color cálido e hidratación profunda</dd></div>
+            <div><dt>Tiempo</dt><dd>1 h 30 min</dd></div>
+            <div><dt>Precio</dt><dd>50 €</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
     <section id="estudio" aria-labelledby="estudio-t">
       <div class="wrap split">
         <figure>
@@ -187,6 +293,101 @@
             <li>Si algo no te convence, vuelves en la semana y lo ajustamos.</li>
           </ul>
           <blockquote>«Por fin alguien que me pregunta cómo me peino antes de cortar.»<cite>Reseña de ejemplo</cite></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <section id="equipo" aria-labelledby="equipo-t">
+      <div class="wrap">
+        <h2 id="equipo-t">Quién te atiende</h2>
+        <p class="sub">Elige con quién quieres ir al reservar, o deja que te asignemos.</p>
+        <ul class="team">
+          <li><span class="ini" aria-hidden="true">A</span><h3>Alba</h3><p class="role">Corte y color</p><p>Abrió el estudio en 2015. Cortes que se peinan solos y color que dura.</p></li>
+          <li><span class="ini" aria-hidden="true">I</span><h3>Irene</h3><p class="role">Mechas, balayage y keratina</p><p>Si quieres aclarar sin estropear el pelo, es tu persona.</p></li>
+          <li><span class="ini" aria-hidden="true">S</span><h3>Sergio</h3><p class="role">Caballero e infantil</p><p>Degradados, barba y cortes para los peques sin dramas.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="reservar" class="booking" aria-labelledby="reservar-t">
+      <div class="wrap">
+        <h2 id="reservar-t">Reserva tu cita</h2>
+        <p class="sub">En tres pasos. Te decimos cuánto dura y cuánto cuesta antes de confirmar.</p>
+        <form data-book novalidate>
+          <div class="steps-col">
+            <fieldset data-step="1">
+              <legend>Qué te hacemos <span>Paso 1 de 3</span></legend>
+              <div class="opts two">
+                <label><input type="checkbox" name="servicio" value="Corte y peinado" data-min="45" data-price="32" data-kind="corte">Corte y peinado<small>45 min · 32 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Corte de caballero" data-min="30" data-price="16" data-kind="caballero">Corte de caballero<small>30 min · 16 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Corte infantil" data-min="30" data-price="12" data-kind="caballero">Corte infantil<small>30 min · 12 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Tinte raíz" data-min="90" data-price="38" data-kind="color">Tinte raíz<small>1 h 30 min · 38 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Mechas" data-min="150" data-price="65" data-kind="color">Mechas<small>2 h 30 min · 65 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Baño de color" data-min="60" data-price="28" data-kind="color">Baño de color<small>1 h · 28 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Recogido" data-min="60" data-price="40" data-kind="corte">Recogido<small>1 h · 40 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Alisado de keratina" data-min="150" data-price="120" data-kind="color">Alisado de keratina<small>2 h 30 min · 120 €</small></label>
+                <label><input type="checkbox" name="servicio" value="Hidratación profunda" data-min="30" data-price="22" data-kind="corte">Hidratación profunda<small>30 min · 22 €</small></label>
+              </div>
+            </fieldset>
+            <fieldset data-step="2">
+              <legend>Con quién <span>Paso 2 de 3</span></legend>
+              <div class="opts">
+                <label><input type="radio" name="estilista" value="Quien esté libre" data-kinds="corte caballero color" checked>Me da igual<small>Más horas libres</small></label>
+                <label><input type="radio" name="estilista" value="Alba" data-kinds="corte caballero color">Alba<small>Corte y color</small></label>
+                <label><input type="radio" name="estilista" value="Irene" data-kinds="corte color">Irene<small>Mechas y keratina</small></label>
+                <label><input type="radio" name="estilista" value="Sergio" data-kinds="caballero">Sergio<small>Caballero e infantil</small></label>
+              </div>
+            </fieldset>
+            <fieldset data-step="3">
+              <legend>Cuándo <span>Paso 3 de 3</span></legend>
+              <div class="days" role="group" aria-label="Día" data-days></div>
+              <div class="times" role="group" aria-label="Hora" data-times></div>
+            </fieldset>
+          </div>
+          <aside class="summary" aria-labelledby="resumen-t">
+            <h3 id="resumen-t">Tu cita</h3>
+            <dl>
+              <div><dt>Servicios</dt><dd data-sum="servicios">Elige al menos uno</dd></div>
+              <div><dt>Con</dt><dd data-sum="estilista">—</dd></div>
+              <div><dt>Cuándo</dt><dd data-sum="cuando">—</dd></div>
+              <div><dt>Duración</dt><dd data-sum="duracion">—</dd></div>
+            </dl>
+            <p class="total"><span>Total</span><span data-sum="total">0 €</span></p>
+            <button class="btn" type="submit">Confirmar cita</button>
+            <p class="msg" role="status" tabindex="-1"></p>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <section id="regalo" aria-labelledby="regalo-t">
+      <div class="wrap">
+        <h2 id="regalo-t">Regala tiempo para ti</h2>
+        <p class="sub">Tarjeta regalo para cualquier servicio. Válida un año.</p>
+        <div class="gift">
+          <div class="card" aria-hidden="true">
+            <span class="name">Estudio Alba</span>
+            <span class="amount" data-gift-amount>50 €</span>
+            <span class="to" data-gift-to>Tarjeta regalo</span>
+          </div>
+          <form data-gift>
+            <fieldset>
+              <legend>Importe</legend>
+              <div class="amounts">
+                <button type="button" aria-pressed="false" data-amount="25">25 €</button>
+                <button type="button" aria-pressed="true" data-amount="50">50 €</button>
+                <button type="button" aria-pressed="false" data-amount="80">80 €</button>
+                <button type="button" aria-pressed="false" data-amount="120">120 €</button>
+              </div>
+            </fieldset>
+            <label>Para<input name="para" maxlength="28" placeholder="Nombre de quien lo recibe"></label>
+            <button class="btn" type="button" data-demo="En vuestra web, aquí se pagaría la tarjeta y llegaría por correo, lista para imprimir o reenviar.">Comprar tarjeta</button>
+          </form>
+        </div>
+        <div class="quotes">
+          <figure><blockquote>«Irene me hizo las mechas que llevaba años buscando. Y el pelo, sano.»</blockquote><figcaption>Carmen L. · Reseña de ejemplo</figcaption></figure>
+          <figure><blockquote>«Reservé desde el móvil a las once de la noche. Sin llamar, sin esperar.»</blockquote><figcaption>Nuria P. · Reseña de ejemplo</figcaption></figure>
+          <figure><blockquote>«Mi hijo sale contento de la silla de Sergio. Eso no tiene precio.»</blockquote><figcaption>Javier T. · Reseña de ejemplo</figcaption></figure>
         </div>
       </div>
     </section>
@@ -222,12 +423,13 @@
 
   <div class="demo-dock">
     <button class="btn btn-line" type="button" data-demo="En vuestra web, este botón llamaría directamente al estudio.">Llamar</button>
-    <button class="btn" type="button" data-demo="En vuestra web, este botón abriría la reserva online: servicio, profesional, día y hora.">Reservar</button>
+    <a class="btn" href="#reservar">Reservar</a>
   </div>
 
   <script src="/ejemplos/demo.js" defer></script>
   <script src="/ejemplos/vendor/gsap.min.js" defer></script>
   <script src="/ejemplos/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/ejemplos/peluqueria/anim.js" defer></script>
+  <script src="/ejemplos/peluqueria/app.js" defer></script>
 </body>
 </html>

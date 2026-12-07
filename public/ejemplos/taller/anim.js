@@ -98,6 +98,22 @@
     );
   });
 
+  // Antes y después: el corte hace un vaivén una vez al llegar, para que se vea que se arrastra.
+  const ba = document.querySelector("[data-ba]");
+  if (ba) {
+    const pos = { v: 50 };
+    const apply = () => {
+      ba.value = Math.round(pos.v);
+      ba.dispatchEvent(new Event("input"));
+    };
+    const sweep = gsap
+      .timeline({ scrollTrigger: { trigger: ".ba", start: "top 70%", once: true } })
+      .to(pos, { v: 22, duration: 0.9, ease: "power2.inOut", onUpdate: apply })
+      .to(pos, { v: 50, duration: 0.9, ease: "power2.inOut", onUpdate: apply });
+    // Si la persona lo toca, manda ella: el vaivén se para y no le pisa la posición.
+    for (const ev of ["pointerdown", "keydown", "focus"]) ba.addEventListener(ev, () => sweep.kill(), { once: true });
+  }
+
   // El motor se acerca un poco al bajar.
   gsap.fromTo(
     ".where figure img",

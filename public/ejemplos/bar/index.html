@@ -118,6 +118,61 @@
   .reviews figure:first-child blockquote { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
   .reviews figcaption { margin-top: 0.8rem; font-size: 0.9rem; color: var(--bone-2); }
 
+  /* Menú del día: una pestaña por día, se abre en el de hoy. */
+  .menu-dia .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 2rem; }
+  .menu-dia [role="tab"] { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--bone-2); font: inherit; font-weight: 600; cursor: pointer; }
+  .menu-dia [role="tab"][aria-selected="true"] { background: var(--bone); color: var(--green); border-color: var(--bone); }
+  .menu-dia [role="tab"] .today { margin-left: 0.4rem; font-size: 0.75rem; color: var(--ochre); }
+  .menu-dia [role="tab"][aria-selected="true"] .today { color: #7a5a14; }
+  .menu-dia .panel { display: grid; gap: 1.5rem 3rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+  @media (min-width: 52rem) { .menu-dia .panel { grid-template-columns: repeat(3, 1fr) auto; align-items: start; } }
+  .menu-dia .panel[hidden] { display: none; }
+  .menu-dia h3 { margin: 0 0 0.5rem; font-size: 1rem; font-weight: 600; font-style: italic; color: var(--ochre); }
+  .menu-dia .panel ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .menu-dia .price { font-family: var(--serif); font-size: 2.4rem; font-weight: 700; line-height: 1; }
+  .menu-dia .price small { display: block; margin-top: 0.4rem; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 0.85rem; font-weight: 400; color: var(--bone-2); }
+
+  /* Filtro de alérgenos sobre la carta. */
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 2rem; }
+  .filters span { margin-right: 0.4rem; color: var(--bone-2); font-size: 0.95rem; }
+  .filters button { min-height: 2.6rem; padding: 0 0.95rem; border: 1px solid var(--line); border-radius: 2px; background: transparent; color: var(--bone); font: inherit; font-size: 0.95rem; cursor: pointer; }
+  .filters button[aria-pressed="true"] { background: var(--ochre); border-color: var(--ochre); color: #1d1608; font-weight: 600; }
+  .filter-count { margin: 0.8rem 0 0; min-height: 1.6em; color: var(--bone-2); font-size: 0.92rem; }
+  .carta .tags { grid-column: 1 / -1; margin-top: 0.3rem; font-size: 0.8rem; color: var(--ochre); }
+  .carta li[hidden], .carta h3[hidden] { display: none; }
+
+  /* El bar por dentro: fotos de distinto tamaño y la agenda al lado. */
+  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 2.6rem; }
+  .gallery img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .gallery figure { margin: 0; }
+  .gallery figure:first-child { grid-column: 1 / -1; }
+  .gallery figure:first-child img { aspect-ratio: 16 / 9; }
+  @media (min-width: 52rem) {
+    .gallery { grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 15rem 15rem; }
+    .gallery figure:first-child { grid-column: 1; grid-row: 1 / 3; }
+    .gallery figure:last-child { grid-column: 2 / 4; }
+    .gallery img, .gallery figure:first-child img { aspect-ratio: auto; }
+  }
+  .agenda { display: grid; gap: 0; margin-top: 3.5rem; list-style: none; padding: 0; border-top: 1px solid var(--line); }
+  .agenda li { display: grid; gap: 0.3rem 2rem; padding: 1.3rem 0; border-bottom: 1px solid var(--line); }
+  @media (min-width: 52rem) { .agenda li { grid-template-columns: 14rem 1fr auto; align-items: center; } }
+  .agenda .when { color: var(--ochre); font-weight: 600; }
+  .agenda b { font-family: var(--serif); font-size: 1.35rem; font-weight: 600; }
+  .agenda p { margin: 0.2rem 0 0; color: var(--bone-2); font-size: 0.95rem; }
+
+  /* Reserva de mesa (de demostración: no envía nada). */
+  .reserva { background: #111a14; }
+  .reserva form { display: grid; gap: 1.2rem; margin-top: 2.4rem; max-width: 46rem; }
+  @media (min-width: 40rem) { .reserva form { grid-template-columns: 1fr 1fr 1fr; } .reserva .wide { grid-column: 1 / -1; } }
+  .reserva label { display: grid; gap: 0.4rem; font-size: 0.95rem; font-weight: 600; }
+  .reserva input, .reserva select { width: 100%; min-height: 3rem; padding: 0 0.85rem; border: 1px solid rgb(239 233 220 / 0.35); border-radius: 2px; background: var(--green); color: var(--bone); font: inherit; font-weight: 400; color-scheme: dark; }
+  .reserva .err { margin: 0; color: #ffb4a2; font-size: 0.92rem; font-weight: 600; }
+  .reserva .ok { margin-top: 1.6rem; max-width: 46rem; padding: 1.2rem 1.4rem; border-left: 3px solid var(--ochre); background: var(--green); }
+  .reserva .ok b { font-family: var(--serif); font-size: 1.3rem; }
+  .reserva .ok p { margin: 0.3rem 0 0; color: var(--bone-2); }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
   footer.site { padding-block: 3rem; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--bone-2); }
   footer.site .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   .demo-dock .btn { width: 100%; }
@@ -130,12 +185,12 @@
     <header class="top">
       <a class="brand" href="#inicio">Casa Ventura</a>
       <nav class="links" aria-label="Secciones">
-        <a href="#hoy">Hoy</a>
+        <a href="#menu-dia">Menú del día</a>
         <a href="#carta">Carta</a>
+        <a href="#dentro">El bar</a>
         <a href="#horario">Horario</a>
-        <a href="#llegar">Cómo llegar</a>
       </nav>
-      <button class="btn btn-ochre" type="button" data-demo="En vuestra web, este botón abriría WhatsApp con «Hola, quiero reservar mesa para…» ya escrito.">Reservar</button>
+      <a class="btn btn-ochre" href="#reservar">Reservar</a>
     </header>
   </div>
 
@@ -175,37 +230,117 @@
       </div>
     </section>
 
+    <section id="menu-dia" class="menu-dia" aria-labelledby="menu-t">
+      <div class="wrap">
+        <h2 id="menu-t">Menú del día</h2>
+        <p class="kicker">De martes a viernes, a mediodía. Cambia cada semana.</p>
+        <div class="tabs" role="tablist" aria-label="Día de la semana">
+          <button type="button" role="tab" id="tab-2" aria-controls="dia-2" data-day="2" aria-selected="true">Martes</button>
+          <button type="button" role="tab" id="tab-3" aria-controls="dia-3" data-day="3" aria-selected="false">Miércoles</button>
+          <button type="button" role="tab" id="tab-4" aria-controls="dia-4" data-day="4" aria-selected="false">Jueves</button>
+          <button type="button" role="tab" id="tab-5" aria-controls="dia-5" data-day="5" aria-selected="false">Viernes</button>
+        </div>
+        <div class="panel" role="tabpanel" id="dia-2" aria-labelledby="tab-2" data-day="2">
+          <div><h3>Primero</h3><ul><li>Ensalada de la huerta</li><li>Crema de calabaza</li></ul></div>
+          <div><h3>Segundo</h3><ul><li>Arroz de verduras</li><li>Merluza a la plancha</li></ul></div>
+          <div><h3>Postre</h3><ul><li>Flan de la casa</li><li>Fruta de temporada</li></ul></div>
+          <p class="price">14,50 €<small>Pan, bebida y postre o café</small></p>
+        </div>
+        <div class="panel" role="tabpanel" id="dia-3" aria-labelledby="tab-3" data-day="3">
+          <div><h3>Primero</h3><ul><li>Gazpachuelo</li><li>Ensaladilla de la casa</li></ul></div>
+          <div><h3>Segundo</h3><ul><li>Arroz con costra</li><li>Pollo al ajillo</li></ul></div>
+          <div><h3>Postre</h3><ul><li>Flan de la casa</li><li>Fruta de temporada</li></ul></div>
+          <p class="price">14,50 €<small>Pan, bebida y postre o café</small></p>
+        </div>
+        <div class="panel" role="tabpanel" id="dia-4" aria-labelledby="tab-4" data-day="4">
+          <div><h3>Primero</h3><ul><li>Lentejas estofadas</li><li>Ensalada de naranja y bacalao</li></ul></div>
+          <div><h3>Segundo</h3><ul><li>Arroz a banda</li><li>Albóndigas en salsa</li></ul></div>
+          <div><h3>Postre</h3><ul><li>Flan de la casa</li><li>Fruta de temporada</li></ul></div>
+          <p class="price">14,50 €<small>Pan, bebida y postre o café</small></p>
+        </div>
+        <div class="panel" role="tabpanel" id="dia-5" aria-labelledby="tab-5" data-day="5">
+          <div><h3>Primero</h3><ul><li>Pisto con huevo</li><li>Sopa de pescado</li></ul></div>
+          <div><h3>Segundo</h3><ul><li>Fideuà</li><li>Secreto ibérico</li></ul></div>
+          <div><h3>Postre</h3><ul><li>Flan de la casa</li><li>Fruta de temporada</li></ul></div>
+          <p class="price">14,50 €<small>Pan, bebida y postre o café</small></p>
+        </div>
+        <p class="kicker" data-menu-note></p>
+      </div>
+    </section>
+
     <section id="carta" aria-labelledby="carta-t">
       <div class="wrap">
         <h2 id="carta-t">La carta</h2>
         <p class="kicker">Los arroces, por encargo y para dos o más personas. Avisadnos al reservar.</p>
+        <div class="filters" role="group" aria-label="Filtrar la carta">
+          <span>Ver solo:</span>
+          <button type="button" aria-pressed="false" data-tag="sg">Sin gluten</button>
+          <button type="button" aria-pressed="false" data-tag="veg">Vegetariano</button>
+          <button type="button" aria-pressed="false" data-tag="sl">Sin lactosa</button>
+        </div>
+        <p class="filter-count" aria-live="polite"></p>
         <div class="carta">
           <div>
             <h3>Para picar</h3>
             <ul>
-              <li><b>Croquetas de pollo y jamón</b><span class="dots"></span><span class="p">2,20 € u.</span><small>Las de la abuela, con bechamel de leche fresca</small></li>
-              <li><b>Ensalada de tomate y salazones</b><span class="dots"></span><span class="p">11,50 €</span><small>Mojama, hueva y almendra tostada</small></li>
-              <li><b>Alcachofas a la plancha</b><span class="dots"></span><span class="p">9,80 €</span><small>Con escamas de sal y aceite de la Vega Baja</small></li>
-              <li><b>Calamar de playa</b><span class="dots"></span><span class="p">16,00 €</span><small>A la andaluza o a la plancha</small></li>
+              <li data-tags=""><b>Croquetas de pollo y jamón</b><span class="dots"></span><span class="p">2,20 € u.</span><small>Las de la abuela, con bechamel de leche fresca</small></li>
+              <li data-tags="sg sl"><b>Ensalada de tomate y salazones</b><span class="dots"></span><span class="p">11,50 €</span><small>Mojama, hueva y almendra tostada</small></li>
+              <li data-tags="sg veg sl"><b>Alcachofas a la plancha</b><span class="dots"></span><span class="p">9,80 €</span><small>Con escamas de sal y aceite de la Vega Baja</small></li>
+              <li data-tags="sg sl"><b>Calamar de playa</b><span class="dots"></span><span class="p">16,00 €</span><small>A la andaluza o a la plancha</small></li>
             </ul>
             <h3>Arroces</h3>
             <ul>
-              <li><b>Arroz con costra</b><span class="dots"></span><span class="p">17,50 € p.p.</span><small>El de Elche: conejo, pollo, embutido y costra de huevo al horno</small></li>
-              <li><b>Arroz a banda</b><span class="dots"></span><span class="p">16,00 € p.p.</span><small>Con alioli de la casa</small></li>
-              <li><b>Arroz de verduras</b><span class="dots"></span><span class="p">14,50 € p.p.</span><small>De temporada. Apto para veganos</small></li>
+              <li data-tags="sl"><b>Arroz con costra</b><span class="dots"></span><span class="p">17,50 € p.p.</span><small>El de Elche: conejo, pollo, embutido y costra de huevo al horno</small></li>
+              <li data-tags="sg sl"><b>Arroz a banda</b><span class="dots"></span><span class="p">16,00 € p.p.</span><small>Con alioli de la casa</small></li>
+              <li data-tags="sg veg sl"><b>Arroz de verduras</b><span class="dots"></span><span class="p">14,50 € p.p.</span><small>De temporada. Apto para veganos</small></li>
             </ul>
             <h3>Para beber</h3>
             <ul>
-              <li><b>Vermut de grifo</b><span class="dots"></span><span class="p">3,00 €</span><small>Con su aceituna y su piel de naranja</small></li>
-              <li><b>Copa de vino de Alicante</b><span class="dots"></span><span class="p">3,50 €</span><small>Monastrell, blanco de moscatel o rosado</small></li>
+              <li data-tags="sg veg sl"><b>Vermut de grifo</b><span class="dots"></span><span class="p">3,00 €</span><small>Con su aceituna y su piel de naranja</small></li>
+              <li data-tags="sg veg sl"><b>Copa de vino de Alicante</b><span class="dots"></span><span class="p">3,50 €</span><small>Monastrell, blanco de moscatel o rosado</small></li>
             </ul>
-            <p class="note">Alérgenos: preguntadnos y os indicamos cada plato. IVA incluido.</p>
+            <p class="note">El filtro es orientativo: si tenéis una alergia, decídnoslo al pedir y os confirmamos cada plato. IVA incluido.</p>
           </div>
           <figure class="pan">
             <div class="disc"><img src="/ejemplos/img/bar-paella-800.webp" width="800" height="534" loading="lazy" alt="Arroz de marisco en su paella, visto desde arriba"></div>
             <figcaption>Los arroces salen en su paella, al centro de la mesa, y se comen de la paella.</figcaption>
           </figure>
         </div>
+      </div>
+    </section>
+
+    <section id="dentro" aria-labelledby="dentro-t">
+      <div class="wrap">
+        <h2 id="dentro-t">El bar por dentro</h2>
+        <p class="kicker">Barra de toda la vida, mesas para el arroz y algo distinto casi cada semana.</p>
+        <div class="gallery">
+          <figure><img src="/ejemplos/img/bar-barra.webp" width="1000" height="700" loading="lazy" alt="Barra de madera con taburetes y botellas en las estanterías"></figure>
+          <figure><img src="/ejemplos/img/bar-croquetas.webp" width="1000" height="700" loading="lazy" alt="Plato de croquetas caseras con ensalada"></figure>
+          <figure><img src="/ejemplos/img/bar-pintxos.webp" width="1000" height="700" loading="lazy" alt="Barra llena de tapas y montaditos"></figure>
+          <figure><img src="/ejemplos/img/bar-jamones.webp" width="1000" height="700" loading="lazy" alt="Bar lleno de gente con jamones colgados y pizarras"></figure>
+        </div>
+        <h3 class="sr-only">Agenda</h3>
+        <ul class="agenda">
+          <li><span class="when">Jueves, 21:30</span><div><b>Música en directo</b><p>Guitarra y voz en la barra. Entrada libre.</p></div><a class="btn btn-line" href="#reservar">Reservar mesa</a></li>
+          <li><span class="when">Domingos, 12:30</span><div><b>Vermut con aperitivo</b><p>Vermut de grifo y una tapa de la casa por 4 €.</p></div><a class="btn btn-line" href="#reservar">Reservar mesa</a></li>
+          <li><span class="when">Último viernes de mes</span><div><b>Cata de vinos de Alicante</b><p>Cinco vinos con maridaje, 25 € por persona. Plazas limitadas.</p></div><button class="btn btn-line" type="button" data-demo="En vuestra web, este botón apuntaría a la cata con un formulario o por WhatsApp.">Apuntarme</button></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="reservar" class="reserva" aria-labelledby="reservar-t">
+      <div class="wrap">
+        <h2 id="reservar-t">Reservar mesa</h2>
+        <p class="kicker">Elige día, hora y cuántos sois. Os confirmamos en el momento.</p>
+        <form novalidate data-book>
+          <label>Día<input type="date" name="dia" required></label>
+          <label>Hora<select name="hora" required><option value="">Elige día primero</option></select></label>
+          <label>Personas<select name="personas"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label>
+          <label class="wide">Nombre<input name="nombre" autocomplete="name" required></label>
+          <p class="err wide" role="alert" hidden></p>
+          <div class="wide"><button class="btn btn-ochre" type="submit">Confirmar reserva</button></div>
+        </form>
+        <div class="ok" role="status" tabindex="-1" hidden></div>
       </div>
     </section>
 
@@ -253,12 +388,13 @@
 
   <div class="demo-dock">
     <button class="btn btn-line" type="button" data-demo="En vuestra web, este botón llamaría directamente al teléfono del bar.">Llamar</button>
-    <button class="btn btn-ochre" type="button" data-demo="En vuestra web, este botón abriría WhatsApp con «Hola, quiero reservar mesa para…» ya escrito.">Reservar</button>
+    <a class="btn btn-ochre" href="#reservar">Reservar</a>
   </div>
 
   <script src="/ejemplos/demo.js" defer></script>
   <script src="/ejemplos/vendor/gsap.min.js" defer></script>
   <script src="/ejemplos/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/ejemplos/bar/anim.js" defer></script>
+  <script src="/ejemplos/bar/app.js" defer></script>
 </body>
 </html>

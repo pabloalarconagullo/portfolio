@@ -7,10 +7,10 @@ export type HeroSite = { slug: string; short: string; name: string };
 
 /** Captura de la web entera en escritorio (960 px de ancho) y de la primera pantalla en el móvil. */
 const full: Record<string, { h: number }> = {
-  bar: { h: 2611 },
-  taller: { h: 3193 },
-  fisio: { h: 2718 },
-  peluqueria: { h: 1885 },
+  bar: { h: 4497 },
+  taller: { h: 5117 },
+  fisio: { h: 4749 },
+  peluqueria: { h: 4143 },
 };
 const fullSrc = (slug: string) => `/ejemplos/capturas/${slug}-completa.webp`;
 const phoneSrc = (slug: string) => `/ejemplos/capturas/${slug}.webp`;
