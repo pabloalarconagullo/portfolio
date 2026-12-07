@@ -52,6 +52,25 @@
       scrollTrigger: { trigger: ".carta", start: "top 80%", end: "bottom 20%", scrub: 0.6 },
     });
 
+    // Galería: cada foto se descubre de arriba abajo, como una persiana que se sube.
+    gsap.from(".gallery figure", {
+      clipPath: "inset(0 0 100% 0)",
+      duration: 1.1,
+      ease: "power3.inOut",
+      stagger: 0.12,
+      scrollTrigger: { trigger: ".gallery", start: "top 80%" },
+    });
+
+    // Agenda: cada fila entra desde la izquierda.
+    gsap.from(".agenda li", {
+      x: -24,
+      opacity: 0,
+      duration: 0.8,
+      ease,
+      stagger: 0.1,
+      scrollTrigger: { trigger: ".agenda", start: "top 85%" },
+    });
+
     // Reseñas: llegan una detrás de otra.
     gsap.from(".reviews figure", {
       y: 30,

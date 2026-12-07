@@ -114,6 +114,72 @@
   footer.site { padding-block: 2.5rem; border-top: 1px solid var(--rule); font-size: 0.92rem; color: var(--ink-2); }
   footer.site .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
   .demo-dock .btn { width: 100%; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+  /* Equipo: iniciales en lugar de fotos (negocio ficticio). */
+  .team { display: grid; gap: 1.5rem; margin-top: 2.6rem; list-style: none; padding: 0; }
+  @media (min-width: 48rem) { .team { grid-template-columns: repeat(3, 1fr); gap: 2rem; } }
+  .team li { padding-top: 1.4rem; border-top: 1px solid var(--rule); }
+  .team .ini { display: grid; place-items: center; width: 4.2rem; height: 4.2rem; border-radius: 4px; background: var(--sage); color: var(--teal); font-weight: 700; font-size: 1.35rem; }
+  .team h3 { margin: 1rem 0 0; font-size: 1.2rem; font-weight: 600; }
+  .team .role { margin: 0.15rem 0 0; color: var(--teal); font-weight: 600; font-size: 0.95rem; }
+  .team p { margin: 0.6rem 0 0; color: var(--ink-2); }
+
+  /* Bonos y mutuas. */
+  .prices { background: var(--sage); }
+  .prices .grid { display: grid; gap: 3rem; margin-top: 2.6rem; }
+  @media (min-width: 56rem) { .prices .grid { grid-template-columns: 1.3fr 1fr; gap: 4rem; } }
+  .bonos { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+  .bonos li { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 1rem; align-items: baseline; padding: 1.2rem 1.3rem; border-radius: 4px; background: #fff; }
+  .bonos li.best { box-shadow: inset 0 0 0 2px var(--teal); }
+  .bonos b { font-size: 1.15rem; font-weight: 600; }
+  .bonos .p { font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .bonos small { grid-column: 1 / -1; color: var(--ink-2); font-size: 0.92rem; }
+  .bonos .save { display: inline-block; margin-left: 0.5rem; padding: 0.1rem 0.45rem; border-radius: 3px; background: var(--teal); color: #fff; font-size: 0.78rem; font-weight: 600; vertical-align: 0.15em; }
+  .mutuas h3 { margin: 0; font-size: 1.2rem; font-weight: 600; }
+  .mutuas ul { margin: 1rem 0 0; padding: 0; list-style: none; display: grid; gap: 0.7rem; }
+  .mutuas li { display: grid; grid-template-columns: 1.4rem 1fr; gap: 0.6rem; }
+  .mutuas li::before { content: "✓"; color: var(--teal); font-weight: 700; }
+  .mutuas p { margin: 1.2rem 0 0; color: var(--ink-2); font-size: 0.95rem; }
+
+  /* Reserva: calendario de la semana con huecos libres. */
+  .cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 2.4rem; }
+  .cal-head b { font-size: 1.1rem; font-weight: 600; }
+  .cal-head .nav { display: flex; gap: 0.5rem; }
+  .cal-head .nav button { min-height: 2.6rem; padding: 0 0.95rem; border: 1px solid #b9cbc4; border-radius: 4px; background: #fff; font: 600 0.95rem "Figtree", sans-serif; color: var(--ink); cursor: pointer; }
+  .cal-head .nav button:disabled { opacity: 0.4; cursor: default; }
+  .cal { display: grid; gap: 1.2rem; margin-top: 1rem; }
+  @media (min-width: 52rem) { .cal { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.6rem; } }
+  .cal fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+  .cal legend { padding: 0 0 0.6rem; font-weight: 600; font-size: 0.95rem; }
+  .cal legend span { display: block; color: var(--ink-2); font-weight: 400; font-size: 0.85rem; }
+  .cal .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr)); gap: 0.35rem; }
+  @media (min-width: 52rem) { .cal .slots { grid-template-columns: 1fr; } }
+  .cal label { display: block; }
+  .cal input { position: absolute; opacity: 0; pointer-events: none; }
+  .cal label span { display: block; padding: 0.55rem 0; border: 1px solid #b9cbc4; border-radius: 4px; text-align: center; font-variant-numeric: tabular-nums; font-size: 0.95rem; cursor: pointer; }
+  .cal input:checked + span { background: var(--teal); border-color: var(--teal); color: #fff; font-weight: 600; }
+  .cal input:focus-visible + span { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .cal input:disabled + span { border-style: dashed; color: #93a19e; text-decoration: line-through; cursor: not-allowed; }
+  .cal .none { color: var(--ink-2); font-size: 0.9rem; }
+  .book-row { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; margin-top: 1.6rem; }
+  .book-row label { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.95rem; }
+  .book-row select { min-height: 3rem; padding: 0 0.8rem; border: 1px solid #b9cbc4; border-radius: 4px; background: #fff; font: inherit; font-weight: 400; color: var(--ink); }
+  .book-msg { margin-top: 1.2rem; padding: 1rem 1.2rem; border-left: 3px solid var(--teal); background: var(--sage); }
+  .book-msg.err { border-color: #b4232c; background: #fbeaea; }
+  .book-msg p { margin: 0.2rem 0 0; color: var(--ink-2); }
+
+  /* Ejercicios para casa. */
+  .ex { display: grid; gap: 1rem; margin-top: 2rem; list-style: none; padding: 0; }
+  @media (min-width: 48rem) { .ex { grid-template-columns: 1fr 1fr; } }
+  .ex[hidden] { display: none; }
+  .ex li { padding: 1.4rem; border: 1px solid var(--rule); border-radius: 4px; }
+  .ex h3 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+  .ex .reps { display: inline-block; margin-top: 0.5rem; padding: 0.15rem 0.55rem; border-radius: 3px; background: var(--sage); color: var(--teal); font-weight: 600; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+  .ex ol { margin: 0.9rem 0 0; padding-left: 1.2rem; color: var(--ink-2); }
+  .ex ol li { padding: 0; border: 0; }
+  .ex-note { margin-top: 1.4rem; color: var(--ink-2); font-size: 0.95rem; }
 </style>
 </head>
 <body>
@@ -125,10 +191,11 @@
       <nav class="links" aria-label="Secciones">
         <a href="#zonas">Dónde te duele</a>
         <a href="#tratamientos">Tratamientos</a>
-        <a href="#primera-visita">Primera visita</a>
-        <a href="#contacto">Horario</a>
+        <a href="#equipo">Equipo</a>
+        <a href="#precios">Precios</a>
+        <a href="#ejercicios">Ejercicios</a>
       </nav>
-      <button class="btn" type="button" data-demo="En vuestra web, este botón abriría la agenda para elegir día y hora, o WhatsApp.">Pedir cita</button>
+      <a class="btn" href="#reservar">Pedir cita</a>
     </header>
   </div>
 
@@ -136,10 +203,10 @@
     <div class="wrap hero">
       <div>
         <h1>Vuelve a moverte sin dolor</h1>
-        <p class="lead">Fisioterapia para lesiones, dolor de espalda y recuperación deportiva. Sesiones individuales de una hora, siempre con la misma fisioterapeuta.</p>
+        <p class="lead">Fisioterapia para lesiones, dolor de espalda y recuperación deportiva. Sesiones individuales de una hora, con el mismo fisioterapeuta de principio a fin.</p>
         <p class="status" data-hours='{"1":[["09:00","14:00"],["16:00","20:30"]],"2":[["09:00","14:00"],["16:00","20:30"]],"3":[["09:00","14:00"],["16:00","20:30"]],"4":[["09:00","14:00"],["16:00","20:30"]],"5":[["09:00","15:00"]]}'>Horario más abajo</p>
         <div class="actions">
-          <button class="btn" type="button" data-demo="En vuestra web, este botón abriría la agenda para elegir día y hora, o WhatsApp.">Pedir cita</button>
+          <a class="btn" href="#reservar">Pedir cita</a>
           <a class="btn btn-soft" href="#zonas">¿Dónde te duele?</a>
         </div>
       </div>
@@ -170,7 +237,7 @@
     <section id="tratamientos" aria-labelledby="tratamientos-t">
       <div class="wrap">
         <h2 id="tratamientos-t">Tratamientos</h2>
-        <p class="sub">Cada sesión empieza revisando cómo estás desde la anterior. Bonos de 5 sesiones con un 10 % de descuento.</p>
+        <p class="sub">Cada sesión empieza revisando cómo estás desde la anterior. Con bonos de 5 y 10 sesiones, más baratas.</p>
         <ul class="treatments">
           <li><h3>Fisioterapia general</h3><p>Dolor de espalda, cuello, hombro o rodilla. Terapia manual y ejercicio.</p><div class="meta"><b>45 €</b><span>60 min</span></div></li>
           <li><h3>Recuperación deportiva</h3><p>Esguinces, roturas fibrilares y vuelta progresiva al entrenamiento.</p><div class="meta"><b>50 €</b><span>60 min</span></div></li>
@@ -212,6 +279,95 @@
       </div>
     </section>
 
+    <section id="equipo" aria-labelledby="equipo-t">
+      <div class="wrap">
+        <h2 id="equipo-t">Quién te va a tratar</h2>
+        <p class="sub">Tres fisioterapeutas colegiados. Te quedas con el mismo de principio a fin.</p>
+        <ul class="team">
+          <li><span class="ini" aria-hidden="true">LS</span><h3>Laura Soler</h3><p class="role">Espalda y suelo pélvico</p><p>Fundadora de la clínica. Más de 15 años tratando dolor lumbar y acompañando embarazos y posparto.</p></li>
+          <li><span class="ini" aria-hidden="true">DM</span><h3>Daniel Moreno</h3><p class="role">Deporte y lesiones</p><p>Fisioterapeuta de clubes de la zona. Esguinces, roturas y vuelta al entrenamiento.</p></li>
+          <li><span class="ini" aria-hidden="true">CR</span><h3>Clara Ruiz</h3><p class="role">Cuello, hombro y punción seca</p><p>Especialista en dolor por postura y trabajo de oficina, y en punción seca.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="precios" class="prices" aria-labelledby="precios-t">
+      <div class="wrap">
+        <h2 id="precios-t">Bonos y mutuas</h2>
+        <p class="sub">Fisioterapia general. Cuantas más sesiones, más barata cada una.</p>
+        <div class="grid">
+          <ul class="bonos">
+            <li><b>Sesión suelta</b><span class="p">45 €</span><small>60 minutos</small></li>
+            <li><b>Bono de 5 sesiones <span class="save">−10 %</span></b><span class="p">202,50 €</span><small>40,50 € cada sesión. Válido 3 meses.</small></li>
+            <li class="best"><b>Bono de 10 sesiones <span class="save">−15 %</span></b><span class="p">382,50 €</span><small>38,25 € cada sesión. Válido 6 meses. Se puede compartir en familia.</small></li>
+          </ul>
+          <div class="mutuas">
+            <h3>¿Vienes por mutua o seguro?</h3>
+            <ul>
+              <li>Accidentes de tráfico: lo cubre el seguro del vehículo responsable.</li>
+              <li>Mutuas deportivas de federaciones.</li>
+              <li>Seguros de salud privados, con su autorización previa.</li>
+            </ul>
+            <p>Dinos el nombre de tu mutua al pedir cita y te confirmamos si la aceptamos antes de venir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservar" aria-labelledby="reservar-t">
+      <div class="wrap">
+        <h2 id="reservar-t">Pide cita</h2>
+        <p class="sub">Elige un hueco libre de la semana. Las sesiones duran una hora.</p>
+        <form data-cal novalidate>
+          <div class="cal-head">
+            <b data-cal-title aria-live="polite">Esta semana</b>
+            <div class="nav"><button type="button" data-cal-prev>Semana anterior</button><button type="button" data-cal-next>Semana siguiente</button></div>
+          </div>
+          <div class="cal" data-cal-grid><p class="none">Activa JavaScript para ver los huecos libres, o llámanos.</p></div>
+          <div class="book-row">
+            <label>Tratamiento<select name="tratamiento"><option>Fisioterapia general</option><option>Recuperación deportiva</option><option>Punción seca</option><option>Suelo pélvico</option></select></label>
+            <button class="btn" type="submit">Reservar este hueco</button>
+          </div>
+          <div class="book-msg" role="status" tabindex="-1" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="ejercicios" class="zones" aria-labelledby="ejercicios-t">
+      <div class="wrap">
+        <h2 id="ejercicios-t">Ejercicios para casa</h2>
+        <p class="sub">Los que más mandamos, por zona. En consulta te decimos cuáles son para ti y cómo ajustarlos.</p>
+        <div class="picker" role="group" aria-label="Zona">
+          <button type="button" aria-pressed="true" aria-controls="ex-espalda" data-ex="ex-espalda">Espalda</button>
+          <button type="button" aria-pressed="false" aria-controls="ex-cuello" data-ex="ex-cuello">Cuello</button>
+          <button type="button" aria-pressed="false" aria-controls="ex-hombro" data-ex="ex-hombro">Hombro</button>
+          <button type="button" aria-pressed="false" aria-controls="ex-rodilla" data-ex="ex-rodilla">Rodilla</button>
+          <button type="button" aria-pressed="false" aria-controls="ex-tobillo" data-ex="ex-tobillo">Tobillo</button>
+        </div>
+        <ul class="ex" id="ex-espalda">
+          <li><h3>Gato-camello</h3><span class="reps">3 × 10</span><ol><li>A cuatro patas, manos bajo los hombros.</li><li>Redondea la espalda mirando al ombligo.</li><li>Arquéala despacio mirando al frente.</li></ol></li>
+          <li><h3>Puente de glúteo</h3><span class="reps">3 × 12</span><ol><li>Boca arriba, rodillas dobladas.</li><li>Sube la cadera hasta alinear rodillas, cadera y hombros.</li><li>Aguanta 3 segundos y baja.</li></ol></li>
+        </ul>
+        <ul class="ex" id="ex-cuello">
+          <li><h3>Retracción de barbilla</h3><span class="reps">3 × 10</span><ol><li>Sentado y con la espalda recta.</li><li>Lleva la barbilla hacia atrás, como haciendo papada.</li><li>Aguanta 5 segundos.</li></ol></li>
+          <li><h3>Estiramiento del trapecio</h3><span class="reps">2 × 30 s</span><ol><li>Inclina la oreja hacia el hombro.</li><li>Ayúdate con la mano sin tirar fuerte.</li><li>Cambia de lado.</li></ol></li>
+        </ul>
+        <ul class="ex" id="ex-hombro">
+          <li><h3>Péndulo</h3><span class="reps">2 × 1 min</span><ol><li>Apóyate en una mesa con el brazo sano.</li><li>Deja colgar el otro brazo, relajado.</li><li>Haz círculos pequeños con el cuerpo.</li></ol></li>
+          <li><h3>Rotación externa con goma</h3><span class="reps">3 × 12</span><ol><li>Codo pegado al cuerpo, doblado a 90°.</li><li>Abre el antebrazo hacia fuera contra la goma.</li><li>Vuelve despacio.</li></ol></li>
+        </ul>
+        <ul class="ex" id="ex-rodilla">
+          <li><h3>Sentadilla a la silla</h3><span class="reps">3 × 10</span><ol><li>De pie delante de una silla.</li><li>Baja hasta rozarla con el glúteo.</li><li>Sube empujando con los talones.</li></ol></li>
+          <li><h3>Elevación de pierna recta</h3><span class="reps">3 × 12</span><ol><li>Boca arriba, una pierna doblada.</li><li>Sube la pierna estirada hasta la altura de la otra rodilla.</li><li>Baja despacio.</li></ol></li>
+        </ul>
+        <ul class="ex" id="ex-tobillo">
+          <li><h3>Alfabeto con el pie</h3><span class="reps">2 series</span><ol><li>Sentado, con el pie en el aire.</li><li>Escribe las letras del abecedario con la punta.</li><li>Mueve solo el tobillo.</li></ol></li>
+          <li><h3>Equilibrio a una pierna</h3><span class="reps">3 × 30 s</span><ol><li>Cerca de una pared por si acaso.</li><li>Aguanta sobre la pierna lesionada.</li><li>Cuando sea fácil, cierra los ojos.</li></ol></li>
+        </ul>
+        <p class="ex-note">Si un ejercicio te aumenta el dolor, páralo y coméntanoslo en la siguiente sesión.</p>
+      </div>
+    </section>
+
     <section id="contacto" aria-labelledby="contacto-t">
       <div class="wrap contact">
         <div>
@@ -242,12 +398,13 @@
 
   <div class="demo-dock">
     <button class="btn btn-soft" type="button" data-demo="En vuestra web, este botón llamaría directamente a la clínica.">Llamar</button>
-    <button class="btn" type="button" data-demo="En vuestra web, este botón abriría la agenda para elegir día y hora, o WhatsApp.">Pedir cita</button>
+    <a class="btn" href="#reservar">Pedir cita</a>
   </div>
 
   <script src="/ejemplos/demo.js" defer></script>
   <script src="/ejemplos/vendor/gsap.min.js" defer></script>
   <script src="/ejemplos/vendor/ScrollTrigger.min.js" defer></script>
   <script src="/ejemplos/fisio/anim.js" defer></script>
+  <script src="/ejemplos/fisio/app.js" defer></script>
 </body>
 </html>
