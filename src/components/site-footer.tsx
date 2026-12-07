@@ -11,7 +11,7 @@ export function SiteFooter() {
   return (
     <footer className="theme-night relative overflow-hidden border-t border-line pb-28 pt-20 sm:pb-10 md:pt-28">
       <div className="shell">
-        <p className="t-lead max-w-[34ch]">¿Tienes un problema que merece su propia herramienta?</p>
+        <p className="t-lead max-w-[34ch]">¿Tienes un negocio y quieres que te encuentren?</p>
         <Link
           href="/contacto"
           className="group mt-6 block w-fit max-w-full text-white transition-colors duration-300 hover:text-lime focus-visible:text-lime"
@@ -23,7 +23,7 @@ export function SiteFooter() {
         </Link>
         <div data-hide-mobile-cta="" className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
           <Link href="/contacto" className="btn btn-lime">
-            Empezar un proyecto
+            Pide presupuesto
           </Link>
           {site.email && (
             <a href={`mailto:${site.email}`} className="link-line py-2 text-[1.1rem] font-semibold">

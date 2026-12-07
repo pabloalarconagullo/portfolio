@@ -52,18 +52,17 @@ export const site = {
   availability: null as string | null,
 
   hero: {
-    /** PROPUESTO. Titular principal (es el h1 de la portada). */
-    headline: "Del problema real a la herramienta que lo resuelve.",
+    /** Titular principal (es el h1 de la portada). La portada habla sobre todo a negocios locales. */
+    headline: "Webs para negocios que quieren más clientes.",
     /** El mismo titular en sus líneas: en escritorio se componen así, sin depender del ancho. */
-    headlineLines: ["Del problema real", "a la herramienta", "que lo resuelve."],
-    /** Trabajos que se enseñan en la primera pantalla (por slug; necesitan captura). */
-    work: ["a-pie-de-tierra", "graduado-social-red", "pdf-studio"],
-    /** PROPUESTO. */
+    headlineLines: ["Webs para negocios", "que quieren", "más clientes."],
+    /** Captura grande del collage de la primera pantalla (por slug; necesita captura). */
+    work: ["a-pie-de-tierra"],
     intro:
-      "Diseño y programo webs, aplicaciones a medida y automatizaciones. Como Graduado Social, conozco por dentro el trabajo de una empresa: construyo herramientas que se usan cada día.",
-    /** Descripción para buscadores y redes sociales (50–160 caracteres). PROPUESTO. */
+      "Bares, talleres, clínicas y comercios de Elche y alrededores. Lista en 1–2 semanas, desde 350 € + IVA, y hablas siempre conmigo.",
+    /** Descripción para buscadores y redes sociales (50–160 caracteres). */
     description:
-      "Webs profesionales, aplicaciones a medida, automatización y software de escritorio y móvil, diseñados y programados de principio a fin por Pablo Alarcón.",
+      "Webs rápidas y a medida para negocios de Elche y alrededores, desde 350 € + IVA. También aplicaciones y herramientas a medida. Por Pablo Alarcón.",
   },
 
   about: {
@@ -109,15 +108,15 @@ export const site = {
 
   contact: {
     /** PROPUESTO. */
-    title: "Cuéntame qué quieres construir",
+    title: "Pide presupuesto",
     /** PROPUESTO. */
     intro:
-      "Explícame el problema con tus palabras, aunque aún no sepas cómo resolverlo. Te contesto con preguntas concretas o con una primera propuesta.",
+      "Cuéntame qué negocio tienes y qué necesitas, con tus palabras. Te respondo en menos de 24 horas laborables con un precio cerrado o con las preguntas que me falten.",
     /**
      * Rangos de presupuesto que ofreces en el formulario. PROPUESTOS: cámbialos o deja la lista
      * vacía para que el campo no aparezca.
      */
-    budgets: ["Menos de 500 €", "Entre 500 y 2.000 €", "Más de 2.000 €", "Aún no lo sé"] as string[],
+    budgets: ["Hasta 350 €", "Entre 350 y 700 €", "Más de 700 €", "Aún no lo sé"] as string[],
     timelines: ["Lo antes posible", "En los próximos 1–3 meses", "Sin fecha, estoy explorando"],
   },
 

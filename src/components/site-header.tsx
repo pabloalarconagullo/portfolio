@@ -114,7 +114,7 @@ export function SiteHeader({ name }: { name: string | null }) {
             </ul>
           </nav>
           <Link href="/contacto" onClick={close} className="btn btn-lime btn-sm hidden sm:inline-flex">
-            Empezar un proyecto
+            Pide presupuesto
           </Link>
           <button
             id="menu-toggle"
@@ -163,7 +163,7 @@ export function SiteHeader({ name }: { name: string | null }) {
           </ul>
           <div className="menu-item mt-auto pt-10" style={{ ["--i" as string]: navItems.length }}>
             <Link href="/contacto" onClick={close} className="btn btn-lime w-full">
-              Empezar un proyecto
+              Pide presupuesto
             </Link>
           </div>
         </nav>

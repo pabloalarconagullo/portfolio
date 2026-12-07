@@ -141,7 +141,7 @@ export function ContactForm({
         </Field>
       </div>
 
-      <Choices legend="Tipo de proyecto" name="tipo" options={[...services, "Otra cosa"]} value={values.tipo} />
+      <Choices legend="Qué necesitas" name="tipo" options={[...services, "Otra cosa"]} value={values.tipo} />
 
       <div className={`grid gap-6 ${budgets.length > 0 ? "lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]" : ""}`}>
         {budgets.length > 0 && (
@@ -152,7 +152,7 @@ export function ContactForm({
         </Field>
       </div>
 
-      <Field id={fieldId("mensaje")} label="Cuéntame el proyecto" error={errors.mensaje}>
+      <Field id={fieldId("mensaje")} label="Cuéntame tu caso" error={errors.mensaje}>
         <textarea
           id={fieldId("mensaje")}
           name="mensaje"
@@ -166,7 +166,7 @@ export function ContactForm({
           className="field resize-y"
         />
         <p id={`${fieldId("mensaje")}-hint`} className="mt-1.5 text-sm text-fg-2">
-          Qué haces hoy, qué te gustaría que cambiara y quién lo usaría.
+          Qué negocio tienes, qué te gustaría tener y para cuándo.
         </p>
       </Field>
 
@@ -185,6 +185,9 @@ export function ContactForm({
             name="privacidad"
             value="si"
             required
+            // Tras un error de otro campo, la casilla sigue marcada (React vacía el formulario al enviarlo).
+            key={state.status}
+            defaultChecked={state.status !== "idle" && !errors.privacidad}
             aria-invalid={!!errors.privacidad}
             aria-describedby={describe("privacidad")}
             className="mt-0.5 size-5 shrink-0 accent-[var(--lime)]"
@@ -202,7 +205,7 @@ export function ContactForm({
 
       <div>
         <button type="submit" className="btn btn-lime w-full sm:w-auto sm:min-w-56" disabled={pending}>
-          {pending ? "Enviando…" : "Enviar mensaje"}
+          {pending ? "Enviando…" : "Pedir presupuesto"}
         </button>
       </div>
     </form>
