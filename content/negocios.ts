@@ -34,6 +34,16 @@ export const negocios = {
       text: "SEO técnico, velocidad de carga, ficha de Google revisada y textos pensados para las búsquedas de vuestra zona.",
     },
   ] satisfies Item[],
+  /**
+   * Webs de ejemplo por sector (negocios ficticios), en public/ejemplos/<slug>/index.html.
+   * La captura de móvil está en public/ejemplos/capturas/<slug>.webp (780 × 1688).
+   */
+  examples: [
+    { slug: "bar", sector: "Bar y restaurante", name: "Casa Ventura", text: "Carta con precios, horario con «abierto ahora» y reservas por WhatsApp." },
+    { slug: "taller", sector: "Taller mecánico", name: "Taller Vidal", text: "Servicios con precio orientativo, garantía y cita previa en dos pasos." },
+    { slug: "fisio", sector: "Fisioterapia y clínicas", name: "Fisioterapia Soler", text: "Tratamientos con duración y precio, primera visita explicada y cita." },
+    { slug: "peluqueria", sector: "Peluquería y estética", name: "Estudio Alba", text: "Servicios y precios, el estudio y reserva de cita." },
+  ],
   /** Trabajos que se enseñan, por `slug` de content/projects.ts (necesitan captura). */
   workSlugs: ["pablo-alarcon", "cym-web", "a-pie-de-tierra", "graduado-social-red"],
   steps: [

@@ -1,0 +1,53 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const demos = ["bar", "taller", "fisio", "peluqueria"];
+
+test.describe("webs de ejemplo por sector", () => {
+  for (const slug of demos) {
+    test(`${slug}: es un ejemplo marcado, sin indexar y sin contactos reales`, async ({ page }) => {
+      const res = await page.goto(`/ejemplos/${slug}`);
+      expect(res?.status()).toBe(200);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+      await expect(page.locator(".demo-banner")).toContainText("negocio ficticio");
+      await expect(page.locator(".demo-banner a")).toHaveAttribute("href", "/negocios");
+      // Ningún enlace llama, escribe o abre WhatsApp: los botones solo explican qué harían.
+      await expect(page.locator('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me"]')).toHaveCount(0);
+    });
+  }
+
+  test("los botones explican qué harían y el horario dice si está abierto", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-04T13:00:00")); // viernes, 13:00
+    await page.goto("/ejemplos/bar");
+    await expect(page.locator("[data-hours]")).toHaveText("Abierto ahora · cierra a las 16:00");
+    await page.getByRole("button", { name: "Llamar" }).first().click();
+    await expect(page.getByRole("status")).toContainText("llamaría");
+
+    await page.clock.setFixedTime(new Date("2026-12-07T10:00:00")); // lunes, cierra
+    await page.goto("/ejemplos/bar");
+    await expect(page.locator("[data-hours]")).toHaveText("Cerrado · abre mañana a las 12:30");
+  });
+
+  test("no están en el sitemap y /negocios enlaza las cuatro", async ({ page, request }) => {
+    const sitemap = await (await request.get("/sitemap.xml")).text();
+    expect(sitemap).not.toContain("/ejemplos/");
+    await page.goto("/negocios");
+    for (const slug of demos) await expect(page.locator(`#ejemplos a[href="/ejemplos/${slug}"]`)).toHaveCount(1);
+  });
+
+  test("accesibilidad y sin errores, en móvil y escritorio", async ({ page }) => {
+    const problems: string[] = [];
+    page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+    page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
+    for (const slug of demos)
+      for (const width of [390, 1440]) {
+        await page.setViewportSize({ width, height: 900 });
+        await page.goto(`/ejemplos/${slug}`, { waitUntil: "networkidle" });
+        const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        if (overflow > 0) problems.push(`${slug} ${width}px desborda ${overflow}px`);
+        const { violations } = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+        problems.push(...violations.map((v) => `${slug} ${width}px ${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`));
+      }
+    expect(problems).toEqual([]);
+  });
+});

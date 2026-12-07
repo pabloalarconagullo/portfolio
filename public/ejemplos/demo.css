@@ -1,0 +1,96 @@
+/* Piezas comunes a las webs de ejemplo: franja de aviso, aviso de los botones y barra fija móvil.
+   Cada demo define su propia identidad; esto solo comparte lo que no es del negocio. */
+
+.demo-banner {
+  position: relative;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem 1rem;
+  padding: 0.55rem 1rem;
+  background: #0a0e26;
+  color: #fff;
+  font: 500 0.85rem/1.35 system-ui, sans-serif;
+  text-align: center;
+}
+
+.demo-banner a {
+  color: #d6ff3d;
+  font-weight: 600;
+  text-underline-offset: 0.2em;
+}
+
+.demo-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(5.5rem + env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(26rem, calc(100% - 2rem));
+  padding: 0.85rem 1.1rem;
+  border-radius: 0.6rem;
+  background: #0a0e26;
+  color: #fff;
+  font: 500 0.95rem/1.4 system-ui, sans-serif;
+  box-shadow: 0 18px 40px -16px rgb(0 0 0 / 0.55);
+  translate: -50% 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.demo-toast[data-open] {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .demo-toast {
+    translate: -50% 0.5rem;
+    transition:
+      opacity 180ms ease-out,
+      translate 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .demo-toast[data-open] {
+    translate: -50% 0;
+  }
+}
+
+/* Barra fija con las dos acciones del negocio: solo en móvil, donde se usan. */
+.demo-dock {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--dock-bg, #fff);
+  box-shadow: 0 -1px 0 rgb(0 0 0 / 0.08);
+}
+
+.demo-dock button {
+  min-height: 3rem;
+}
+
+@media (min-width: 48rem) {
+  .demo-dock {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  body {
+    padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+button[data-demo] {
+  cursor: pointer;
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
