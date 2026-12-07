@@ -1,9 +1,12 @@
-// default open-next.config.ts file created by @opennextjs/cloudflare
+// Configuración de OpenNext para Cloudflare.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-// import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
 export default defineCloudflareConfig({
-	// For best results consider enabling R2 caching
-	// See https://opennext.js.org/cloudflare/caching for more details
-	// incrementalCache: r2IncrementalCache
+	// Todas las páginas se generan al compilar y no hay revalidación (ISR).
+	// Sin esta caché, el Worker vuelve a renderizar cada página en cada visita y
+	// supera el límite de CPU del plan gratuito (error 1102 / 500 intermitentes).
+	// Con ella, sirve el HTML ya generado desde los archivos estáticos.
+	incrementalCache: staticAssetsIncrementalCache,
+	enableCacheInterception: true,
 });
