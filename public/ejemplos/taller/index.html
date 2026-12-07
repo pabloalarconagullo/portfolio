@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller Vidal · Mecánica y mantenimiento en Elche (web de ejemplo)</title>
+<meta name="description" content="Web de ejemplo de un taller mecánico ficticio, hecha por Pablo Alarcón: servicios con precio orientativo, cita previa y horario.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151515">
+<link rel="preload" href="/ejemplos/fonts/barlow-condensed-normal-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ejemplos/demo.css">
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("/ejemplos/fonts/barlow-condensed-normal-800.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+  @font-face { font-family: "Barlow Condensed"; src: url("/ejemplos/fonts/barlow-condensed-normal-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url("/ejemplos/fonts/barlow-normal-400.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Barlow"; src: url("/ejemplos/fonts/barlow-normal-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+  :root {
+    --ink: #151515;
+    --ink-2: #5a5a57;
+    --concrete: #ecebe7;
+    --white: #ffffff;
+    --signal: #c2410c;
+    --rule: #cfcdc6;
+    --dock-bg: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--concrete); color: var(--ink); font: 400 1.0625rem/1.55 "Barlow", ui-sans-serif, system-ui, sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .wrap { width: min(74rem, 100% - 2.5rem); margin-inline: auto; }
+  .cond { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: 0.01em; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+  .brand { display: flex; align-items: baseline; gap: 0.6rem; text-decoration: none; }
+  .brand b { font-family: "Barlow Condensed", sans-serif; font-weight: 800; font-size: 1.6rem; text-transform: uppercase; line-height: 1; }
+  .brand span { display: none; font-size: 0.9rem; color: var(--ink-2); }
+  @media (min-width: 40rem) { .brand span { display: inline; } }
+  .tel { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0 1.4rem; border: 2px solid var(--ink); border-radius: 0.25rem; background: var(--ink); color: var(--white); font: 600 1.05rem/1 "Barlow", sans-serif; text-decoration: none; transition: background-color 180ms ease-out, color 180ms ease-out, border-color 180ms ease-out; }
+  .btn:hover { background: var(--signal); border-color: var(--signal); }
+  .btn-ghost { background: transparent; color: var(--ink); }
+  .btn-ghost:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+
+  .hero { display: grid; gap: 2.5rem; padding-block: 2.5rem 4rem; }
+  @media (min-width: 56rem) { .hero { grid-template-columns: 1fr 1fr; align-items: end; gap: 3.5rem; padding-block: 4rem 5.5rem; } }
+  .hero h1 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(3.2rem, 1.6rem + 6vw, 6.8rem); line-height: 0.88; letter-spacing: -0.005em; }
+  .hero p.lead { margin: 1.4rem 0 0; max-width: 38ch; font-size: 1.2rem; color: var(--ink-2); }
+  .status { margin: 1.4rem 0 0; font-weight: 600; }
+  .status[data-state="open"] { color: #1f7a3a; }
+  .status[data-state="closed"] { color: var(--ink-2); }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.8rem; }
+  .hero figure { margin: 0; }
+  .hero figure img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0.25rem; }
+
+  .facts { display: grid; gap: 0; border-block: 2px solid var(--ink); }
+  @media (min-width: 48rem) { .facts { grid-template-columns: repeat(3, 1fr); } }
+  .facts p { margin: 0; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+  .facts p:last-child { border-bottom: 0; }
+  @media (min-width: 48rem) { .facts p { padding: 1.6rem 1.5rem 1.6rem 0; border-bottom: 0; } .facts p + p { padding-left: 1.5rem; border-left: 1px solid var(--rule); } }
+  .facts b { display: block; font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: 1.5rem; line-height: 1.05; }
+  .facts span { color: var(--ink-2); }
+
+  section { padding-block: clamp(4rem, 3rem + 4vw, 6.5rem); }
+  h2 { margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(2.4rem, 1.6rem + 3vw, 4rem); line-height: 0.92; }
+  .sub { margin: 0.8rem 0 0; max-width: 50ch; color: var(--ink-2); }
+
+  .services { width: 100%; margin-top: 2.4rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .services th, .services td { padding: 1rem 0.75rem 1rem 0; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  .services thead th { padding-top: 0; font-size: 0.85rem; font-weight: 600; color: var(--ink-2); border-bottom: 2px solid var(--ink); }
+  .services tbody th { font-weight: 600; }
+  .services tbody th small { display: block; font-weight: 400; color: var(--ink-2); }
+  .services td.price { text-align: right; white-space: nowrap; font-weight: 600; padding-right: 0; }
+  .services td.time { white-space: nowrap; color: var(--ink-2); }
+  @media (max-width: 39.99rem) { .services td.time, .services thead th.time { display: none; } }
+  .fine { margin-top: 1rem; font-size: 0.92rem; color: var(--ink-2); }
+
+  .cita { background: var(--ink); color: var(--white); }
+  .cita .sub { color: #b9b8b2; }
+  .cita form { display: grid; gap: 1rem; margin-top: 2.2rem; max-width: 46rem; }
+  @media (min-width: 44rem) { .cita form { grid-template-columns: 1.3fr 1fr auto; align-items: end; } }
+  .cita label { display: grid; gap: 0.4rem; font-size: 0.9rem; color: #b9b8b2; }
+  .cita select, .cita input { min-height: 3rem; padding: 0 0.85rem; border: 1px solid #4a4a47; border-radius: 0.25rem; background: #1f1f1f; color: var(--white); font: 400 1rem "Barlow", sans-serif; color-scheme: dark; }
+  .cita .btn { background: var(--signal); border-color: var(--signal); }
+  .cita .btn:hover { background: var(--white); border-color: var(--white); color: var(--ink); }
+
+  .where { display: grid; gap: 3rem; }
+  @media (min-width: 52rem) { .where { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .where table { width: 100%; margin-top: 2rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .where th, .where td { padding: 0.8rem 0; border-bottom: 1px solid var(--rule); text-align: left; font-weight: 400; }
+  .where th { font-weight: 600; width: 45%; }
+  .where dl { margin: 2rem 0 0; display: grid; gap: 1.3rem; }
+  .where dt { font-size: 0.9rem; color: var(--ink-2); }
+  .where dd { margin: 0.15rem 0 0; font-size: 1.15rem; }
+  .where figure { margin: 0; }
+  .where figure img { aspect-ratio: 16 / 10; object-fit: cover; border-radius: 0.25rem; }
+
+  footer.site { padding-block: 2.5rem; border-top: 2px solid var(--ink); font-size: 0.92rem; color: var(--ink-2); }
+  footer.site .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  .demo-dock .btn { width: 100%; }
+  .map { display: block; margin-top: 1.1rem; }
+</style>
+</head>
+<body>
+  <p class="demo-banner">Web de ejemplo de un negocio ficticio, hecha por Pablo Alarcón. <a href="/negocios">Ver precios y condiciones</a></p>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#inicio"><b>Taller Vidal</b><span>Mecánica general · Elche</span></a>
+      <button class="btn btn-ghost" type="button" data-demo="En vuestra web, este botón llamaría directamente al taller.">Llamar</button>
+    </header>
+  </div>
+
+  <main id="inicio">
+    <div class="wrap hero">
+      <div>
+        <h1>Tu coche, revisado y con el precio antes</h1>
+        <p class="lead">Mantenimiento, frenos, neumáticos y pre-ITV. Te decimos qué tiene y cuánto cuesta antes de tocar nada.</p>
+        <p class="status" data-hours='{"1":[["08:00","13:30"],["15:30","19:00"]],"2":[["08:00","13:30"],["15:30","19:00"]],"3":[["08:00","13:30"],["15:30","19:00"]],"4":[["08:00","13:30"],["15:30","19:00"]],"5":[["08:00","14:00"]]}'>Horario más abajo</p>
+        <div class="actions">
+          <a class="btn" href="#cita">Pedir cita</a>
+          <a class="btn btn-ghost" href="#servicios">Ver precios</a>
+        </div>
+      </div>
+      <figure>
+        <img src="/ejemplos/img/taller-aceite.webp" srcset="/ejemplos/img/taller-aceite-800.webp 800w, /ejemplos/img/taller-aceite.webp 1600w" sizes="(min-width: 56rem) 50vw, 100vw" width="1600" height="1066" alt="Mecánico rellenando el aceite del motor con el capó abierto" fetchpriority="high">
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <div class="facts">
+        <p><b>Presupuesto por escrito</b><span>Y si aparece algo más, te llamamos antes de seguir.</span></p>
+        <p><b>Garantía de 3 meses o 2.000 km</b><span>En todas las reparaciones, como marca la ley.</span></p>
+        <p><b>Te avisamos por WhatsApp</b><span>Con fotos de lo que cambiamos y cuándo puedes recogerlo.</span></p>
+      </div>
+    </div>
+
+    <section id="servicios" aria-labelledby="servicios-t">
+      <div class="wrap">
+        <h2 id="servicios-t">Servicios y precios</h2>
+        <p class="sub">Precios orientativos para un turismo, con mano de obra. El presupuesto exacto, al ver el coche.</p>
+        <table class="services">
+          <thead><tr><th scope="col">Servicio</th><th scope="col" class="time">Tiempo</th><th scope="col" style="text-align:right">Desde</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Cambio de aceite y filtro<small>Aceite según el fabricante</small></th><td class="time">45 min</td><td class="price">69 €</td></tr>
+            <tr><th scope="row">Pastillas de freno delanteras<small>Incluye revisión de discos</small></th><td class="time">1 h</td><td class="price">95 €</td></tr>
+            <tr><th scope="row">Pre-ITV<small>Luces, frenos, holguras y emisiones</small></th><td class="time">30 min</td><td class="price">25 €</td></tr>
+            <tr><th scope="row">Carga de aire acondicionado<small>Con detección de fugas</small></th><td class="time">1 h</td><td class="price">60 €</td></tr>
+            <tr><th scope="row">Diagnosis electrónica<small>Lectura e informe de averías</small></th><td class="time">30 min</td><td class="price">35 €</td></tr>
+          </tbody>
+        </table>
+        <p class="fine">IVA incluido. Neumáticos: consúltanos medida y marca.</p>
+      </div>
+    </section>
+
+    <section id="cita" class="cita" aria-labelledby="cita-t">
+      <div class="wrap">
+        <h2 id="cita-t">Pedir cita</h2>
+        <p class="sub">Elige qué necesitas y qué día te viene bien. Te confirmamos la hora por WhatsApp.</p>
+        <form onsubmit="event.preventDefault()">
+          <label>Qué necesitas
+            <select name="servicio">
+              <option>Cambio de aceite y filtro</option>
+              <option>Frenos</option>
+              <option>Pre-ITV</option>
+              <option>Aire acondicionado</option>
+              <option>Tengo una avería</option>
+            </select>
+          </label>
+          <label>Qué día
+            <input type="date" name="dia">
+          </label>
+          <button class="btn" type="submit" data-demo="En vuestra web, la petición os llegaría por WhatsApp o por correo, con el servicio y el día elegidos.">Pedir cita</button>
+        </form>
+      </div>
+    </section>
+
+    <section aria-labelledby="donde-t">
+      <div class="wrap where">
+        <div>
+          <h2 id="donde-t">Horario y dirección</h2>
+          <table>
+            <caption style="position:absolute;left:-9999px">Horario del taller</caption>
+            <tbody>
+              <tr><th scope="row">Lunes a jueves</th><td>8:00–13:30 · 15:30–19:00</td></tr>
+              <tr><th scope="row">Viernes</th><td>8:00–14:00</td></tr>
+              <tr><th scope="row">Sábado y domingo</th><td>Cerrado</td></tr>
+            </tbody>
+          </table>
+          <dl>
+            <div><dt>Dirección</dt><dd>Calle del Ejemplo, 45 · Polígono de Altabix, Elche<span class="map"><button class="btn btn-ghost" type="button" data-demo="En vuestra web, este botón abriría la ruta en Google Maps o Apple Maps.">Cómo llegar</button></span></dd></div>
+          </dl>
+        </div>
+        <figure>
+          <img src="/ejemplos/img/taller-motor-800.webp" width="800" height="450" loading="lazy" alt="Motor de un coche visto desde arriba, con las correas y poleas">
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <span>Taller Vidal · Calle del Ejemplo, 45 · Elche</span>
+      <span>Web de ejemplo diseñada y programada por <a href="/negocios">Pablo Alarcón</a></span>
+    </div>
+  </footer>
+
+  <div class="demo-dock">
+    <button class="btn btn-ghost" type="button" data-demo="En vuestra web, este botón llamaría directamente al taller.">Llamar</button>
+    <a class="btn" href="#cita">Pedir cita</a>
+  </div>
+
+  <script src="/ejemplos/demo.js" defer></script>
+</body>
+</html>

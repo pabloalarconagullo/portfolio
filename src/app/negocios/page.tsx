@@ -79,7 +79,36 @@ export default function NegociosPage() {
         </ol>
       </Section>
 
-      <Section id="trabajos" theme="white" title="Trabajos recientes" intro="Webs reales, publicadas y en uso.">
+      <Section
+        id="ejemplos"
+        theme="white"
+        title="Ejemplos por sector"
+        intro="Cuatro webs de negocios inventados para que veáis cómo quedaría la vuestra. Abridlas en el móvil: funcionan."
+      >
+        <ul className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
+          {negocios.examples.map((ex) => (
+            <li key={ex.slug}>
+              <a href={`/ejemplos/${ex.slug}`} className="group block">
+                <span className="block overflow-hidden rounded-[1.4rem] ring-1 ring-line">
+                  <Image
+                    src={`/ejemplos/capturas/${ex.slug}.webp`}
+                    alt={`Web de ejemplo de ${ex.name} en el móvil`}
+                    width={780}
+                    height={1688}
+                    sizes="(min-width: 64rem) 22vw, 45vw"
+                    className="h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:transition-none"
+                  />
+                </span>
+                <span className="t-label mt-4 block">{ex.sector}</span>
+                <span className="mt-1 block text-[1.15rem] font-bold group-hover:underline">{ex.name}</span>
+                <span className="mt-1 block text-fg-2">{ex.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section id="trabajos" theme="paper" title="Trabajos recientes" intro="Webs reales, publicadas y en uso.">
         <ul className="grid gap-8 md:grid-cols-2">
           {work.map((p) =>
             p?.image ? (

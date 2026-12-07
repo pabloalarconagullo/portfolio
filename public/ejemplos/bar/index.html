@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Casa Ventura · Tapas y arroces en Elche (web de ejemplo)</title>
+<meta name="description" content="Web de ejemplo de un bar de tapas ficticio, hecha por Pablo Alarcón: carta, horario, cómo llegar y reservas desde el móvil.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#18241c">
+<link rel="preload" href="/ejemplos/fonts/fraunces-normal-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ejemplos/demo.css">
+<style>
+  @font-face { font-family: "Fraunces"; src: url("/ejemplos/fonts/fraunces-normal-400-800.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+
+  :root {
+    --green: #18241c;
+    --green-2: #22322a;
+    --bone: #efe9dc;
+    --bone-2: #c9c2b2;
+    --ochre: #d9a441;
+    --line: rgb(239 233 220 / 0.16);
+    --dock-bg: var(--green);
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--green); color: var(--bone); font: 400 1.0625rem/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  img { display: block; max-width: 100%; height: auto; }
+  a { color: inherit; }
+  .wrap { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+  .serif { font-family: "Fraunces", Georgia, serif; font-optical-sizing: auto; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; }
+  .brand { font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.01em; text-decoration: none; }
+  nav.links { display: none; gap: 1.75rem; font-size: 0.95rem; }
+  nav.links a { text-decoration: none; color: var(--bone-2); }
+  nav.links a:hover { color: var(--bone); }
+  @media (min-width: 48rem) { nav.links { display: flex; } }
+
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.9rem; padding: 0 1.3rem; border-radius: 999px; border: 1px solid transparent; font-weight: 600; font-size: 0.98rem; text-decoration: none; transition: background-color 200ms ease-out, color 200ms ease-out; }
+  .btn-ochre { background: var(--ochre); color: #1d1608; }
+  .btn-ochre:hover { background: #e7b65a; }
+  .btn-line { border-color: rgb(239 233 220 / 0.35); background: transparent; color: var(--bone); }
+  .btn-line:hover { background: rgb(239 233 220 / 0.08); }
+
+  .hero { position: relative; }
+  .hero figure { margin: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
+  .hero figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .hero figure::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, var(--green) 6%, rgb(24 36 28 / 0.82) 42%, rgb(24 36 28 / 0.2) 78%); }
+  .hero .copy { position: absolute; inset: auto 0 0 0; padding-bottom: 2.5rem; }
+  .hero h1 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: clamp(3rem, 1.6rem + 7vw, 7.5rem); line-height: 0.92; letter-spacing: -0.03em; font-variation-settings: "opsz" 144; }
+  .hero p.lead { margin: 1rem 0 0; max-width: 34ch; font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem); color: var(--bone); }
+  .status { display: inline-flex; align-items: center; gap: 0.55rem; margin-top: 1.4rem; font-size: 0.95rem; color: var(--bone-2); }
+  .status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--bone-2); }
+  .status[data-state="open"] { color: #b9e3a8; }
+  .status[data-state="open"]::before { background: #8fd17a; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+  @media (min-width: 48rem) { .hero figure { aspect-ratio: 16 / 8; } }
+
+  section { padding-block: clamp(4rem, 3rem + 4vw, 7rem); }
+  h2 { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 600; font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.4rem); line-height: 1; letter-spacing: -0.02em; }
+  .kicker { margin: 0.9rem 0 0; color: var(--bone-2); max-width: 46ch; }
+
+  .carta { display: grid; gap: 3rem; margin-top: 3rem; }
+  @media (min-width: 60rem) { .carta { grid-template-columns: 1.15fr 1fr; gap: 4.5rem; align-items: start; } }
+  .carta h3 { margin: 2.4rem 0 0.6rem; font-size: 0.95rem; font-weight: 600; color: var(--ochre); }
+  .carta h3:first-child { margin-top: 0; }
+  .carta ul { list-style: none; margin: 0; padding: 0; }
+  .carta li { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); }
+  .carta li b { font-weight: 600; }
+  .carta li small { grid-column: 1; color: var(--bone-2); font-size: 0.92rem; }
+  .carta li span.p { grid-row: 1; grid-column: 2; font-variant-numeric: tabular-nums; }
+  .carta figure { margin: 0; position: sticky; top: 1.5rem; }
+  .carta figure img { border-radius: 0.4rem; aspect-ratio: 4 / 5; object-fit: cover; }
+  .carta figcaption { margin-top: 0.8rem; font-size: 0.92rem; color: var(--bone-2); }
+  .note { margin-top: 1.4rem; font-size: 0.92rem; color: var(--bone-2); }
+
+  .visit { background: var(--bone); color: var(--green); }
+  .visit .kicker, .visit dd small { color: #55604f; }
+  .visit .grid { display: grid; gap: 3rem; margin-top: 2.6rem; }
+  @media (min-width: 52rem) { .visit .grid { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  .visit table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  .visit th, .visit td { padding: 0.75rem 0; border-bottom: 1px solid rgb(24 36 28 / 0.15); text-align: left; font-weight: 400; }
+  .visit th { font-weight: 600; width: 40%; }
+  .visit td.off { color: #5c6457; }
+  .visit dl { margin: 0; display: grid; gap: 1.4rem; }
+  .visit dt { font-size: 0.9rem; color: #55604f; }
+  .visit dd { margin: 0.2rem 0 0; font-size: 1.15rem; }
+  .visit .btn-line { border-color: rgb(24 36 28 / 0.35); color: var(--green); }
+  .visit .btn-line:hover { background: rgb(24 36 28 / 0.06); }
+
+  .reviews { display: grid; gap: 2rem; margin-top: 2.6rem; }
+  @media (min-width: 52rem) { .reviews { grid-template-columns: repeat(3, 1fr); } }
+  .reviews figure { margin: 0; }
+  .reviews blockquote { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; line-height: 1.35; }
+  .reviews figcaption { margin-top: 0.8rem; font-size: 0.9rem; color: var(--bone-2); }
+  .rating { margin-top: 1rem; color: var(--bone-2); font-size: 0.95rem; }
+
+  footer.site { padding-block: 3rem; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--bone-2); }
+  footer.site .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; }
+  footer.site a { color: var(--bone-2); }
+
+  .demo-dock .btn { width: 100%; }
+  .map { display: block; margin-top: 1.1rem; }
+</style>
+</head>
+<body>
+  <p class="demo-banner">Web de ejemplo de un negocio ficticio, hecha por Pablo Alarcón. <a href="/negocios">Ver precios y condiciones</a></p>
+
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="#inicio">Casa Ventura</a>
+      <nav class="links" aria-label="Secciones">
+        <a href="#carta">Carta</a>
+        <a href="#horario">Horario</a>
+        <a href="#llegar">Cómo llegar</a>
+      </nav>
+      <button class="btn btn-ochre" type="button" data-demo="En vuestra web, este botón abriría WhatsApp con «Hola, quiero reservar mesa para…» ya escrito.">Reservar</button>
+    </header>
+  </div>
+
+  <main id="inicio">
+    <div class="hero">
+      <figure>
+        <img src="/ejemplos/img/bar-sala.webp" srcset="/ejemplos/img/bar-sala-800.webp 800w, /ejemplos/img/bar-sala.webp 1600w" sizes="100vw" width="1600" height="1200" alt="Sala del bar con mesas de madera, barra al fondo y lámparas colgantes" fetchpriority="high">
+      </figure>
+      <div class="copy">
+        <div class="wrap">
+          <h1>Casa Ventura</h1>
+          <p class="lead">Tapas, arroz con costra y vermut de grifo en el centro de Elche.</p>
+          <p class="status" data-hours='{"2":[["12:30","16:00"],["20:00","23:30"]],"3":[["12:30","16:00"],["20:00","23:30"]],"4":[["12:30","16:00"],["20:00","23:30"]],"5":[["12:30","16:00"],["20:00","00:00"]],"6":[["12:30","16:30"],["20:00","00:00"]],"0":[["12:30","16:30"]]}'>Consultad el horario más abajo</p>
+          <div class="actions">
+            <button class="btn btn-ochre" type="button" data-demo="En vuestra web, este botón llamaría directamente al teléfono del bar.">Llamar</button>
+            <a class="btn btn-line" href="#carta">Ver la carta</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="carta" aria-labelledby="carta-t">
+      <div class="wrap">
+        <h2 id="carta-t">La carta</h2>
+        <p class="kicker">Cambia con el mercado. Los arroces, por encargo para dos o más personas.</p>
+        <div class="carta">
+          <div>
+            <h3>Para picar</h3>
+            <ul>
+              <li><b>Croquetas de pollo y jamón</b><span class="p">2,20 € u.</span><small>Las de la abuela, con bechamel de leche fresca</small></li>
+              <li><b>Ensalada de tomate y salazones</b><span class="p">11,50 €</span><small>Mojama, hueva y almendra tostada</small></li>
+              <li><b>Alcachofas a la plancha</b><span class="p">9,80 €</span><small>Con escamas de sal y aceite de la Vega Baja</small></li>
+              <li><b>Calamar de playa</b><span class="p">16,00 €</span><small>A la andaluza o a la plancha</small></li>
+            </ul>
+            <h3>Arroces</h3>
+            <ul>
+              <li><b>Arroz con costra</b><span class="p">17,50 € p.p.</span><small>El de Elche: conejo, pollo, embutido y costra de huevo al horno</small></li>
+              <li><b>Arroz a banda</b><span class="p">16,00 € p.p.</span><small>Con alioli de la casa</small></li>
+              <li><b>Arroz de verduras de temporada</b><span class="p">14,50 € p.p.</span><small>Apto para veganos</small></li>
+            </ul>
+            <h3>Para beber</h3>
+            <ul>
+              <li><b>Vermut de grifo</b><span class="p">3,00 €</span><small>Con su aceituna y su piel de naranja</small></li>
+              <li><b>Copa de vino de Alicante</b><span class="p">3,50 €</span><small>Monastrell, blanco de moscatel o rosado</small></li>
+            </ul>
+            <p class="note">Alérgenos: preguntadnos y os indicamos cada plato. IVA incluido.</p>
+          </div>
+          <figure>
+            <img src="/ejemplos/img/bar-paella-800.webp" width="800" height="534" loading="lazy" alt="Arroz de marisco en paella, servido en la mesa">
+            <figcaption>Los arroces salen en su paella, al centro de la mesa.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" aria-labelledby="horario-t">
+      <div class="wrap">
+        <h2 id="horario-t"><span id="horario">Horario</span> y <span id="llegar">cómo llegar</span></h2>
+        <p class="kicker">Cocina abierta hasta media hora antes del cierre.</p>
+        <div class="grid">
+          <table>
+            <caption class="sr-only" style="position:absolute;left:-9999px">Horario de apertura</caption>
+            <tbody>
+              <tr><th scope="row">Lunes</th><td class="off">Cerrado</td></tr>
+              <tr><th scope="row">Martes a jueves</th><td>12:30–16:00 · 20:00–23:30</td></tr>
+              <tr><th scope="row">Viernes y sábado</th><td>12:30–16:30 · 20:00–00:00</td></tr>
+              <tr><th scope="row">Domingo</th><td>12:30–16:30</td></tr>
+            </tbody>
+          </table>
+          <dl>
+            <div><dt>Dirección</dt><dd>Calle del Ejemplo, 12 · 03203 Elche<br><small>A dos minutos de la Basílica de Santa María</small><span class="map"><button class="btn btn-line" type="button" data-demo="En vuestra web, este botón abriría la ruta en Google Maps o Apple Maps.">Abrir en el mapa</button></span></dd></div>
+            <div><dt>Aparcamiento</dt><dd>Parking público en la Plaça de Baix, a 200 m</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="opiniones-t">
+      <div class="wrap">
+        <h2 id="opiniones-t">Lo que dicen</h2>
+        <p class="rating">Reseñas de ejemplo. En la web real se muestran las vuestras de Google.</p>
+        <div class="reviews">
+          <figure><blockquote>«El arroz con costra, como el de casa. Volveremos el domingo.»</blockquote><figcaption>Lucía M.</figcaption></figure>
+          <figure><blockquote>«Vermut de grifo y croquetas en la barra: el plan perfecto de sábado.»</blockquote><figcaption>Andrés P.</figcaption></figure>
+          <figure><blockquote>«Trato cercano y producto bueno. Reservad, que se llena.»</blockquote><figcaption>Marta G.</figcaption></figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap row">
+      <span>Casa Ventura · Calle del Ejemplo, 12 · Elche</span>
+      <span>Web de ejemplo diseñada y programada por <a href="/negocios">Pablo Alarcón</a></span>
+    </div>
+  </footer>
+
+  <div class="demo-dock">
+    <button class="btn btn-line" type="button" data-demo="En vuestra web, este botón llamaría directamente al teléfono del bar.">Llamar</button>
+    <button class="btn btn-ochre" type="button" data-demo="En vuestra web, este botón abriría WhatsApp con «Hola, quiero reservar mesa para…» ya escrito.">Reservar</button>
+  </div>
+
+  <script src="/ejemplos/demo.js" defer></script>
+</body>
+</html>
