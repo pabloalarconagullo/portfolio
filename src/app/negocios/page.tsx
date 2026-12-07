@@ -6,6 +6,7 @@ import { negocios } from "@content/negocios";
 import { formatPrice, formatPriceWithVat, pricing } from "@content/pricing";
 import { getProject } from "@content/projects";
 import { site } from "@content/site";
+import { ContactButtons } from "@/components/contact-buttons";
 import { HeroPhones } from "@/components/hero-phones";
 import { PageTransition } from "@/components/page-transition";
 import { Section } from "@/components/section";
@@ -16,32 +17,6 @@ export const metadata: Metadata = {
     "Webs rápidas y a medida para bares, talleres, clínicas y comercios: de la charla a la web publicada en 1–2 semanas, desde 350 € + IVA.",
   alternates: { canonical: "/negocios" },
 };
-
-const phone = site.channels.find((c) => c.href.startsWith("tel:"));
-const whatsapp = site.channels.find((c) => c.href.includes("wa.me"));
-
-/** Llamar, WhatsApp y correo: arriba del todo y al final. */
-function ContactButtons({ lime = false }: { lime?: boolean }) {
-  return (
-    <div className="flex flex-wrap gap-3">
-      {phone && (
-        <a href={phone.href} className={`btn ${lime ? "btn-lime" : "btn-primary"}`}>
-          Llamar · {phone.value}
-        </a>
-      )}
-      {whatsapp && (
-        <a href={whatsapp.href} target="_blank" rel="noopener" className="btn btn-ghost">
-          WhatsApp<span className="sr-only"> (se abre en otra pestaña)</span>
-        </a>
-      )}
-      {site.email && (
-        <a href={`mailto:${site.email}`} className="btn btn-ghost">
-          Correo
-        </a>
-      )}
-    </div>
-  );
-}
 
 export default function NegociosPage() {
   const work = negocios.workSlugs.map(getProject).filter((p) => !!p?.image);
@@ -192,7 +167,7 @@ export default function NegociosPage() {
         <ContactButtons lime />
         {site.email && (
           <p className="mt-8 text-fg-2">
-            {phone?.value} · <a href={`mailto:${site.email}`} className="link-line">{site.email}</a>
+            {site.channels.find((c) => c.href.startsWith("tel:"))?.value} · <a href={`mailto:${site.email}`} className="link-line">{site.email}</a>
           </p>
         )}
       </Section>

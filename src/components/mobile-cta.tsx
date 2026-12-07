@@ -46,7 +46,7 @@ export function MobileCta() {
         className="btn btn-lime w-full shadow-[0_14px_34px_-10px_rgb(8_11_31/0.7)]"
         tabIndex={hidden ? -1 : undefined}
       >
-        Empezar un proyecto
+        Pide presupuesto
       </Link>
     </div>
   );

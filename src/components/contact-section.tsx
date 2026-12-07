@@ -1,5 +1,5 @@
 import type { Project } from "@content/projects";
-import { services } from "@content/services";
+import { homeServices } from "@content/home";
 import { site } from "@content/site";
 
 import { ContactForm } from "./contact-form";
@@ -82,7 +82,7 @@ export function ContactBlock({
       <div className="rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-8 lg:order-2 xl:p-12">
         <ContactForm
           email={site.email}
-          services={services.map((s) => s.title)}
+          services={[...homeServices.map((s) => s.title), "Mejorar mi web actual"]}
           budgets={site.contact.budgets}
           timelines={site.contact.timelines}
           reference={reference ? { value: reference.slug, label: reference.title } : null}

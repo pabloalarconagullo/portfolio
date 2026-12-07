@@ -155,7 +155,7 @@ test("formulario: valida, conserva datos y no finge el envío sin credenciales",
   await page.goto("/contacto?proyecto=pabloku");
   await expect(page.getByText("Quieres algo como")).toBeVisible();
 
-  await page.getByRole("button", { name: "Enviar" }).click();
+  await page.getByRole("button", { name: "Pedir presupuesto" }).click();
   await expect(page.locator("p[id$='-error']")).toHaveCount(4);
   await expect(page.getByLabel("Nombre")).toBeFocused();
   await expect(page.getByLabel("Nombre")).toHaveAttribute("aria-invalid", "true");
@@ -163,9 +163,9 @@ test("formulario: valida, conserva datos y no finge el envío sin credenciales",
   await page.getByLabel("Nombre").fill("Persona de prueba");
   await page.getByLabel("Correo").fill("persona@example.com");
   await page.getByLabel("Plazo").selectOption("Lo antes posible");
-  await page.getByLabel("Cuéntame el proyecto").fill("Necesito una herramienta para ordenar documentos.");
+  await page.getByLabel("Cuéntame tu caso").fill("Necesito una herramienta para ordenar documentos.");
   await page.getByRole("checkbox").check();
-  await page.getByRole("button", { name: "Enviar" }).click();
+  await page.getByRole("button", { name: "Pedir presupuesto" }).click();
 
   await expect(page.locator("form [role=alert]")).toContainText("no se ha enviado nada");
   await expect(page.getByText("Mensaje enviado")).toHaveCount(0);
@@ -267,7 +267,7 @@ test("los canales de teléfono no abren otra pestaña", async ({ page }) => {
 test("un plan antiguo en la URL no rompe el formulario", async ({ page }) => {
   await page.goto("/contacto?plan=diseno-profesional");
   await expect(page.getByText("Te interesa el plan")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Enviar mensaje" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Pedir presupuesto" })).toBeVisible();
 });
 
 test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimiento»", async ({ page }) => {
@@ -278,7 +278,7 @@ test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimient
   await expect(html).toHaveClass(/\blenis\b/);
   // El único gesto automático: el titular abre su anchura al cargar (en escritorio).
   expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("hero-open");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("lo resuelve");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("más clientes");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -287,60 +287,97 @@ test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimient
   expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
 
-test("portada: la captura cambia al recorrer la lista de trabajos con ratón o teclado", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const hero = page.locator("section[aria-labelledby='hero-titulo']");
-  const rows = hero.locator(".hero-row");
-  await expect(rows).toHaveCount(3);
-  await expect(rows.nth(0)).toHaveAttribute("data-active", "");
-  await rows.nth(1).hover();
-  await expect(hero.locator(".hero-shot-img").nth(1)).toHaveAttribute("data-active", "");
-  await expect(hero.locator(".hero-shot-img[data-active]")).toHaveCount(1);
-  await rows.nth(2).focus();
-  await expect(hero.locator(".hero-shot-img").nth(2)).toHaveAttribute("data-active", "");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Del problema real a la herramienta que lo resuelve\./);
-});
-
-test("servicios: pestañas con teclado en escritorio y acordeón en móvil", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/#servicios");
-  const tabs = page.getByRole("tab");
-  await expect(tabs).toHaveCount(7);
-  await tabs.first().focus();
-  await page.keyboard.press("ArrowDown");
-  await expect(tabs.nth(1)).toBeFocused();
-  await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("tabpanel")).toContainText("hoja de cálculo");
-  await page.keyboard.press("End");
-  await expect(tabs.last()).toHaveAttribute("aria-selected", "true");
-
-  await page.setViewportSize({ width: 390, height: 844 });
-  const items = page.locator("#servicios details");
-  await expect(items).toHaveCount(7);
-  await expect(items.first()).toHaveAttribute("open", "");
-  await items.nth(2).locator("summary").click();
-  await expect(items.nth(2)).toHaveAttribute("open", "");
-  // Acordeón exclusivo: al abrir uno se cierra el anterior.
-  await expect(items.first()).not.toHaveAttribute("open", "");
-});
-
-test("proyectos destacados: seis, con captura y caso de estudio", async ({ page }) => {
-  await page.goto("/");
-  const stages = page.locator("#proyectos a.stage");
-  await expect(stages).toHaveCount(6);
-  for (const slug of ["a-pie-de-tierra", "pdf-studio", "trading-simulator-pro", "graduado-social-red", "jarvis", "pabloku"]) {
-    await expect(page.locator(`#proyectos a.stage[href='/proyectos/${slug}']`)).toHaveCount(1);
+test("portada: primera pantalla para negocios con presupuesto, llamada y trabajo real", async ({ page }) => {
+  for (const [width, height] of [[390, 844], [1440, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Webs para negocios que quieren más clientes./);
+    const hero = page.locator("section[aria-labelledby='hero-titulo']");
+    await expect(hero).toContainText("desde 350 € + IVA");
+    const cta = hero.getByRole("link", { name: "Pide presupuesto" });
+    await expect(cta).toHaveAttribute("href", "/#contacto");
+    await expect(cta).toBeInViewport();
+    await expect(hero.locator('a[href^="tel:"]')).toBeInViewport();
   }
+  // El collage es decorativo: fuera del árbol de accesibilidad.
+  await expect(page.locator(".hero-collage").locator("xpath=..")).toHaveAttribute("aria-hidden", "true");
+});
+
+test("escaparate: todas las webs con filtro por tipo y «Ver las N»", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/#proyectos");
+  const section = page.locator("#proyectos");
+  const cards = section.locator("ul > li");
+  const count = async (name: RegExp) => Number((await section.getByRole("button", { name }).innerText()).match(/\d+/)![0]);
+  const total = await count(/^Todas/);
+  expect(total).toBeGreaterThan(20);
+  await expect(cards).toHaveCount(9);
+  await section.getByRole("button", { name: /^Ver las/ }).click();
+  await expect(cards).toHaveCount(total);
+
+  const ejemplos = section.getByRole("button", { name: /^Ejemplos por sector/ });
+  await ejemplos.click();
+  await expect(ejemplos).toHaveAttribute("aria-pressed", "true");
+  await expect(cards).toHaveCount(4);
+  for (const slug of ["bar", "taller", "fisio", "peluqueria"]) {
+    await expect(section.locator(`a[href='/ejemplos/${slug}']`)).toHaveCount(1);
+  }
+  await section.getByRole("button", { name: /^Webs de negocio/ }).click();
+  for (const slug of ["a-pie-de-tierra", "cym-web", "graduado-social-red"]) {
+    await expect(section.locator(`a[href='/proyectos/${slug}']`)).toHaveCount(1);
+  }
+  await expect(section.locator("a[href^='/ejemplos/']")).toHaveCount(0);
+  // Sin imágenes rotas.
+  await section.getByRole("button", { name: /^Todas/ }).click();
+  await section.getByRole("button", { name: /^Ver las/ }).click();
+  const broken = await section.locator("img").evaluateAll(async (imgs) => {
+    await Promise.all(imgs.map((i) => (i as HTMLImageElement).decode().catch(() => null)));
+    return imgs.filter((i) => !(i as HTMLImageElement).naturalWidth).length;
+  });
+  expect(broken).toBe(0);
+});
+
+test("portada: servicios, casos destacados y por qué conmigo", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#servicios h3")).toHaveText(["Webs para negocios", "Herramientas a medida", "Que te encuentren en Google"]);
+  for (const slug of ["a-pie-de-tierra", "cym-web", "graduado-social-red"]) {
+    await expect(page.locator(`#casos a[href='/proyectos/${slug}']:not([aria-hidden])`)).toHaveCount(1);
+  }
+  await expect(page.locator("#por-que h3")).toHaveCount(3);
+  // Nada inventado: ni reseñas ni valoraciones.
+  await expect(page.locator("main")).not.toContainText(/opiniones de clientes|valoraciones|★/i);
+});
+
+test("revisión gratuita: pide la web, valida la dirección y no finge el envío", async ({ page }) => {
+  test.skip(!!process.env.RESEND_API_KEY, "Con credenciales reales este test enviaría un correo.");
+  await page.goto("/#revision");
+  const form = page.locator("#revision form");
+  const send = form.getByRole("button", { name: "Pedir la revisión gratis" });
+  await send.click();
+  await expect(form.locator("p[id$='-error']")).toHaveCount(4);
+  await expect(form.getByLabel("Tu web")).toBeFocused();
+
+  await form.getByLabel("Tu web").fill("esto no es una web");
+  await form.getByLabel("Nombre").fill("Persona de prueba");
+  await form.getByLabel("Correo").fill("persona@example.com");
+  await form.getByRole("checkbox").check();
+  await send.click();
+  await expect(form.getByLabel("Tu web")).toHaveAttribute("aria-invalid", "true");
+  await expect(form).toContainText("minegocio.es");
+
+  await form.getByLabel("Tu web").fill("www.minegocio.es/carta");
+  await send.click();
+  await expect(form.locator("[role=alert]")).toContainText("no se ha enviado nada");
+  await expect(form.getByLabel("Nombre")).toHaveValue("Persona de prueba");
 });
 
 test("formulario: el tipo de proyecto y el presupuesto se conservan tras un error", async ({ page }) => {
   await page.goto("/contacto");
-  await page.getByRole("radio", { name: "Automatización de procesos" }).check({ force: true });
+  await page.getByRole("radio", { name: "Herramientas a medida" }).check({ force: true });
   await page.getByRole("radio", { name: "Aún no lo sé" }).check({ force: true });
-  await page.getByRole("button", { name: "Enviar" }).click();
+  await page.getByRole("button", { name: "Pedir presupuesto" }).click();
   await expect(page.getByLabel("Nombre")).toBeFocused();
-  await expect(page.getByRole("radio", { name: "Automatización de procesos" })).toBeChecked();
+  await expect(page.getByRole("radio", { name: "Herramientas a medida" })).toBeChecked();
   await expect(page.getByRole("radio", { name: "Aún no lo sé" })).toBeChecked();
 });
 

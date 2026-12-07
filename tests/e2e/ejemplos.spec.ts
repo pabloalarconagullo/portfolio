@@ -122,13 +122,13 @@ test.describe("primera pantalla de /negocios", () => {
   });
 });
 
-test("portada: menú corto con «Para negocios» y acceso a los ejemplos desde la primera pantalla", async ({ page }) => {
+test("portada: menú corto con «Para negocios» y acceso a los trabajos desde la primera pantalla", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });
   await expect(nav.getByRole("link")).toHaveText(["Proyectos", "Servicios", "Precios", "Para negocios", "Contacto"]);
-  const link = page.locator(".hero").getByRole("link", { name: /Ver ejemplos/ });
-  await expect(link).toHaveAttribute("href", "/negocios#ejemplos");
+  const link = page.locator(".hero").getByRole("link", { name: /Ver trabajos y ejemplos/ });
+  await expect(link).toHaveAttribute("href", "/#proyectos");
   await expect(link).toBeInViewport();
   await expect(page.locator(".hero .t-label").first()).toHaveText(/^Desarrollador web/);
 });

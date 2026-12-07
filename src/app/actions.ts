@@ -4,7 +4,7 @@ import { getPlan, planLabel } from "@content/pricing";
 import { getProject } from "@content/projects";
 import { site } from "@content/site";
 
-import { readValues, summarize, validate, type ContactState } from "@/lib/contact";
+import { readValues, REVIEW, summarize, validate, type ContactState } from "@/lib/contact";
 
 /**
  * Envía la solicitud de contacto con la API de Resend.
@@ -41,7 +41,10 @@ export async function sendContact(_prev: ContactState, form: FormData): Promise<
         from,
         to: [to],
         reply_to: values.email,
-        subject: `Solicitud desde ${site.url ?? "el portfolio"}: ${values.nombre}${reference ? ` (como ${reference})` : ""}`,
+        subject:
+          values.motivo === REVIEW
+            ? `Revisión gratuita: ${values.sitio} (${values.nombre})`
+            : `Solicitud desde ${site.url ?? "el portfolio"}: ${values.nombre}${reference ? ` (como ${reference})` : ""}`,
         text: summarize(values),
       }),
       signal: AbortSignal.timeout(10_000),
