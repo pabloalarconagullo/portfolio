@@ -96,7 +96,7 @@ test("sin desbordamiento horizontal de 320 a 1440 px", async ({ page }) => {
   const issues: string[] = [];
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/proyectos", "/contacto", "/proyectos/pdf-studio"]) {
+    for (const path of ["/", "/negocios", "/proyectos", "/contacto", "/proyectos/pdf-studio"]) {
       await page.goto(path);
       await settle(page);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -257,6 +257,11 @@ test("/negocios cuenta lo mismo que el PDF", async ({ page }) => {
   await expect(main.getByRole("link", { name: /llamar/i }).first()).toHaveAttribute("href", "tel:+34622957892");
   await expect(main.getByRole("link", { name: /whatsapp/i }).first()).toHaveAttribute("href", "https://wa.me/34622957892");
   await expect(main.locator('a[href="mailto:contacto@graduadosocialred.es"]').first()).toBeVisible();
+});
+
+test("los canales de teléfono no abren otra pestaña", async ({ page }) => {
+  await page.goto("/contacto");
+  await expect(page.locator('a[href^="tel:"]').first()).not.toHaveAttribute("target", "_blank");
 });
 
 test("un plan antiguo en la URL no rompe el formulario", async ({ page }) => {
