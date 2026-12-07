@@ -28,6 +28,49 @@ test.describe("webs de ejemplo por sector", () => {
     await expect(page.locator("[data-hours]")).toHaveText("Cerrado · abre mañana a las 12:30");
   });
 
+  test("las animaciones de scroll no dan errores y todo acaba visible", async ({ page }) => {
+    const problems: string[] = [];
+    page.on("pageerror", (e) => problems.push(String(e)));
+    page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
+    for (const slug of demos) {
+      await page.goto(`/ejemplos/${slug}`, { waitUntil: "networkidle" });
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y <= height; y += 400) {
+        await page.evaluate((top) => window.scrollTo(0, top), y);
+        await page.waitForTimeout(60);
+      }
+      await page.waitForTimeout(1500);
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await page.waitForTimeout(2000);
+      const hidden = await page.evaluate(() =>
+        [...document.querySelectorAll("main h1, main h2, main p, main li")]
+          .filter((el) => Number(getComputedStyle(el).opacity) < 0.99)
+          .map((el) => el.textContent?.trim().slice(0, 40)),
+      );
+      if (hidden.length) problems.push(`${slug}: quedan ocultos ${hidden.join(" | ")}`);
+    }
+    expect(problems).toEqual([]);
+  });
+
+  test("piezas propias de cada negocio", async ({ page }) => {
+    await page.clock.setFixedTime(new Date("2026-12-07T10:00:00")); // lunes
+    await page.goto("/ejemplos/bar");
+    await expect(page.locator('tr[data-days="1"]')).toHaveAttribute("data-today", "");
+    await expect(page.locator("[data-today-date]")).toHaveText("Lunes, 7 de diciembre");
+
+    await page.goto("/ejemplos/taller");
+    await expect(page.locator("td.price").first()).toContainText("69 €");
+    await page.locator(".msg").scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 600);
+    await expect(page.locator(".track li[data-on]")).toHaveCount(5);
+
+    await page.goto("/ejemplos/fisio");
+    await page.getByRole("button", { name: "Rodilla" }).click();
+    await expect(page.locator("#z-rodilla")).toBeVisible();
+    await expect(page.locator("#z-espalda")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Rodilla" })).toHaveAttribute("aria-pressed", "true");
+  });
+
   test("no están en el sitemap y /negocios enlaza las cuatro", async ({ page, request }) => {
     const sitemap = await (await request.get("/sitemap.xml")).text();
     expect(sitemap).not.toContain("/ejemplos/");
@@ -36,6 +79,8 @@ test.describe("webs de ejemplo por sector", () => {
   });
 
   test("accesibilidad y sin errores, en móvil y escritorio", async ({ page }) => {
+    // Las animaciones son decorativas: el contraste se mide con el contenido en su sitio.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     const problems: string[] = [];
     page.on("console", (m) => m.type() === "error" && problems.push(m.text()));
     page.on("response", (r) => r.status() >= 400 && problems.push(`${r.status()} ${r.url()}`));
