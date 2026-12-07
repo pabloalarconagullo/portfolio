@@ -19,8 +19,8 @@ export function Hero() {
     .map((p) => ({ slug: p.slug, title: p.title, kinds: kindsText(p), image: p.image.src }));
 
   return (
-    <section aria-labelledby="hero-titulo" className="hero theme-night">
-      <div className="shell grid gap-14 pb-20 pt-[calc(var(--header-h)+3.5rem)] md:pb-28 lg:grid-cols-12 lg:gap-x-8 lg:pt-[calc(var(--header-h)+5rem)]">
+    <section aria-labelledby="hero-titulo" className="hero theme-night lg:flex lg:min-h-svh lg:items-center">
+      <div className="shell grid w-full gap-14 pb-20 pt-[calc(var(--header-h)+3.5rem)] md:pb-28 lg:grid-cols-12 lg:gap-x-8 lg:pt-[calc(var(--header-h)+5rem)]">
         <div className="lg:col-span-7">
           <p className="t-label">
             {site.availability ?? site.role}
@@ -45,8 +45,8 @@ export function Hero() {
             <Link href="/contacto" className="btn btn-lime">
               Empezar un proyecto
             </Link>
-            <Link href="/#proyectos" className="link-line py-2 font-semibold">
-              Ver todo el trabajo
+            <Link href="/negocios#ejemplos" className="link-line py-2 font-semibold">
+              ¿Tienes un negocio? Ver ejemplos
             </Link>
           </div>
         </div>

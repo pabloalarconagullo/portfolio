@@ -249,9 +249,9 @@ test("precios: los tres planes del PDF y cada uno llega al formulario", async ({
 
 test("/negocios cuenta lo mismo que el PDF", async ({ page }) => {
   await page.goto("/negocios");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Webs rápidas y a medida");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Webs para bares, talleres y comercios");
   const main = page.locator("main");
-  for (const text of ["350 €", "700 €", "20 €", "1–2 semanas", "Desde 350 €", "Cómo trabajamos", "50 % al empezar y 50 % al publicar"])
+  for (const text of ["350 €", "700 €", "20 €", "1–2 semanas", "desde 350 € + IVA", "Cómo trabajamos", "50 % al empezar y 50 % al publicar"])
     await expect(main).toContainText(text);
   await expect(main).not.toContainText("Trading Simulator");
   await expect(main.getByRole("link", { name: /llamar/i }).first()).toHaveAttribute("href", "tel:+34622957892");

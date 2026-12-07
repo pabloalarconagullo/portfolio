@@ -6,6 +6,7 @@ import { negocios } from "@content/negocios";
 import { formatPrice, formatPriceWithVat, pricing } from "@content/pricing";
 import { getProject } from "@content/projects";
 import { site } from "@content/site";
+import { HeroPhones } from "@/components/hero-phones";
 import { PageTransition } from "@/components/page-transition";
 import { Section } from "@/components/section";
 
@@ -48,20 +49,22 @@ export default function NegociosPage() {
 
   return (
     <PageTransition>
-      <header data-hide-mobile-cta="" className="theme-night pb-20 pt-[calc(var(--header-h)+3rem)] md:pb-28 md:pt-[calc(var(--header-h)+4.5rem)]">
-        <div className="shell">
-          <p className="t-label">{negocios.eyebrow}</p>
-          <h1 className="t-h2 mt-6 max-w-[18ch]">{negocios.headline}</h1>
-          <p className="t-lead mt-7 max-w-[52ch]">{negocios.intro}</p>
-          <dl className="mt-12 grid gap-6 sm:grid-cols-3">
-            {negocios.stats.map((s) => (
-              <div key={s.value} className="flex flex-col-reverse gap-1">
-                <dt className="text-fg-2">{s.label}</dt>
-                <dd className="t-h3 font-extrabold">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <div className="mt-12">
+      <header
+        data-hide-mobile-cta=""
+        className="theme-night pb-14 pt-[calc(var(--header-h)+1.75rem)] md:pb-24 lg:pt-[calc(var(--header-h)+3.5rem)]"
+      >
+        <div className="shell grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-x-8">
+          <div className="lg:col-span-7">
+            <h1 className="t-h2 max-w-[16ch]">{negocios.headline}</h1>
+            <p className="t-lead mt-5 max-w-[44ch] lg:mt-7">{negocios.intro}</p>
+            <div className="mt-8 hidden lg:block">
+              <ContactButtons lime />
+            </div>
+          </div>
+          <div className="lg:col-span-5">
+            <HeroPhones items={negocios.examples.map(({ slug, short, name }) => ({ slug, short, name }))} />
+          </div>
+          <div className="lg:hidden">
             <ContactButtons lime />
           </div>
         </div>
