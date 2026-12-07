@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { navItems } from "@/lib/nav";
+import { headerNavItems as navItems } from "@/lib/nav";
 
 import { Logo } from "./logo";
 
@@ -102,9 +102,9 @@ export function SiteHeader({ name }: { name: string | null }) {
                 <li key={item.id}>
                   <Link
                     href={item.href}
-                    aria-current={active === item.id ? "true" : undefined}
+                    aria-current={active === item.id ? "true" : pathname === item.href ? "page" : undefined}
                     className={`inline-flex min-h-9 items-center rounded-full px-3.5 font-medium transition-colors xl:px-4 ${
-                      active === item.id ? "bg-white/12 text-white" : "text-white/75 hover:text-white"
+                      active === item.id || pathname === item.href ? "bg-white/12 text-white" : "text-white/75 hover:text-white"
                     }`}
                   >
                     {item.label}

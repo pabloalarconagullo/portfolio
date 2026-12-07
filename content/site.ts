@@ -21,7 +21,7 @@ export const site = {
   /** Tu nombre tal y como quieres que aparezca. */
   name: "Pablo Alarcón" as string | null,
   /** Cómo te presentas en una línea. */
-  role: "Graduado Social y desarrollador web" as string | null,
+  role: "Desarrollador web y Graduado Social" as string | null,
   /** Ciudad o zona desde la que trabajas. Opcional. */
   location: "Elche, Alicante" as string | null,
   /** Dominio definitivo, sin barra final. Se usa para SEO, sitemap y redes sociales. */
