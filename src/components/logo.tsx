@@ -1,5 +1,5 @@
 /**
- * Monograma «PA»: las iniciales en lima sobre ultramar, con trazo grueso y sin adornos para que se
+ * Monograma «PA»: las iniciales en amarillo dátil sobre verde palmera, con trazo grueso y sin adornos para que se
  * lea igual a 16 px. Es el mismo dibujo que src/app/icon.svg (favicon); si cambias uno, cambia el
  * otro y regenera apple-icon.png y favicon.ico con `node scripts/iconos.mjs`.
  */

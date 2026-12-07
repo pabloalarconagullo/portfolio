@@ -6,19 +6,19 @@
    El ultramar es la marca y la acción; la lima es solo una señal (foco, selección, hover del
    botón principal). Cada proyecto destacado aporta su propio color, sacado de su interfaz. */
 :root {
-  --night: #080b1f;
-  --night-2: #10153a;
-  --night-3: #1a2150;
-  --paper: #f1f2f6;
+  --night: #123029;
+  --night-2: #1a3d35;
+  --night-3: #24503f;
+  --paper: #f4f1e8;
   --white: #ffffff;
-  --ink: #0a0e26;
-  --muted: #4c5372;
-  --mist: #a3a9cc;
-  --rule: #d6d9e4;
-  --volt: #3346ff;
-  --volt-deep: #2232d9;
-  --volt-soft: #9aa3ff;
-  --lime: #d6ff3d;
+  --ink: #10221d;
+  --muted: #4f5f58;
+  --mist: #c3d1c2;
+  --rule: #dcd8c9;
+  --volt: #1f6b52;
+  --volt-deep: #17543f;
+  --volt-soft: #f2c230;
+  --lime: #f2c230;
   --header-h: 4.5rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
@@ -30,7 +30,7 @@
   --fg: var(--ink);
   --fg-2: var(--muted);
   --line: var(--rule);
-  --line-strong: #b9bdcd;
+  --line-strong: #bdb8a6;
   --surface: var(--white);
   --accent-text: var(--volt);
   --focus: var(--volt);
@@ -54,7 +54,7 @@
   --fg: var(--ink);
   --fg-2: var(--muted);
   --line: var(--rule);
-  --line-strong: #b9bdcd;
+  --line-strong: #bdb8a6;
   --surface: var(--white);
   --accent-text: var(--volt);
   --focus: var(--volt);
@@ -381,8 +381,8 @@ body {
     border-radius: 0.6rem;
     background: var(--white);
     box-shadow:
-      0 0 0 1px rgb(10 14 38 / 0.08),
-      0 30px 60px -24px rgb(4 6 30 / 0.55);
+      0 0 0 1px rgb(16 34 29 / 0.08),
+      0 30px 60px -24px rgb(6 20 16 / 0.55);
   }
 
   /* Marcas numeradas sobre las capturas de los casos de estudio. */
@@ -694,7 +694,7 @@ body {
 
 .hero-site-tab[aria-pressed="true"] {
   background: #fff;
-  color: #0a0e26;
+  color: var(--ink);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -713,7 +713,7 @@ body {
 
 /* ── Cabecera ───────────────────────────────────────────────────────────── */
 .dock {
-  background: rgb(8 11 31 / 0.86);
+  background: rgb(18 48 41 / 0.88);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow:
@@ -923,7 +923,7 @@ body {
   aspect-ratio: 390 / 844;
   padding: 3.2%;
   border-radius: 14% / 6.5%;
-  background: #05060f;
+  background: #06110e;
   box-shadow:
     0 0 0 1px rgb(255 255 255 / 0.14) inset,
     0 0 0 1px rgb(0 0 0 / 0.4),
@@ -947,12 +947,12 @@ body {
   margin: 0;
   padding: 0;
   border: 0;
-  background: rgb(5 7 20 / 0.94);
+  background: rgb(6 17 14 / 0.94);
   color: #fff;
 }
 
 .lightbox::backdrop {
-  background: rgb(5 7 20 / 0.7);
+  background: rgb(6 17 14 / 0.7);
   backdrop-filter: blur(6px);
 }
 
