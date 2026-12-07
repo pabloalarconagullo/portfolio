@@ -53,6 +53,11 @@ export function SiteFooter() {
           </ul>
           <ul className="flex flex-col">
             <li>
+              <Link href="/negocios" className="footer-link inline-block py-1.5">
+                Webs para negocios
+              </Link>
+            </li>
+            <li>
               <Link href="/proyectos" className="footer-link inline-block py-1.5">
                 Todos los proyectos
               </Link>

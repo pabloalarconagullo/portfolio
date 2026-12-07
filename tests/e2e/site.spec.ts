@@ -25,7 +25,7 @@ test.describe("todas las páginas", () => {
 
   test("el sitemap incluye las páginas fijas y los proyectos", async ({ request }) => {
     const pages = await sitemapPages(request);
-    for (const p of ["/", "/proyectos", "/contacto", "/privacidad", "/aviso-legal"]) expect(pages).toContain(p);
+    for (const p of ["/", "/negocios", "/proyectos", "/contacto", "/privacidad", "/aviso-legal"]) expect(pages).toContain(p);
     expect(pages.filter((p) => p.startsWith("/proyectos/")).length).toBeGreaterThanOrEqual(3);
   });
 
@@ -245,6 +245,18 @@ test("precios: los tres planes del PDF y cada uno llega al formulario", async ({
   await expect(page.getByText("Te interesa el plan")).toContainText("Web completa · Webs para negocios (700 € + IVA)");
   await page.getByRole("button", { name: "Quitar plan" }).click();
   await expect(page.getByText("Te interesa el plan")).toHaveCount(0);
+});
+
+test("/negocios cuenta lo mismo que el PDF", async ({ page }) => {
+  await page.goto("/negocios");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Webs rápidas y a medida");
+  const main = page.locator("main");
+  for (const text of ["350 €", "700 €", "20 €", "1–2 semanas", "Desde 350 €", "Cómo trabajamos", "50 % al empezar y 50 % al publicar"])
+    await expect(main).toContainText(text);
+  await expect(main).not.toContainText("Trading Simulator");
+  await expect(main.getByRole("link", { name: /llamar/i }).first()).toHaveAttribute("href", "tel:+34622957892");
+  await expect(main.getByRole("link", { name: /whatsapp/i }).first()).toHaveAttribute("href", "https://wa.me/34622957892");
+  await expect(main.locator('a[href="mailto:contacto@graduadosocialred.es"]').first()).toBeVisible();
 });
 
 test("un plan antiguo en la URL no rompe el formulario", async ({ page }) => {

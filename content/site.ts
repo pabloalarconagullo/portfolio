@@ -32,7 +32,10 @@ export const site = {
   /** Correo de contacto público. Si es `null`, no se ofrece contacto por correo. */
   email: "contacto@graduadosocialred.es" as string | null,
   /** Otros canales opcionales (WhatsApp, teléfono, agenda de citas…). */
-  channels: [] as ContactChannel[],
+  channels: [
+    { label: "Teléfono", href: "tel:+34622957892", value: "622 957 892" },
+    { label: "WhatsApp", href: "https://wa.me/34622957892", value: "Escribir por WhatsApp" },
+  ] as ContactChannel[],
   /** Perfiles públicos opcionales (GitHub, LinkedIn…). */
   profiles: [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/alarconagullopablo/" },
