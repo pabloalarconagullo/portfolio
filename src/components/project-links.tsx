@@ -25,10 +25,10 @@ export function ProjectActions({
         </Link>
       )}
       {project.links.map((link) => (
-        <a key={link.href} href={link.href} target="_blank" rel="noopener" className="btn btn-primary btn-sm">
+        <a key={link.href} href={link.href} target="_blank" rel="noopener" className="group btn btn-ghost btn-sm">
           {link.label}
           <span className="sr-only"> {project.title} (se abre en otra pestaña)</span>
-          <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3" fill="none" stroke="currentColor" strokeWidth="1.8">
+          <svg aria-hidden="true" viewBox="0 0 12 12" className="size-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none" fill="none" stroke="currentColor" strokeWidth="1.8">
             <path d="M3.5 2.5h6v6M9.5 2.5 2.5 9.5" />
           </svg>
         </a>

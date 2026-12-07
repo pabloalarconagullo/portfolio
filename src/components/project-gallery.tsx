@@ -54,7 +54,7 @@ export function ProjectGallery({ title, shots }: { title: string; shots: Gallery
       {desktop.length > 0 && (
         <ul className="grid gap-4 md:grid-cols-2 md:gap-6">
           {desktop.map((s, k) => (
-            <li key={s.i} data-reveal="" className={k === 0 && desktop.length % 2 === 1 ? "md:col-span-2" : ""} style={{ ["--i" as string]: k }}>
+            <li key={s.i} className={k === 0 && desktop.length % 2 === 1 ? "md:col-span-2" : ""}>
               <figure>
                 <button
                   ref={(el) => {
@@ -82,8 +82,8 @@ export function ProjectGallery({ title, shots }: { title: string; shots: Gallery
 
       {mobile.length > 0 && (
         <ul className="mt-12 flex flex-wrap justify-center gap-8 rounded-[1.75rem] bg-night px-6 py-12 sm:gap-12 md:py-16">
-          {mobile.map((s, k) => (
-            <li key={s.i} data-reveal="" style={{ ["--i" as string]: k }} className="w-[12.5rem] sm:w-[14rem]">
+          {mobile.map((s) => (
+            <li key={s.i} className="w-[12.5rem] sm:w-[14rem]">
               <figure>
                 <button
                   ref={(el) => {

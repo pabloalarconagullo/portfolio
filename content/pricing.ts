@@ -87,7 +87,7 @@ export const pricing = {
           description: "Opcional: alojamiento, copias y cambios.",
           price: 20,
           per: "mes",
-          time: "Mensual",
+          time: "Pago mensual",
           features: [
             "Alojamiento de la web",
             "Copias de seguridad y actualizaciones",

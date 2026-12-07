@@ -151,12 +151,13 @@ body {
     text-wrap: balance;
   }
 
+  /* Títulos de sección: claramente por debajo del titular de la portada, que es el que manda. */
   .t-h2 {
-    font-size: clamp(2.6rem, 0.9rem + 5.6vw, 6.5rem);
-    line-height: 0.9;
-    letter-spacing: -0.05em;
-    font-weight: 800;
-    font-variation-settings: "wdth" var(--wdth, 122);
+    font-size: clamp(2.2rem, 1.1rem + 3.4vw, 4.6rem);
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    font-weight: 780;
+    font-variation-settings: "wdth" var(--wdth, 114);
     text-wrap: balance;
   }
 
@@ -374,16 +375,6 @@ body {
     background-color: var(--tone, var(--night-2));
   }
 
-  .stage::before {
-    /* Trama de puntos muy suave: da textura sin degradados. */
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgb(255 255 255 / 0.14) 1px, transparent 1.2px);
-    background-size: 22px 22px;
-    pointer-events: none;
-  }
-
   .shot {
     position: relative;
     overflow: hidden;
@@ -392,42 +383,6 @@ body {
     box-shadow:
       0 0 0 1px rgb(10 14 38 / 0.08),
       0 30px 60px -24px rgb(4 6 30 / 0.55);
-  }
-
-  /* Etiqueta que sigue al cursor sobre las capturas enlazadas (solo con ratón). */
-  .cursor-label {
-    position: absolute;
-    left: 0;
-    top: 0;
-    z-index: 5;
-    display: grid;
-    place-items: center;
-    width: 6.5rem;
-    height: 6.5rem;
-    border-radius: 999px;
-    background: var(--lime);
-    color: var(--ink);
-    font-weight: 700;
-    font-size: 0.95rem;
-    pointer-events: none;
-    translate: calc(var(--cx, 50%) - 50%) calc(var(--cy, 50%) - 50%);
-    scale: 0;
-    opacity: 0;
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    [data-cursor]:hover .cursor-label {
-      scale: 1;
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .cursor-label {
-      transition:
-        scale 450ms var(--ease-out),
-        opacity 200ms;
-    }
   }
 
   /* Marcas numeradas sobre las capturas de los casos de estudio. */
@@ -551,117 +506,57 @@ body {
 /* ── Hero ───────────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
 }
 
-/* Trama de puntos y un foco de luz que sigue al cursor (variables --mx/--my desde HeroStage). */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background-image: radial-gradient(rgb(255 255 255 / 0.1) 1px, transparent 1.2px);
-  background-size: 28px 28px;
-  mask-image: linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%);
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    42rem circle at var(--mx, 70%) var(--my, 35%),
-    rgb(51 70 255 / 0.22),
-    transparent 65%
-  );
-  pointer-events: none;
-}
-
-/* Ventanas de proyectos: se desplazan con el cursor según su profundidad. */
-.hero-window {
-  --depth: 1;
-  translate: calc(var(--px, 0) * var(--depth) * 1px) calc(var(--py, 0) * var(--depth) * 1px);
-  rotate: var(--tilt, 0deg);
-}
-
-.hero-window-frame {
-  overflow: hidden;
-  border-radius: 0.85rem;
-  background: var(--night-2);
-  box-shadow:
-    0 0 0 1px rgb(255 255 255 / 0.14),
-    0 40px 80px -30px rgb(0 0 0 / 0.8);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-window {
-    transition: translate 900ms var(--ease-out);
-  }
-
-  /* Entrada orquestada: el nombre sube desde detrás de su máscara y las ventanas llegan después.
-     El titular (h1) no se anima: llega impreso para no retrasar la pintura principal. */
-  .hero-rise {
-    animation: hero-rise 1200ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  .hero-fade {
-    animation: hero-fade 900ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  .hero-window-in {
-    animation: hero-window 1300ms var(--ease-out) both;
-    animation-delay: var(--d, 0ms);
+/* El gesto de la página: el titular abre su anchura al cargar, una sola vez. Solo en escritorio,
+   donde cada línea va entera (white-space: nowrap) y abrirse no cambia los saltos de línea. */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .hero-title {
+    animation: hero-open 1400ms var(--ease-out) 120ms both;
   }
 }
 
-@keyframes hero-rise {
+@keyframes hero-open {
   from {
-    transform: translateY(105%);
+    font-variation-settings: "wdth" 62;
+    letter-spacing: -0.02em;
   }
+}
+
+/* Captura del índice de trabajos: la activa aparece con un fundido corto. */
+.hero-shot {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+}
+
+.hero-shot-img {
+  opacity: 0;
+  transition: opacity 320ms ease-out;
+}
+
+.hero-shot-img[data-active] {
+  opacity: 1;
+}
+
+.hero-row {
+  color: var(--fg-2);
+  transition: color 200ms ease-out;
+}
+
+.hero-row[data-active],
+.hero-row:hover {
+  color: var(--fg);
+}
+
+.hero-row[data-active] > span:first-child {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
 }
 
 @keyframes hero-fade {
   from {
     opacity: 0;
     transform: translateY(0.75rem);
-  }
-}
-
-@keyframes hero-window {
-  from {
-    opacity: 0;
-    transform: translateY(4rem) scale(0.94) rotate(var(--from-tilt, 0deg));
-  }
-}
-
-.status-dot {
-  position: relative;
-  width: 0.55rem;
-  height: 0.55rem;
-  border-radius: 999px;
-  background: var(--lime);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .status-dot::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    background: var(--lime);
-    animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-}
-
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.6);
-    opacity: 0;
   }
 }
 
@@ -693,74 +588,19 @@ body {
   }
 }
 
-/* ── Entradas al hacer scroll ─────────────────────────────────────────
+/* ── Entrada de las capturas ─────────────────────────────────────────
+   Es la única entrada al hacer scroll: el trabajo se descubre de abajo arriba al llegar.
    RevealObserver marca con data-pending lo que espera fuera de la pantalla; sin JS o con
-   «reducir movimiento» no se oculta nada.
-   Variantes: por defecto el bloque sube; «fade» solo aparece; «figure» revela la captura de
-   abajo arriba con un ligero zoom; «rule» dibuja el filete superior. --i escalona hermanos. */
+   «reducir movimiento» no se oculta nada. */
 @media (prefers-reduced-motion: no-preference) {
-  html[data-reveal-ready] [data-reveal] {
-    --reveal-delay: calc(var(--i, 0) * 90ms);
-  }
-
-  html[data-reveal-ready] [data-reveal=""][data-pending],
-  html[data-reveal-ready] [data-reveal="rule"][data-pending] > * {
-    opacity: 0;
-    translate: 0 2rem;
-  }
-
-  html[data-reveal-ready] [data-reveal=""],
-  html[data-reveal-ready] [data-reveal="rule"] > * {
-    transition:
-      opacity 800ms var(--ease-out),
-      translate 1000ms var(--ease-out);
-    transition-delay: var(--reveal-delay);
-  }
-
-  html[data-reveal-ready] [data-reveal="rule"] > * {
-    transition-delay: calc(var(--reveal-delay) + 250ms);
-  }
-
-  html[data-reveal-ready] [data-reveal="rule"] {
-    position: relative;
-    border-top-color: transparent !important;
-  }
-
-  html[data-reveal-ready] [data-reveal="rule"]::before {
-    content: "";
-    position: absolute;
-    inset: -1px 0 auto 0;
-    height: 1px;
-    background: var(--fg);
-    transform-origin: 0 50%;
-    scale: 0 1;
-    transition: scale 1100ms var(--ease-io);
-    transition-delay: var(--reveal-delay);
-  }
-
-  html[data-reveal-ready] [data-reveal="rule"]:not([data-pending])::before {
-    scale: 1 1;
-  }
-
-  html[data-reveal-ready] [data-reveal="fade"] {
-    transition: opacity 900ms ease-out;
-    transition-delay: var(--reveal-delay);
-  }
-
-  html[data-reveal-ready] [data-reveal="fade"][data-pending] {
-    opacity: 0;
-  }
-
   /* Captura que se descubre de abajo arriba (clip-path solo se interpola entre dos inset()). */
   html[data-reveal-ready] [data-reveal="figure"] {
     clip-path: inset(0 0 0 0 round clamp(1rem, 2vw, 1.75rem));
-    transition: clip-path 1300ms var(--ease-io);
-    transition-delay: var(--reveal-delay);
+    transition: clip-path 1100ms var(--ease-io);
   }
 
   html[data-reveal-ready] [data-reveal="figure"] .shot {
     transition: scale 1600ms var(--ease-out);
-    transition-delay: var(--reveal-delay);
   }
 
   html[data-reveal-ready] [data-reveal="figure"][data-pending] {
@@ -768,7 +608,7 @@ body {
   }
 
   html[data-reveal-ready] [data-reveal="figure"][data-pending] .shot {
-    scale: 1.08;
+    scale: 1.04;
   }
 
   html[data-reveal-ready] [data-reveal="figure"] .hotspot {
@@ -804,58 +644,6 @@ body {
   }
 }
 
-/* ── Proceso ────────────────────────────────────────────────────────────
-   En escritorio y con movimiento el bloque se queda fijo mientras el scroll avanza:
-   la línea se rellena y cada paso se enciende al llegar su turno (MotionEffects). */
-.process-line {
-  position: absolute;
-  background: var(--line);
-}
-
-.process-fill {
-  display: none;
-  position: absolute;
-  inset: 0;
-  background: var(--lime);
-  transform-origin: 0 0;
-}
-
-@media (min-width: 80rem) {
-  html[data-motion] [data-process] {
-    height: 220vh;
-  }
-
-  html[data-motion] [data-process-sticky] {
-    position: sticky;
-    top: max(calc(var(--header-h) + 2rem), calc(50vh - 15rem));
-  }
-
-  html[data-motion] .process-fill {
-    display: block;
-  }
-
-  html[data-motion] .process-step {
-    transition: opacity 500ms ease-out;
-  }
-
-  html[data-motion] .process-step:not([data-active]) {
-    opacity: 0.3;
-  }
-
-  html[data-motion] .process-step .process-node {
-    transition:
-      background-color 400ms,
-      color 400ms,
-      border-color 400ms;
-  }
-
-  html[data-motion] .process-step[data-active] .process-node {
-    background: var(--lime);
-    border-color: var(--lime);
-    color: var(--ink);
-  }
-}
-
 /* ── Pie ────────────────────────────────────────────────────────────────── */
 .wordmark {
   font-weight: 800;
@@ -888,11 +676,6 @@ body {
   --wdth: 125;
 }
 
-/* Palabras y líneas divididas por SplitText mientras se animan. */
-.split-word {
-  display: inline !important;
-}
-
 /* ── Transiciones entre páginas: la captura viaja de la portada a su caso ── */
 ::view-transition-group(.morph) {
   animation-duration: 500ms;
@@ -904,33 +687,6 @@ body {
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
-  }
-}
-
-/* ── Barra de progreso de lectura (solo CSS, progresiva) ─────────────── */
-.read-progress {
-  display: none;
-}
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .read-progress {
-      display: block;
-      position: fixed;
-      inset: 0 0 auto 0;
-      height: 3px;
-      background: var(--lime);
-      transform-origin: 0 50%;
-      z-index: 70;
-      animation: read-progress linear both;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-
-@keyframes read-progress {
-  from {
-    scale: 0 1;
   }
 }
 

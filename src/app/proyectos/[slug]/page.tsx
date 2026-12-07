@@ -49,7 +49,6 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
   return (
     <PageTransition>
     <article>
-      <div className="read-progress" aria-hidden="true" />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -183,7 +182,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
               <p className="t-lead max-w-[52ch]">{project.summary}</p>
               <ul className="mt-8 grid gap-x-10 border-t border-line sm:grid-cols-2">
                 {project.features.map((f) => (
-                  <li key={f} data-reveal="" className="flex gap-3 border-b border-line py-4 text-[1.05rem]">
+                  <li key={f} className="flex gap-3 border-b border-line py-4 text-[1.05rem]">
                     <svg aria-hidden="true" viewBox="0 0 16 16" className="mt-[0.3em] size-4 shrink-0 text-volt" fill="none" stroke="currentColor" strokeWidth="2">
                       <path d="m3 8.5 3.2 3L13 4.5" />
                     </svg>
@@ -204,7 +203,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
             <CaseBlock id="decisiones" title="Decisiones técnicas">
               <ol className="flex flex-col">
                 {project.notes.map((note, i) => (
-                  <li key={note.text} data-reveal="rule" className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-t border-fg py-5">
+                  <li key={note.text} className="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-4 border-t border-fg py-5">
                     <span
                       aria-hidden="true"
                       className={`num grid size-8 place-items-center rounded-full text-sm font-bold ${
@@ -247,7 +246,7 @@ export default async function ProjectPage({ params }: PageProps<"/proyectos/[slu
             </p>
           </CaseBlock>
 
-          <section aria-labelledby="siguiente-paso" data-reveal="" className="theme-night rounded-[1.75rem] p-8 md:p-14">
+          <section aria-labelledby="siguiente-paso" className="theme-night rounded-[1.75rem] p-8 md:p-14">
             <h2 id="siguiente-paso" className="t-h3 max-w-[18ch]">
               ¿Necesitas algo parecido?
             </h2>
@@ -302,7 +301,7 @@ function CaseBlock({ id, title, children }: { id: string; title: string; childre
       <h2 id={id} className="t-h4 lg:sticky lg:top-[calc(var(--header-h)+2rem)] lg:self-start">
         {title}
       </h2>
-      <div data-reveal="">{children}</div>
+      <div>{children}</div>
     </section>
   );
 }
