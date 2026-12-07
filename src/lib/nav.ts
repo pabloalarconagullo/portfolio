@@ -1,6 +1,6 @@
 export const navItems = [
   { href: "/#proyectos", id: "proyectos", label: "Proyectos" },
-  { href: "/#servicios", id: "servicios", label: "Servicios" },
+  { href: "/#incluido", id: "incluido", label: "Servicios" },
   { href: "/#precios", id: "precios", label: "Precios" },
   { href: "/#proceso", id: "proceso", label: "Proceso" },
   { href: "/#sobre-mi", id: "sobre-mi", label: "Sobre mí" },
@@ -13,7 +13,7 @@ export const navItems = [
  */
 export const headerNavItems = [
   { href: "/#proyectos", id: "proyectos", label: "Proyectos" },
-  { href: "/#servicios", id: "servicios", label: "Servicios" },
+  { href: "/#incluido", id: "incluido", label: "Servicios" },
   { href: "/#precios", id: "precios", label: "Precios" },
   { href: "/negocios", id: "negocios", label: "Para negocios" },
   { href: "/#contacto", id: "contacto", label: "Contacto" },

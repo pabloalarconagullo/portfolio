@@ -1,14 +1,11 @@
 import { featuredProjects } from "@content/projects";
 import { services } from "@content/services";
 import { displayName, site } from "@content/site";
-import { AboutSection } from "@/components/about-section";
 import { ContactBlock } from "@/components/contact-section";
 import { Hero } from "@/components/hero";
-import { HomeCases, HomeReview, HomeServices, HomeShowcase, HomeWhy } from "@/components/home-sections";
+import { HomeAbout, HomeBand, HomeClients, HomeFaq, HomeIncluded, HomeReview, HomeShowcase, HomeSteps, HomeStrategy, HomeTypes } from "@/components/home-sections";
 import { JsonLd } from "@/components/json-ld";
 import { PageTransition } from "@/components/page-transition";
-import { PricingSection } from "@/components/pricing-section";
-import { ProcessSection } from "@/components/process-section";
 import { absolute, baseUrl } from "@/lib/seo";
 
 export default function Home() {
@@ -69,13 +66,15 @@ export default function Home() {
         }}
       />
       <Hero />
-      <HomeServices />
+      <HomeBand />
+      <HomeClients />
+      <HomeTypes />
+      <HomeStrategy />
       <HomeShowcase />
-      <HomeCases />
-      <HomeWhy />
-      <ProcessSection />
-      <PricingSection />
-      <AboutSection />
+      <HomeIncluded />
+      <HomeSteps />
+      <HomeAbout />
+      <HomeFaq />
       <HomeReview />
 
       <section

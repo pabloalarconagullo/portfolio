@@ -120,7 +120,7 @@ test("menú móvil: abre, Esc cierra y devuelve el foco, los enlaces cierran el 
   await toggle.click();
   await page.locator("#menu-movil").getByRole("link", { name: "Servicios" }).click();
   await expect(page.locator("#menu-movil")).toBeHidden();
-  await expect(page).toHaveURL(/#servicios$/);
+  await expect(page).toHaveURL(/#incluido$/);
 });
 
 test("botón fijo de móvil: no repite la llamada del hero ni del formulario", async ({ page }) => {
@@ -128,7 +128,7 @@ test("botón fijo de móvil: no repite la llamada del hero ni del formulario", a
   await page.goto("/");
   const bar = page.locator("[data-mobile-cta]");
   await expect(bar).toHaveAttribute("aria-hidden", "true");
-  await page.evaluate(() => document.getElementById("servicios")!.scrollIntoView({ behavior: "instant" }));
+  await page.evaluate(() => document.getElementById("precios")!.scrollIntoView({ behavior: "instant" }));
   await expect(bar).toHaveAttribute("aria-hidden", "false");
   await page.evaluate(() => document.getElementById("contacto")!.scrollIntoView({ behavior: "instant" }));
   await expect(bar).toHaveAttribute("aria-hidden", "true");
@@ -214,7 +214,7 @@ test("sitemap, robots e imagen social", async ({ request }) => {
 test("entradas al hacer scroll: lo de abajo espera, aparece al llegar y nada se oculta con movimiento reducido", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const figure = page.locator('[data-reveal="figure"]').last();
+  const figure = page.locator('[data-reveal="chart"]').last();
   await expect(figure).toHaveAttribute("data-pending", "");
   // Lo que se ve al cargar no se oculta nunca.
   await expect(page.locator("main [data-reveal][data-pending]").first()).not.toBeInViewport();
@@ -229,18 +229,19 @@ test("entradas al hacer scroll: lo de abajo espera, aparece al llegar y nada se 
 
 test("precios: los tres planes del PDF y cada uno llega al formulario", async ({ page }) => {
   await page.goto("/#precios");
-  const planes = page.locator("#planes");
+  const planes = page.locator("#precios .home-types");
   await expect(planes).toContainText("350 €");
   await expect(planes).toContainText("700 €");
   await expect(planes).toContainText("20 €");
   await expect(planes).toContainText("/mes");
-  await expect(planes).toContainText("24,20 €/mes con IVA incluido");
+  await expect(planes).toContainText("24,20 €/mes con IVA");
+  await expect(planes).toContainText("A presupuesto");
   await expect(page.locator("#precios")).toContainText("50 % al empezar y 50 % al publicar");
   for (const banned of ["24/7", "Gestor dedicado", "ilimitad", "Dominio gratis"])
     await expect(page.locator("#precios")).not.toContainText(banned);
   await expect(page.getByRole("group", { name: "Tipo de servicio" })).toHaveCount(0);
 
-  await page.getByRole("link", { name: /^Elegir este plan: Web completa/ }).click();
+  await page.getByRole("link", { name: /^Pedir presupuesto: Web completa/ }).click();
   await expect(page).toHaveURL(/\/contacto\?plan=web-completa$/);
   await expect(page.getByText("Te interesa el plan")).toContainText("Web completa · Webs para negocios (700 € + IVA)");
   await page.getByRole("button", { name: "Quitar plan" }).click();
@@ -278,7 +279,7 @@ test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimient
   await expect(html).toHaveClass(/\blenis\b/);
   // El único gesto automático: el titular abre su anchura al cargar (en escritorio).
   expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("hero-open");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("más clientes");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("en clientes");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
@@ -291,7 +292,7 @@ test("portada: primera pantalla para negocios con presupuesto, llamada y trabajo
   for (const [width, height] of [[390, 844], [1440, 900]]) {
     await page.setViewportSize({ width, height });
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Webs para negocios que quieren más clientes./);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Webs para negocios que convierten visitas en clientes./);
     const hero = page.locator("section[aria-labelledby='hero-titulo']");
     await expect(hero).toContainText("desde 350 € + IVA");
     const cta = hero.getByRole("link", { name: "Pide presupuesto" });
@@ -299,8 +300,28 @@ test("portada: primera pantalla para negocios con presupuesto, llamada y trabajo
     await expect(cta).toBeInViewport();
     await expect(hero.locator('a[href^="tel:"]')).toBeInViewport();
   }
-  // El collage es decorativo: fuera del árbol de accesibilidad.
-  await expect(page.locator(".hero-collage").locator("xpath=..")).toHaveAttribute("aria-hidden", "true");
+  // Las pantallas son decorativas: fuera del árbol de accesibilidad.
+  await expect(page.locator(".hero-screens")).toHaveAttribute("aria-hidden", "true");
+  await expect(page.locator(".hero-screen")).toHaveCount(3);
+});
+
+test("portada: gráficas de estrategia marcadas como ilustrativas, método y preguntas", async ({ page }) => {
+  await page.goto("/#estrategia");
+  const strategy = page.locator("#estrategia");
+  await expect(strategy.locator("svg[role='img']")).toHaveCount(3);
+  for (const label of await strategy.locator("svg[role='img']").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label"))))
+    expect(label).toMatch(/^Gráfico ilustrativo/);
+  await expect(strategy.locator(".strategy-tag")).toHaveText(["Gráfico ilustrativo", "Gráfico ilustrativo", "Gráfico ilustrativo"]);
+  await expect(strategy).toContainText("no corresponden a datos de un cliente concreto");
+  // Las gráficas acaban dibujadas tras llegar a ellas.
+  await page.locator(".strategy-card").last().scrollIntoViewIfNeeded();
+  await expect(strategy.locator("[data-reveal='chart'][data-pending]")).toHaveCount(0);
+
+  await expect(page.locator("#proceso ol > li")).toHaveCount(5);
+  const faq = page.locator("#preguntas details").first();
+  await faq.locator("summary").click();
+  await expect(faq).toHaveAttribute("open", "");
+  await expect(faq).toContainText("350 € + IVA");
 });
 
 test("escaparate: todas las webs con filtro por tipo y «Ver las N»", async ({ page }) => {
@@ -337,13 +358,11 @@ test("escaparate: todas las webs con filtro por tipo y «Ver las N»", async ({ 
   expect(broken).toBe(0);
 });
 
-test("portada: servicios, casos destacados y por qué conmigo", async ({ page }) => {
+test("portada: tipos de web, lo que incluye cada web y webs publicadas reales", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#servicios h3")).toHaveText(["Webs para negocios", "Herramientas a medida", "Que te encuentren en Google"]);
-  for (const slug of ["a-pie-de-tierra", "cym-web", "graduado-social-red"]) {
-    await expect(page.locator(`#casos a[href='/proyectos/${slug}']:not([aria-hidden])`)).toHaveCount(1);
-  }
-  await expect(page.locator("#por-que h3")).toHaveCount(3);
+  await expect(page.locator("#precios h3")).toHaveText(["Web básica", "Web completa", "Mantenimiento", "Aplicación a medida"]);
+  await expect(page.locator("#incluido h3")).toHaveCount(6);
+  await expect(page.locator("section[aria-label='Webs publicadas'] li")).toContainText(["A Pie de Tierra"]);
   // Nada inventado: ni reseñas ni valoraciones.
   await expect(page.locator("main")).not.toContainText(/opiniones de clientes|valoraciones|★/i);
 });
