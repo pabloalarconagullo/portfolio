@@ -1,15 +1,15 @@
 /**
- * Tarifas que se muestran en la sección «Precios» de la portada.
+ * Tarifas: sección «Precios» de la portada, página /negocios y formulario de contacto.
  *
- * Importes y contenido de cada plan indicados por ti (tomados como referencia de websbybaltuki.com).
- * Antes de publicar, revisa que puedes cumplir todo lo que incluye cada plan (hosting y dominio
- * incluidos, soporte 24/7, horas de desarrollo…).
+ * Son las mismas que la hoja de presentación en PDF (~/Documents/Malt/presentacion-pablo-alarcon.html).
+ * Si cambias una cifra aquí, cámbiala también allí: el cliente ve las dos.
  *
- * Los importes van sin IVA (lo habitual al facturar a profesionales y empresas) y cada plan muestra
- * debajo su total con IVA, porque a un consumidor hay que enseñarle el precio final con impuestos.
+ * Los importes van sin IVA y cada plan muestra debajo su total con IVA, porque a un consumidor
+ * hay que enseñarle el precio final con impuestos.
  *
  * - `price: null` muestra «Hablemos» en lugar de una cifra.
- * - `featured: true` marca el plan como «Más popular» (uno por grupo).
+ * - `featured: true` marca el plan como «Recomendado» (uno por grupo).
+ * - Con un solo grupo no se muestra el selector de grupos.
  */
 
 export type Plan = {
@@ -18,8 +18,10 @@ export type Plan = {
   description: string;
   /** Importe en euros. `null`: se acuerda tras hablar. */
   price: number | null;
-  /** Periodo que se añade al precio, p. ej. «año». */
+  /** Periodo que se añade al precio, p. ej. «mes». */
   per?: string;
+  /** Plazo de entrega o periodicidad, p. ej. «1 semana». */
+  time?: string;
   features: string[];
   featured?: boolean;
 };
@@ -38,107 +40,59 @@ export const pricing = {
    */
   taxNote:
     "Los importes no incluyen IVA. Bajo cada precio tienes el total con el 21 % de IVA incluido, que es lo que pagas si contratas como particular." as string | null,
+  /** Condiciones comunes, iguales que en el PDF. */
+  terms: [
+    "Pago: 50 % al empezar y 50 % al publicar.",
+    "Una ronda de cambios incluida.",
+    "Dominio .es aparte (unos 10 €/año).",
+    "También puedo facturar a través de Malt.",
+  ] as string[],
   groups: [
     {
-      id: "diseno",
-      label: "Diseño y desarrollo",
+      id: "webs",
+      label: "Webs para negocios",
       plans: [
         {
-          id: "diseno-basico",
-          name: "Básico",
-          description: "Perfecto para pequeñas empresas y proyectos personales.",
+          id: "web-basica",
+          name: "Web básica",
+          description: "Una página con lo esencial.",
           price: 350,
+          time: "1 semana",
           features: [
-            "Hasta 5 páginas",
-            "Diseño atractivo",
-            "Configuración SEO básica",
-            "Formulario de contacto",
-            "Mantenimiento trimestral por 1 año",
-            "Incluye hosting por 1 año",
-            "Dominio gratis por 1 año",
+            "Carta o servicios, horario y mapa",
+            "Botones de llamar, WhatsApp y reservar o pedir cita",
+            "Reseñas de Google",
+            "Pensada primero para el móvil",
+            "Aviso legal, privacidad y cookies",
           ],
         },
         {
-          id: "diseno-profesional",
-          name: "Profesional",
-          description: "Ideal para empresas en crecimiento que necesitan más funciones.",
-          price: 500,
+          id: "web-completa",
+          name: "Web completa",
+          description: "Varias páginas y contenido editable.",
+          price: 700,
+          time: "2 semanas",
           featured: true,
           features: [
-            "Hasta 15 páginas",
-            "Animaciones avanzadas",
-            "Optimización SEO completa",
-            "Formulario de contacto avanzado",
-            "Mantenimiento mensual por 1 año",
-            "Incluye hosting por 1 año",
-            "Dominio gratis por 1 año",
+            "Todo lo de la web básica",
+            "Varias páginas: servicios, carta, galería…",
+            "Contenido que podéis cambiar vosotros",
+            "Textos pensados para las búsquedas de vuestra zona",
+            "Ficha de Google revisada y enlazada",
           ],
         },
         {
-          id: "diseno-empresarial",
-          name: "Empresarial",
-          description: "Hablamos primero y definimos el alcance.",
-          price: null,
+          id: "mantenimiento",
+          name: "Mantenimiento",
+          description: "Opcional: alojamiento, copias y cambios.",
+          price: 20,
+          per: "mes",
+          time: "Mensual",
           features: [
-            "Páginas ilimitadas",
-            "Funcionalidad personalizada",
-            "Integraciones avanzadas",
-            "Optimización de rendimiento",
-            "Soporte prioritario",
-            "Revisiones ilimitadas",
-            "Mantenimiento mensual por 1 año",
-          ],
-        },
-      ],
-    },
-    {
-      id: "mantenimiento",
-      label: "Hosting y mantenimiento",
-      plans: [
-        {
-          id: "mantenimiento-basico",
-          name: "Básico",
-          description: "Mantenimiento esencial para sitios pequeños.",
-          price: 200,
-          per: "año",
-          features: [
-            "Actualizaciones de seguridad",
-            "Modificaciones menores trimestrales",
-            "Copias de seguridad semanales",
-            "Monitorización de disponibilidad",
-            "Analíticas básicas",
-            "Soporte por correo",
-          ],
-        },
-        {
-          id: "mantenimiento-profesional",
-          name: "Profesional",
-          description: "Cuidado integral para webs de empresa.",
-          price: 350,
-          per: "año",
-          featured: true,
-          features: [
-            "Todo lo del plan Básico",
-            "Actualizaciones de contenido",
-            "Monitorización del rendimiento",
-            "Informes mensuales",
-            "Soporte prioritario",
-            "2 horas de desarrollo al mes",
-          ],
-        },
-        {
-          id: "mantenimiento-empresarial",
-          name: "Empresarial",
-          description: "Gestión completa del servicio.",
-          price: null,
-          per: "año",
-          features: [
-            "Todo lo del plan Profesional",
-            "Gestor dedicado",
-            "Soporte 24/7",
-            "Seguridad avanzada",
-            "8 horas de desarrollo al mes",
-            "Consultoría estratégica",
+            "Alojamiento de la web",
+            "Copias de seguridad y actualizaciones",
+            "Pequeños cambios de textos y fotos",
+            "Sin permanencia",
           ],
         },
       ],

@@ -38,8 +38,9 @@ export function PricingSection() {
       sheet
       align="center"
       title="Precios claros"
-      intro="Tres planes para tu web y tres para mantenerla en marcha. Sin sorpresas: el precio final con IVA, a la vista."
+      intro="Tres opciones claras, con el precio final con IVA a la vista."
     >
+      {pricing.groups.length > 1 && (
       <div
         ref={groupRef}
         role="group"
@@ -65,6 +66,7 @@ export function PricingSection() {
           );
         })}
       </div>
+      )}
 
       <ul id="planes" className="grid gap-4 lg:grid-cols-3 lg:items-stretch lg:gap-5">
         {group.plans.map((plan, i) => {
@@ -88,6 +90,7 @@ export function PricingSection() {
                   )}
                 </div>
                 <p className={`mt-2 ${muted}`}>{plan.description}</p>
+                {plan.time && !plan.per && <p className={`mt-1 text-sm font-semibold ${muted}`}>Plazo: {plan.time}</p>}
 
                 <div className="mt-10 min-h-[6.5rem]">
                   <p className="num flex flex-wrap items-baseline gap-x-2">
@@ -151,7 +154,10 @@ export function PricingSection() {
           <span aria-hidden="true" className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border border-line-strong text-xs font-bold text-fg">
             i
           </span>
-          <span>{pricing.taxNote ?? <Pending what="si los precios incluyen IVA (pricing.taxNote)" />}</span>
+          <span>
+            {pricing.taxNote ?? <Pending what="si los precios incluyen IVA (pricing.taxNote)" />}
+            {pricing.terms.length > 0 && <span className="mt-3 block">{pricing.terms.join(" ")}</span>}
+          </span>
         </p>
         <p className="text-fg-2 md:justify-self-end md:text-right">
           ¿Lo tuyo es una aplicación o una herramienta a medida?{" "}

@@ -227,25 +227,30 @@ test("entradas al hacer scroll: lo de abajo espera, aparece al llegar y nada se 
   await expect(page.locator("[data-pending]")).toHaveCount(0);
 });
 
-test("precios: el selector cambia de grupo y cada plan llega al formulario", async ({ page }) => {
+test("precios: los tres planes del PDF y cada uno llega al formulario", async ({ page }) => {
   await page.goto("/#precios");
   const planes = page.locator("#planes");
-  const diseno = page.getByRole("button", { name: "Diseño y desarrollo" });
-  const hosting = page.getByRole("button", { name: "Hosting y mantenimiento" });
-  await expect(diseno).toHaveAttribute("aria-pressed", "true");
   await expect(planes).toContainText("350 €");
-  await expect(planes).toContainText("500 €");
-  await hosting.click();
-  await expect(hosting).toHaveAttribute("aria-pressed", "true");
-  await expect(planes).toContainText("200 €");
-  await expect(planes).toContainText("/año");
-  await expect(planes).toContainText("423,50 €/año con IVA incluido");
+  await expect(planes).toContainText("700 €");
+  await expect(planes).toContainText("20 €");
+  await expect(planes).toContainText("/mes");
+  await expect(planes).toContainText("24,20 €/mes con IVA incluido");
+  await expect(page.locator("#precios")).toContainText("50 % al empezar y 50 % al publicar");
+  for (const banned of ["24/7", "Gestor dedicado", "ilimitad", "Dominio gratis"])
+    await expect(page.locator("#precios")).not.toContainText(banned);
+  await expect(page.getByRole("group", { name: "Tipo de servicio" })).toHaveCount(0);
 
-  await page.getByRole("link", { name: /^Elegir este plan: Profesional/ }).click();
-  await expect(page).toHaveURL(/\/contacto\?plan=mantenimiento-profesional$/);
-  await expect(page.getByText("Te interesa el plan")).toContainText("Profesional · Hosting y mantenimiento (350 €/año + IVA)");
+  await page.getByRole("link", { name: /^Elegir este plan: Web completa/ }).click();
+  await expect(page).toHaveURL(/\/contacto\?plan=web-completa$/);
+  await expect(page.getByText("Te interesa el plan")).toContainText("Web completa · Webs para negocios (700 € + IVA)");
   await page.getByRole("button", { name: "Quitar plan" }).click();
   await expect(page.getByText("Te interesa el plan")).toHaveCount(0);
+});
+
+test("un plan antiguo en la URL no rompe el formulario", async ({ page }) => {
+  await page.goto("/contacto?plan=diseno-profesional");
+  await expect(page.getByText("Te interesa el plan")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Enviar mensaje" })).toBeVisible();
 });
 
 test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimiento»", async ({ page }) => {
