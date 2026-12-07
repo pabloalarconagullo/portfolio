@@ -25,7 +25,7 @@ test.describe("todas las páginas", () => {
 
   test("el sitemap incluye las páginas fijas y los proyectos", async ({ request }) => {
     const pages = await sitemapPages(request);
-    for (const p of ["/", "/proyectos", "/contacto", "/privacidad", "/aviso-legal"]) expect(pages).toContain(p);
+    for (const p of ["/", "/negocios", "/proyectos", "/contacto", "/privacidad", "/aviso-legal"]) expect(pages).toContain(p);
     expect(pages.filter((p) => p.startsWith("/proyectos/")).length).toBeGreaterThanOrEqual(3);
   });
 
@@ -96,7 +96,7 @@ test("sin desbordamiento horizontal de 320 a 1440 px", async ({ page }) => {
   const issues: string[] = [];
   for (const width of [320, 390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["/", "/proyectos", "/contacto", "/proyectos/pdf-studio"]) {
+    for (const path of ["/", "/negocios", "/proyectos", "/contacto", "/proyectos/pdf-studio"]) {
       await page.goto(path);
       await settle(page);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
@@ -227,25 +227,47 @@ test("entradas al hacer scroll: lo de abajo espera, aparece al llegar y nada se 
   await expect(page.locator("[data-pending]")).toHaveCount(0);
 });
 
-test("precios: el selector cambia de grupo y cada plan llega al formulario", async ({ page }) => {
+test("precios: los tres planes del PDF y cada uno llega al formulario", async ({ page }) => {
   await page.goto("/#precios");
   const planes = page.locator("#planes");
-  const diseno = page.getByRole("button", { name: "Diseño y desarrollo" });
-  const hosting = page.getByRole("button", { name: "Hosting y mantenimiento" });
-  await expect(diseno).toHaveAttribute("aria-pressed", "true");
   await expect(planes).toContainText("350 €");
-  await expect(planes).toContainText("500 €");
-  await hosting.click();
-  await expect(hosting).toHaveAttribute("aria-pressed", "true");
-  await expect(planes).toContainText("200 €");
-  await expect(planes).toContainText("/año");
-  await expect(planes).toContainText("423,50 €/año con IVA incluido");
+  await expect(planes).toContainText("700 €");
+  await expect(planes).toContainText("20 €");
+  await expect(planes).toContainText("/mes");
+  await expect(planes).toContainText("24,20 €/mes con IVA incluido");
+  await expect(page.locator("#precios")).toContainText("50 % al empezar y 50 % al publicar");
+  for (const banned of ["24/7", "Gestor dedicado", "ilimitad", "Dominio gratis"])
+    await expect(page.locator("#precios")).not.toContainText(banned);
+  await expect(page.getByRole("group", { name: "Tipo de servicio" })).toHaveCount(0);
 
-  await page.getByRole("link", { name: /^Elegir este plan: Profesional/ }).click();
-  await expect(page).toHaveURL(/\/contacto\?plan=mantenimiento-profesional$/);
-  await expect(page.getByText("Te interesa el plan")).toContainText("Profesional · Hosting y mantenimiento (350 €/año + IVA)");
+  await page.getByRole("link", { name: /^Elegir este plan: Web completa/ }).click();
+  await expect(page).toHaveURL(/\/contacto\?plan=web-completa$/);
+  await expect(page.getByText("Te interesa el plan")).toContainText("Web completa · Webs para negocios (700 € + IVA)");
   await page.getByRole("button", { name: "Quitar plan" }).click();
   await expect(page.getByText("Te interesa el plan")).toHaveCount(0);
+});
+
+test("/negocios cuenta lo mismo que el PDF", async ({ page }) => {
+  await page.goto("/negocios");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Webs rápidas y a medida");
+  const main = page.locator("main");
+  for (const text of ["350 €", "700 €", "20 €", "1–2 semanas", "Desde 350 €", "Cómo trabajamos", "50 % al empezar y 50 % al publicar"])
+    await expect(main).toContainText(text);
+  await expect(main).not.toContainText("Trading Simulator");
+  await expect(main.getByRole("link", { name: /llamar/i }).first()).toHaveAttribute("href", "tel:+34622957892");
+  await expect(main.getByRole("link", { name: /whatsapp/i }).first()).toHaveAttribute("href", "https://wa.me/34622957892");
+  await expect(main.locator('a[href="mailto:contacto@graduadosocialred.es"]').first()).toBeVisible();
+});
+
+test("los canales de teléfono no abren otra pestaña", async ({ page }) => {
+  await page.goto("/contacto");
+  await expect(page.locator('a[href^="tel:"]').first()).not.toHaveAttribute("target", "_blank");
+});
+
+test("un plan antiguo en la URL no rompe el formulario", async ({ page }) => {
+  await page.goto("/contacto?plan=diseno-profesional");
+  await expect(page.getByText("Te interesa el plan")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Enviar mensaje" })).toBeVisible();
 });
 
 test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimiento»", async ({ page }) => {

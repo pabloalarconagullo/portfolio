@@ -34,9 +34,16 @@ export function ContactBlock({
             <div key={channel.href}>
               <dt className="t-label">{channel.label}</dt>
               <dd className="mt-1.5 text-[1.2rem] font-semibold">
-                <a href={channel.href} className="link-line" target="_blank" rel="noopener">
-                  {channel.value}
-                </a>
+                {channel.href.startsWith("http") ? (
+                  <a href={channel.href} className="link-line" target="_blank" rel="noopener">
+                    {channel.value}
+                    <span className="sr-only"> (se abre en otra pestaña)</span>
+                  </a>
+                ) : (
+                  <a href={channel.href} className="link-line">
+                    {channel.value}
+                  </a>
+                )}
               </dd>
             </div>
           ))}
