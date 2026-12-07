@@ -68,8 +68,8 @@ export function ProjectIndex({ projects, headingLevel = 3 }: { projects: Project
 
       <div ref={listRef} onPointerMove={follow} className="relative mt-10 [overflow-x:clip]">
         <ul className="border-t border-line">
-          {shown.map((project, i) => (
-            <li key={project.slug} data-reveal="" className="border-b border-line" style={{ ["--i" as string]: Math.min(i, 5) }}>
+          {shown.map((project) => (
+            <li key={project.slug} className="border-b border-line">
               <Link
                 href={`/proyectos/${project.slug}`}
                 onMouseEnter={() => setHovered(project.slug)}

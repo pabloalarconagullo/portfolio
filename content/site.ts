@@ -54,6 +54,10 @@ export const site = {
   hero: {
     /** PROPUESTO. Titular principal (es el h1 de la portada). */
     headline: "Del problema real a la herramienta que lo resuelve.",
+    /** El mismo titular en sus líneas: en escritorio se componen así, sin depender del ancho. */
+    headlineLines: ["Del problema real", "a la herramienta", "que lo resuelve."],
+    /** Trabajos que se enseñan en la primera pantalla (por slug; necesitan captura). */
+    work: ["a-pie-de-tierra", "graduado-social-red", "pdf-studio"],
     /** PROPUESTO. */
     intro:
       "Diseño y programo webs, aplicaciones a medida y automatizaciones. Como Graduado Social, conozco por dentro el trabajo de una empresa: construyo herramientas que se usan cada día.",

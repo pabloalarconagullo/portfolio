@@ -5,7 +5,6 @@ import { useLayoutEffect, useRef, useState } from "react";
 
 import { formatPrice, formatPriceWithVat, pricing } from "@content/pricing";
 
-import { AnimatedPrice } from "./motion/animated-price";
 import { Pending } from "./pending";
 import { Section } from "./section";
 
@@ -36,7 +35,6 @@ export function PricingSection() {
       id="precios"
       theme="night"
       sheet
-      align="center"
       title="Precios claros"
       intro="Tres opciones claras, con el precio final con IVA a la vista."
     >
@@ -76,21 +74,21 @@ export function PricingSection() {
             // Las columnas se mantienen al cambiar de grupo; solo su contenido se sustituye (y se anima).
             <li
               key={i}
-              data-reveal=""
-              style={{ ["--i" as string]: i * 2 }}
+             
+             
               className={`flex min-w-0 rounded-[1.5rem] ${
-                featured ? "bg-volt text-white shadow-[0_40px_80px_-40px_rgb(51_70_255/0.8)] lg:-my-6" : "bg-night-2 ring-1 ring-white/10"
+                featured ? "bg-volt text-white" : "bg-night-2 ring-1 ring-white/10"
               }`}
             >
               <div key={plan.id} className="plan-swap flex w-full flex-col p-7 md:p-9">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="t-wide text-[1.6rem] font-extrabold tracking-[-0.035em] [--wdth:115]">{plan.name}</h3>
                   {featured && (
-                    <span className="rounded-full bg-lime px-3 py-1 text-sm font-semibold text-ink">Recomendado</span>
+                    <span className="text-sm font-semibold text-white/85">Recomendado</span>
                   )}
                 </div>
                 <p className={`mt-2 ${muted}`}>{plan.description}</p>
-                {plan.time && !plan.per && <p className={`mt-1 text-sm font-semibold ${muted}`}>Plazo: {plan.time}</p>}
+                {plan.time && <p className={`mt-1 text-sm font-semibold ${muted}`}>{plan.per ? plan.time : `Plazo: ${plan.time}`}</p>}
 
                 <div className="mt-10 min-h-[6.5rem]">
                   <p className="num flex flex-wrap items-baseline gap-x-2">
@@ -100,7 +98,7 @@ export function PricingSection() {
                         plan.price === null ? "text-[clamp(2.4rem,1.9rem+1.3vw,3.4rem)]" : "text-[clamp(3.2rem,2.4rem+2.6vw,4.8rem)]"
                       }`}
                     >
-                      {plan.price === null ? formatPrice(plan) : <AnimatedPrice value={plan.price} />}
+                      {formatPrice(plan)}
                     </span>
                     {plan.price !== null && (
                       <span className={`font-semibold ${muted}`}>

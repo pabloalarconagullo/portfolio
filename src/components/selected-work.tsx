@@ -12,7 +12,8 @@ type Featured = Project & { image: NonNullable<Project["image"]> };
 /**
  * Proyectos destacados en composición editorial: el primero a todo el ancho y el resto
  * alternando captura grande y texto. Cada captura es un «cartel» con el color de su propio
- * proyecto, su nombre en la franja superior y la pantalla real asomando desde abajo.
+ * proyecto, su nombre en la franja superior y la pantalla real asomando desde abajo. Al llegar,
+ * el cartel se descubre de abajo arriba; es la única entrada al hacer scroll de la portada.
  * El texto es breve a propósito: el detalle está en el caso de estudio.
  */
 export function SelectedWork({ projects }: { projects: Project[] }) {
@@ -58,13 +59,12 @@ function ProjectStage({ project, sizes, wide = false }: { project: Featured; siz
   return (
     <Link
       href={`/proyectos/${project.slug}`}
-      data-cursor=""
       data-reveal="figure"
       className={`stage group block ${wide ? "aspect-[4/3] sm:aspect-[16/9]" : "aspect-[4/3] sm:aspect-[16/10]"}`}
       style={{ ["--tone" as string]: project.tone }}
     >
       <span className="sr-only">{project.title}: ver caso de estudio</span>
-      {/* Franja superior del cartel: nombre y tipo, en blanco sobre el color del proyecto. */}
+      {/* Franja superior del cartel: el nombre, en blanco sobre el color del proyecto. */}
       <span
         aria-hidden="true"
         className={`absolute inset-x-0 top-0 z-[1] hidden items-baseline justify-between gap-6 text-white sm:flex ${
@@ -74,15 +74,14 @@ function ProjectStage({ project, sizes, wide = false }: { project: Featured; siz
         <span className={`t-wide font-extrabold tracking-[-0.04em] [--wdth:118] ${wide ? "text-[clamp(1.2rem,0.6rem+1.4vw,2.2rem)]" : "text-[clamp(1rem,0.7rem+0.7vw,1.4rem)]"}`}>
           {project.title}
         </span>
-        <span className="text-[0.8rem] font-semibold text-white/75 md:text-[0.9rem]">{kindsText(project)}</span>
       </span>
 
       <div
-        data-parallax="5"
+       
         className={`absolute ${wide ? "inset-x-[5%] top-[9%] sm:top-[15%] md:inset-x-[9%]" : "inset-x-[6%] top-[9%] sm:top-[17%]"} bottom-[-20%]`}
       >
         <ViewTransition name={`captura-${project.slug}`} share="morph" default="none">
-          <div className="shot transition-[translate,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-3 group-hover:shadow-[0_0_0_1px_rgb(10_14_38/0.08),0_50px_90px_-30px_rgb(4_6_30/0.75)] motion-reduce:transition-none">
+          <div className="shot transition-[translate,box-shadow] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1.5 group-hover:shadow-[0_0_0_1px_rgb(10_14_38/0.08),0_40px_70px_-34px_rgb(4_6_30/0.6)] motion-reduce:transition-none">
             {/* Decorativa aquí: el enlace ya se nombra por el cartel; la descripción completa está en el caso. */}
             <Image src={project.image.src} alt="" placeholder="blur" sizes={sizes} className="h-auto w-full" />
           </div>
@@ -92,26 +91,23 @@ function ProjectStage({ project, sizes, wide = false }: { project: Featured; siz
       {/* La misma app en el móvil, delante y con más profundidad de paralaje. */}
       {phone && (
         <div
-          data-parallax="12"
+         
           className={`absolute z-[2] ${wide ? "bottom-[-6%] right-[3%] w-[22%] sm:w-[15%] md:right-[5%]" : "bottom-[-8%] right-[3%] w-[24%] sm:w-[19%]"}`}
         >
-          <div className="rotate-[3deg] transition-[translate,rotate] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-5 group-hover:rotate-0 motion-reduce:transition-none">
+          <div className="transition-[translate] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-2.5 motion-reduce:transition-none">
             <PhoneFrame src={phone.src} alt="" sizes={wide ? "(min-width: 40rem) 14vw, 22vw" : "(min-width: 64rem) 10vw, (min-width: 40rem) 19vw, 24vw"} />
           </div>
         </div>
       )}
-      <span aria-hidden="true" className="cursor-label">
-        Ver caso
-      </span>
     </Link>
   );
 }
 
 function ProjectHead({ project }: { project: Featured }) {
   return (
-    <div data-reveal="">
-      <p className="t-label sm:hidden">{kindsText(project)}</p>
-      <h3 id={`${project.slug}-titulo`} className="t-h3 mt-2 sm:mt-0">
+    <div>
+      <p className="t-label">{kindsText(project)}</p>
+      <h3 id={`${project.slug}-titulo`} className="t-h3 mt-2">
         <Link href={`/proyectos/${project.slug}`} className="group">
           <span className="stretch-hover [--wdth:112] group-hover:text-accent">{project.title}</span>
         </Link>
@@ -123,11 +119,11 @@ function ProjectHead({ project }: { project: Featured }) {
 
 function ProjectBody({ project }: { project: Featured }) {
   return (
-    <div data-reveal="" className="flex flex-col gap-8" style={{ ["--i" as string]: 2 }}>
+    <div className="flex flex-col gap-8">
       <ul className="flex flex-col gap-2.5">
         {project.features.slice(0, 3).map((f) => (
           <li key={f} className="flex gap-3 text-[1.02rem]">
-            <span aria-hidden="true" className="mt-[0.62em] h-px w-4 shrink-0 bg-lime" />
+            <span aria-hidden="true" className="mt-[0.62em] h-px w-4 shrink-0 bg-line-strong" />
             {f}
           </li>
         ))}

@@ -4,8 +4,11 @@ type Heading = {
   id: string;
   title: ReactNode;
   intro?: ReactNode;
-  /** `start`: título a la izquierda y entradilla a la derecha. `center`: todo centrado. */
-  align?: "start" | "center";
+  /**
+   * `start`: título y entradilla en la misma columna. `split`: la entradilla al lado del título
+   * (para cuando es un índice o algo que se consulta junto a él). `center`: todo centrado.
+   */
+  align?: "start" | "split" | "center";
   /** `label`: el h2 es una etiqueta pequeña y `intro` es la frase protagonista. */
   variant?: "display" | "label";
 };
@@ -55,7 +58,7 @@ export function SectionHeading({ id, title, intro, align = "start", variant = "d
           {title}
         </h2>
         {intro && (
-          <div data-split="lines" className="t-h2 mt-8 max-w-[17ch] text-[clamp(2.3rem,1rem+4.2vw,5.5rem)]">
+          <div className="t-h2 mt-8 max-w-[17ch]">
             {intro}
           </div>
         )}
@@ -66,11 +69,11 @@ export function SectionHeading({ id, title, intro, align = "start", variant = "d
   if (align === "center") {
     return (
       <div className="mx-auto mb-14 flex max-w-[52rem] flex-col items-center text-center md:mb-16">
-        <h2 id={`${id}-titulo`} data-split="lines" className="t-h2">
+        <h2 id={`${id}-titulo`} className="t-h2">
           {title}
         </h2>
         {intro && (
-          <div data-reveal="" className="t-lead mt-7 max-w-[46ch]" style={{ ["--i" as string]: 2 }}>
+          <div className="t-lead mt-7 max-w-[46ch]">
             {intro}
           </div>
         )}
@@ -78,16 +81,24 @@ export function SectionHeading({ id, title, intro, align = "start", variant = "d
     );
   }
 
+  if (align === "split") {
+    return (
+      <div className="mb-14 grid gap-10 md:mb-20 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <h2 id={`${id}-titulo`} className="t-h2 max-w-[14ch] lg:col-span-6">
+          {title}
+        </h2>
+        {intro && <div className="lg:col-span-5 lg:col-start-8">{intro}</div>}
+      </div>
+    );
+  }
+
+  // Título y entradilla en la misma columna: se leen de una vez, en el orden en que se escriben.
   return (
-    <div className="mb-14 grid grid-cols-1 gap-6 md:mb-20 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-end lg:gap-16">
-      <h2 id={`${id}-titulo`} data-split="lines" className="t-h2 max-w-[13ch]">
+    <div className="mb-14 md:mb-20">
+      <h2 id={`${id}-titulo`} className="t-h2 max-w-[14ch]">
         {title}
       </h2>
-      {intro && (
-        <div data-reveal="" className="t-lead max-w-[42ch] lg:justify-self-end" style={{ ["--i" as string]: 2 }}>
-          {intro}
-        </div>
-      )}
+      {intro && <div className="t-lead mt-6 max-w-[46ch]">{intro}</div>}
     </div>
   );
 }

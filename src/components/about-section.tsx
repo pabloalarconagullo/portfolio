@@ -35,8 +35,8 @@ export function AboutSection() {
         </figure>
         <div className="flex max-w-[60ch] flex-col gap-5 text-[1.125rem] leading-relaxed text-fg-2">
           {paragraphs.length > 0 ? (
-            paragraphs.map((p, i) => (
-              <p key={p} data-reveal="" style={{ ["--i" as string]: i + 1 }}>
+            paragraphs.map((p) => (
+              <p key={p}>
                 {p}
               </p>
             ))
@@ -49,8 +49,8 @@ export function AboutSection() {
       <div className="mt-20 md:mt-28">
         <h3 className="t-h4">Mi forma de trabajar</h3>
         <ul className="mt-8 grid gap-x-12 sm:grid-cols-2">
-          {principles.map((p, i) => (
-            <li key={p.title} data-reveal="rule" className="border-t border-fg py-6" style={{ ["--i" as string]: i }}>
+          {principles.map((p) => (
+            <li key={p.title} className="border-t border-fg py-6">
               <p className="text-[1.25rem] font-bold tracking-[-0.02em]">{p.title}</p>
               <p className="mt-2 max-w-[46ch] text-fg-2">{p.text}</p>
             </li>

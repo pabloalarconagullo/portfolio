@@ -74,13 +74,12 @@ export default function Home() {
           ],
         }}
       />
-
-      <div className="read-progress" aria-hidden="true" />
       <Hero />
 
       <Section
         id="proyectos"
         theme="night"
+        align="split"
         title="Trabajo seleccionado"
         intro={
           <nav aria-label="Proyectos destacados">
@@ -89,7 +88,7 @@ export default function Home() {
               {featuredProjects.map((p) => (
                 <li key={p.slug} className="border-b border-line">
                   <Link href={`/#${p.slug}`} className="group flex min-h-11 items-center gap-2.5 py-2 font-semibold">
-                    <span aria-hidden="true" className="h-px w-3 bg-lime transition-[width] duration-300 group-hover:w-6" />
+                    <span aria-hidden="true" className="h-px w-3 bg-current transition-[width] duration-300 group-hover:w-6" />
                     <span className="group-hover:text-accent">{p.title}</span>
                   </Link>
                 </li>
@@ -105,7 +104,7 @@ export default function Home() {
         <section aria-labelledby="mas-proyectos-titulo" className="theme-paper sheet pb-24 pt-20 md:pb-32 md:pt-28">
           <div className="shell">
             <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-              <h2 id="mas-proyectos-titulo" data-split="lines" className="t-h3 max-w-[16ch]">
+              <h2 id="mas-proyectos-titulo" className="t-h3 max-w-[16ch]">
                 Y {rest.length} proyectos más
               </h2>
               <Link href="/proyectos" className="btn btn-ghost btn-sm">
@@ -130,10 +129,10 @@ export default function Home() {
       >
         <div className="shell">
           <div className="mb-14 md:mb-20">
-            <h2 id="contacto-titulo" data-split="lines" className="t-h2 max-w-[14ch]">
+            <h2 id="contacto-titulo" className="t-h2 max-w-[14ch]">
               {site.contact.title}
             </h2>
-            <p data-reveal="" className="t-lead mt-8 max-w-[52ch]">
+            <p className="t-lead mt-8 max-w-[52ch]">
               {site.contact.intro}
             </p>
           </div>

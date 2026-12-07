@@ -195,7 +195,7 @@ test("movimiento reducido: sin animaciones de entrada ni scroll suave", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const styles = await page.evaluate(() => ({
-    hero: getComputedStyle(document.querySelector(".hero-fade")!).animationName,
+    hero: getComputedStyle(document.querySelector(".hero-title")!).animationName,
     scroll: getComputedStyle(document.documentElement).scrollBehavior,
   }));
   expect(styles).toEqual({ hero: "none", scroll: "auto" });
@@ -276,15 +276,30 @@ test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimient
   const html = page.locator("html");
   await expect(html).toHaveAttribute("data-motion", "");
   await expect(html).toHaveClass(/\blenis\b/);
-  // Los títulos divididos se restauran al terminar: el DOM vuelve a ser el de React.
-  await page.locator("#servicios-titulo").scrollIntoViewIfNeeded();
-  await expect(page.locator("#servicios-titulo div")).toHaveCount(0, { timeout: 5000 });
+  // El único gesto automático: el titular abre su anchura al cargar (en escritorio).
+  expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("hero-open");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("lo resuelve");
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(html).not.toHaveAttribute("data-motion", "");
   await expect(html).not.toHaveClass(/\blenis\b/);
+  expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+});
+
+test("portada: la captura cambia al recorrer la lista de trabajos con ratón o teclado", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const hero = page.locator("section[aria-labelledby='hero-titulo']");
+  const rows = hero.locator(".hero-row");
+  await expect(rows).toHaveCount(3);
+  await expect(rows.nth(0)).toHaveAttribute("data-active", "");
+  await rows.nth(1).hover();
+  await expect(hero.locator(".hero-shot-img").nth(1)).toHaveAttribute("data-active", "");
+  await expect(hero.locator(".hero-shot-img[data-active]")).toHaveCount(1);
+  await rows.nth(2).focus();
+  await expect(hero.locator(".hero-shot-img").nth(2)).toHaveAttribute("data-active", "");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/Del problema real a la herramienta que lo resuelve\./);
 });
 
 test("servicios: pestañas con teclado en escritorio y acordeón en móvil", async ({ page }) => {
@@ -312,10 +327,10 @@ test("servicios: pestañas con teclado en escritorio y acordeón en móvil", asy
 
 test("proyectos destacados: seis, con captura y caso de estudio", async ({ page }) => {
   await page.goto("/");
-  const stages = page.locator("#proyectos a[data-cursor]");
+  const stages = page.locator("#proyectos a.stage");
   await expect(stages).toHaveCount(6);
   for (const slug of ["a-pie-de-tierra", "pdf-studio", "trading-simulator-pro", "graduado-social-red", "jarvis", "pabloku"]) {
-    await expect(page.locator(`#proyectos a[data-cursor][href='/proyectos/${slug}']`)).toHaveCount(1);
+    await expect(page.locator(`#proyectos a.stage[href='/proyectos/${slug}']`)).toHaveCount(1);
   }
 });
 
