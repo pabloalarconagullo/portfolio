@@ -945,28 +945,25 @@ body {
   }
 }
 
-/* Al pasar el ratón por una pantalla: sube, se acerca un poco, se enmarca en el color de acento
-   y la web de dentro se acerca despacio; las otras dos se apagan.
+/* Al pasar el ratón por una pantalla: se levanta (--lift) y deja ver más página por debajo, se
+   enmarca en el color de acento y las otras dos se apagan. La fila reserva arriba el hueco de la
+   subida (sin cambiar cómo se ve en reposo) para que la pantalla no se corte al levantarse.
    Usa transform y filter (la entrada anima translate y opacity) para no pisarse con ella.
    Solo con ratón y sin «reducir movimiento». */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .hero-screens {
-    padding-top: 1.25rem;
-    height: calc(clamp(9rem, 22vw, 21rem) + 1.25rem);
-    margin-top: calc(clamp(3rem, 6vw, 5rem) - 1.25rem);
+    --lift: clamp(2rem, 4.5vw, 4.5rem);
+    padding-top: calc(var(--lift) + 0.25rem);
+    height: calc(clamp(9rem, 22vw, 21rem) + var(--lift) + 0.25rem);
+    margin-top: max(0.5rem, calc(clamp(3rem, 6vw, 5rem) - var(--lift) - 0.25rem));
   }
 
   .hero-screen {
     transform-origin: 50% 0;
     transition:
-      transform 600ms var(--ease-out),
+      transform 700ms var(--ease-out),
       box-shadow 400ms var(--ease-out),
       filter 400ms var(--ease-out);
-  }
-
-  .hero-screen img {
-    transform-origin: 50% 0;
-    transition: transform 1200ms var(--ease-out);
   }
 
   .hero-screens:hover .hero-screen {
@@ -976,14 +973,10 @@ body {
   .hero-screens .hero-screen:hover {
     z-index: 1;
     filter: none;
-    transform: translateY(-1rem) scale(1.03);
+    transform: translateY(calc(-1 * var(--lift)));
     box-shadow:
       0 0 0 2px var(--lime),
       0 30px 60px -30px rgb(0 0 0 / 0.9);
-  }
-
-  .hero-screen:hover img {
-    transform: scale(1.06);
   }
 }
 
