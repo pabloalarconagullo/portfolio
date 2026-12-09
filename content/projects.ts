@@ -15,7 +15,6 @@ import reaccionInversaShot from "@/assets/projects/reaccion-inversa.png";
 import webBodaShot from "@/assets/projects/web-boda.png";
 
 // Capturas a 2× (scripts/capturas*.mjs, 01-12-2026).
-import aPieDeTierraPortada from "@/assets/projects/a-pie-de-tierra/portada.webp";
 import aPieDeTierraLabranza from "@/assets/projects/a-pie-de-tierra/labranza.webp";
 import aPieDeTierraVendimia from "@/assets/projects/a-pie-de-tierra/vendimia.webp";
 import aPieDeTierraCrianza from "@/assets/projects/a-pie-de-tierra/crianza.webp";
@@ -168,21 +167,20 @@ export const projects: Project[] = [
     ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "GSAP", "Lenis", "Motion", "Resend"],
     notes: [
-      { text: "La cifra se calcula en el navegador: no se envía ningún dato.", at: { x: 74, y: 41 } },
+      { text: "La calculadora de despido hace la cuenta en el navegador: no se envía ningún dato." },
       {
-        text: "Tramo de 45 días antes del 12/02/2012 y topes de 720 y 1.260 días (art. 56 y DT 11.ª ET).",
-        at: { x: 81.5, y: 31 },
+        text: "Tramo de 45 días antes del 12/02/2012 y topes de 720 y 1.260 días (art. 56 y DT 11.ª ET)."
       },
-      { text: "Debajo, el resultado con su desglose: antigüedad computada, salario diario y días de indemnización.", at: { x: 27.5, y: 75 } },
+      { text: "El resultado sale con su desglose: antigüedad computada, salario diario y días de indemnización." },
       { text: "El botón «Revisar mi caso contigo» abre el formulario con el asunto «Despido» ya elegido." },
     ],
     image: {
-      src: pabloAlarconCalculadora,
-      alt: "Calculadora de indemnización por despido de la web con datos de ejemplo: tipo de despido, fechas y salario a la izquierda, una calculadora en 3D con la cifra y la curva de días a la derecha y, debajo, la indemnización estimada con su desglose.",
+      src: pabloAlarconInicio,
+      alt: "Portada de la web profesional: el titular «Tus derechos laborales, en buenas manos», la presentación de los servicios, los botones «Cuéntame tu caso» y «Llámame» y mi foto a la derecha.",
     },
     links: [{ label: "Visitar la web", href: "https://pablo-alarcon.vercel.app" }],
     gallery: [
-      { src: pabloAlarconInicio, alt: "Portada de la web profesional: «Tus derechos laborales, en buenas manos», con mi foto.", caption: "Portada." },
+      { src: pabloAlarconCalculadora, alt: "Calculadora de indemnización por despido con datos de ejemplo: tipo de despido, fechas y salario a la izquierda, una calculadora en 3D con la cifra y la curva de días a la derecha y, debajo, la indemnización estimada con su desglose.", caption: "Calculadora de despido, con datos de ejemplo." },
       { src: pabloAlarconQueHago, alt: "Asistente «¿Qué hago con mi caso?»: tres preguntas para orientar plazos y siguiente paso.", caption: "Asistente «¿Qué hago con mi caso?»." },
       { src: pabloAlarconNomina, alt: "Traductor de nómina: se marcan los conceptos del recibo y se explica cada uno.", caption: "Traductor de nómina." },
       { src: pabloAlarconMovil, alt: "Portada de la web profesional en el móvil.", caption: "Versión móvil.", mobile: true },
@@ -209,23 +207,21 @@ export const projects: Project[] = [
     stack: ["Astro", "TypeScript", "GSAP", "ScrollTrigger", "Lenis", "Canvas", "Cloudflare Workers"],
     notes: [
       {
-        text: "Escenas fijadas con GSAP ScrollTrigger y scroll suave con Lenis: todo se puede recorrer hacia atrás.",
-        at: { x: 30, y: 60 },
+        text: "Escenas fijadas con GSAP ScrollTrigger y scroll suave con Lenis: todo se puede recorrer hacia atrás."
       },
-      { text: "Versión en inglés completa, con hreflang entre cada pareja de páginas.", at: { x: 93.5, y: 4 } },
+      { text: "Versión en inglés completa, con hreflang entre cada pareja de páginas." },
       { text: "El vino que cae en la copa se dibuja en canvas según el tiempo de vertido: caída, volumen y ondas." },
       { text: "Sitio estático: sin servidor, cookies ni analítica, y con cabeceras de seguridad propias." },
     ],
     image: {
-      src: aPieDeTierraPortada,
-      alt: "Portada de la web de A Pie de Tierra: vista del valle con encinas bajo un cielo nublado, el titular «Todo empieza a pie de tierra», el sello redondo de la bodega y el menú de vinos, viña, galería y contacto.",
+      src: aPieDeTierraVinos,
+      alt: "Página «Los vinos» de A Pie de Tierra: fichas de El Surco, El Surco Blanco y Fuerza Bruta con cada botella sobre una ilustración, sus sellos de puntuación Parker y la zona de cada vino.",
     },
     links: [],
     gallery: [
       { src: aPieDeTierraLabranza, alt: "Escena «Labranza» de la portada: la cepa dibujada crece con el scroll junto a una foto de la viña.", caption: "La viña crece con el scroll: cada escena es un momento del año." },
       { src: aPieDeTierraVendimia, alt: "Escena «Con el fresco» de la portada: vendimia al amanecer con un tractor cargado de cajas de uva.", caption: "Vendimia: fotos de la bodega a pantalla completa." },
       { src: aPieDeTierraCrianza, alt: "Escena de bodega: la cifra «6–8 meses» de crianza en roble francés y castaño asturiano sobre fondo color vino.", caption: "Tipografía de gran formato para los datos de la bodega." },
-      { src: aPieDeTierraVinos, alt: "Página «Los vinos» con las botellas de la bodega y sus puntuaciones.", caption: "Fichas de cada vino con descarga en PDF." },
       { src: aPieDeTierraMovil, alt: "Portada de A Pie de Tierra en el móvil.", caption: "Versión móvil.", mobile: true },
     ],
     credit: "Fotografías, etiquetas y logotipos: Bodega A Pie de Tierra S.L.",

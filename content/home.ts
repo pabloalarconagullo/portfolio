@@ -63,7 +63,7 @@ export const homeHero = {
     // Capturas altas (960 × 1200, ventana de 1440 px): al pasar el ratón la pantalla se levanta
     // y enseña la parte de la página que queda por debajo.
     { src: "/hero/bar.webp", label: "Casa Ventura, bar" },
-    { src: "/hero/a-pie-de-tierra.webp", label: "A Pie de Tierra, bodega" },
+    { src: "/hero/a-pie-de-tierra-vinos.webp", label: "A Pie de Tierra, bodega: sus vinos" },
     { src: "/hero/peluqueria.webp", label: "Estudio Alba, peluquería" },
   ],
 } as const;
