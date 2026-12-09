@@ -945,6 +945,48 @@ body {
   }
 }
 
+/* Al pasar el ratón por una pantalla: sube, se acerca un poco, se enmarca en el color de acento
+   y la web de dentro se acerca despacio; las otras dos se apagan.
+   Usa transform y filter (la entrada anima translate y opacity) para no pisarse con ella.
+   Solo con ratón y sin «reducir movimiento». */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .hero-screens {
+    padding-top: 1.25rem;
+    height: calc(clamp(9rem, 22vw, 21rem) + 1.25rem);
+    margin-top: calc(clamp(3rem, 6vw, 5rem) - 1.25rem);
+  }
+
+  .hero-screen {
+    transform-origin: 50% 0;
+    transition:
+      transform 600ms var(--ease-out),
+      box-shadow 400ms var(--ease-out),
+      filter 400ms var(--ease-out);
+  }
+
+  .hero-screen img {
+    transform-origin: 50% 0;
+    transition: transform 1200ms var(--ease-out);
+  }
+
+  .hero-screens:hover .hero-screen {
+    filter: brightness(0.6) saturate(0.8);
+  }
+
+  .hero-screens .hero-screen:hover {
+    z-index: 1;
+    filter: none;
+    transform: translateY(-1rem) scale(1.03);
+    box-shadow:
+      0 0 0 2px var(--lime),
+      0 30px 60px -30px rgb(0 0 0 / 0.9);
+  }
+
+  .hero-screen:hover img {
+    transform: scale(1.06);
+  }
+}
+
 .home-band {
   background: var(--lime);
   color: var(--ink);
