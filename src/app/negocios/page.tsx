@@ -119,12 +119,12 @@ export default function NegociosPage() {
               className={`neg-plan flex flex-col rounded-[1.5rem] p-7 md:p-9 ${plan.featured ? "bg-volt text-white" : "bg-night-2 ring-1 ring-white/10"}`}
             >
               <h3 className="text-[1.5rem] font-extrabold">{plan.name}</h3>
-              <p className={plan.featured ? "text-white/85" : "text-fg-2"}>{plan.description}</p>
+              <p className={plan.featured ? "text-white" : "text-fg-2"}>{plan.description}</p>
               <p className="num mt-6">
                 <span className="text-[3rem] font-extrabold leading-none">{formatPrice(plan)}</span>{" "}
                 <span className="font-semibold">{plan.per ? `/${plan.per} ` : ""}+ IVA</span>
               </p>
-              <p className={`num mt-2 text-sm ${plan.featured ? "text-white/85" : "text-fg-2"}`}>
+              <p className={`num mt-2 text-sm ${plan.featured ? "text-white" : "text-fg-2"}`}>
                 {formatPriceWithVat(plan)}
                 {plan.per && `/${plan.per}`} con IVA incluido{plan.time && !plan.per ? ` · Plazo: ${plan.time}` : ""}
               </p>

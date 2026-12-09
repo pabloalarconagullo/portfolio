@@ -31,11 +31,11 @@ const area = (pts: readonly (readonly [number, number])[], base: number) =>
   `${line(pts)}L${pts[pts.length - 1][0].toFixed(1)} ${base}L${pts[0][0].toFixed(1)} ${base}Z`;
 
 const C = {
-  main: "#1f6b52",
-  accent: "#e0a800",
-  soft: "#f2c230",
-  grid: "#e6e2d6",
-  text: "#4f5f58",
+  main: "#14213d",
+  accent: "#e4572e",
+  soft: "#ff7a59",
+  grid: "#e8e3d9",
+  text: "#555d70",
   blue: "#3b6fb6",
   violet: "#7a5bb5",
 };
@@ -98,7 +98,7 @@ function Dashboard() {
           <g key={k.label}>
             <rect x={x} y="4" width="122" height="66" rx="8" fill="#fff" stroke={C.grid} />
             <text x={x + 12} y="24" fontSize="11" fill={C.text}>{k.label}</text>
-            <text x={x + 12} y="40" fontSize="14" fontWeight="700" fill="#10221d">{k.value}</text>
+            <text x={x + 12} y="40" fontSize="14" fontWeight="700" fill="#111a30">{k.value}</text>
             <path className="chart-line" pathLength={1} d={line(spark)} fill="none" stroke={k.color} strokeWidth="1.8" />
           </g>
         );

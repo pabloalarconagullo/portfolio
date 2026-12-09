@@ -17,19 +17,19 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
-          background: "#123029",
+          background: "#14213d",
           color: "#ffffff",
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 28, fontWeight: 700 }}>
-          <div style={{ width: 16, height: 16, borderRadius: 16, background: "#f2c230" }} />
+          <div style={{ width: 16, height: 16, borderRadius: 16, background: "#ff7a59" }} />
           {site.role ?? displayName}
         </div>
         <div style={{ fontSize: 76, fontWeight: 800, lineHeight: 1, letterSpacing: -3, maxWidth: 900 }}>
           {site.hero.headline}
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end" }}>
-          <div style={{ fontSize: 120, fontWeight: 900, letterSpacing: -6, lineHeight: 0.8, color: "#1f6b52" }}>
+          <div style={{ fontSize: 120, fontWeight: 900, letterSpacing: -6, lineHeight: 0.8, color: "#ff7a59" }}>
             {displayName}
           </div>
         </div>

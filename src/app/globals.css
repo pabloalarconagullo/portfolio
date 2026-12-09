@@ -6,19 +6,19 @@
    El ultramar es la marca y la acción; la lima es solo una señal (foco, selección, hover del
    botón principal). Cada proyecto destacado aporta su propio color, sacado de su interfaz. */
 :root {
-  --night: #123029;
-  --night-2: #1a3d35;
-  --night-3: #24503f;
-  --paper: #f4f1e8;
+  --night: #14213d;
+  --night-2: #1c2c4f;
+  --night-3: #283a63;
+  --paper: #f6f3ee;
   --white: #ffffff;
-  --ink: #10221d;
-  --muted: #4f5f58;
-  --mist: #c3d1c2;
-  --rule: #dcd8c9;
-  --volt: #1f6b52;
-  --volt-deep: #17543f;
-  --volt-soft: #f2c230;
-  --lime: #f2c230;
+  --ink: #111a30;
+  --muted: #555d70;
+  --mist: #b9c2d8;
+  --rule: #e0dbd1;
+  --volt: #c2410c;
+  --volt-deep: #9a3412;
+  --volt-soft: #ff7a59;
+  --lime: #ff7a59;
   --header-h: 4.5rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
@@ -30,7 +30,7 @@
   --fg: var(--ink);
   --fg-2: var(--muted);
   --line: var(--rule);
-  --line-strong: #bdb8a6;
+  --line-strong: #c2bcb0;
   --surface: var(--white);
   --accent-text: var(--volt);
   --focus: var(--volt);
@@ -54,7 +54,7 @@
   --fg: var(--ink);
   --fg-2: var(--muted);
   --line: var(--rule);
-  --line-strong: #bdb8a6;
+  --line-strong: #c2bcb0;
   --surface: var(--white);
   --accent-text: var(--volt);
   --focus: var(--volt);
@@ -360,7 +360,7 @@ body {
     border-radius: 0.6rem;
     background: var(--white);
     box-shadow:
-      0 0 0 1px rgb(16 34 29 / 0.08),
+      0 0 0 1px rgb(17 26 48 / 0.08),
       0 30px 60px -24px rgb(6 20 16 / 0.55);
   }
 
@@ -650,7 +650,7 @@ body {
 
 /* ── Cabecera ───────────────────────────────────────────────────────────── */
 .dock {
-  background: rgb(18 48 41 / 0.88);
+  background: rgb(20 33 61 / 0.88);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   box-shadow:
