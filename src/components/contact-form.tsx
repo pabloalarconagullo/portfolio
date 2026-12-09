@@ -66,6 +66,7 @@ export function ContactForm({
 
   return (
     <form ref={formRef} action={action} className="flex flex-col gap-6" noValidate>
+      <p className="text-fg-2">Solo hacen falta tu nombre, tu correo y tu caso. Lo demás puedes dejarlo en blanco.</p>
       {(state.status === "not_configured" || state.status === "error") && (
         <div ref={resultRef} tabIndex={-1} role="alert" className="rounded-[1.25rem] border border-line-strong bg-surface p-5">
           <p className="font-semibold">
@@ -147,7 +148,7 @@ export function ContactForm({
         {budgets.length > 0 && (
           <Choices legend="Presupuesto aproximado" name="presupuesto" options={budgets} value={values.presupuesto} />
         )}
-        <Field id={fieldId("plazo")} label="Plazo" optional>
+        <Field id={fieldId("plazo")} label="Plazo">
           <Select id={fieldId("plazo")} name="plazo" options={timelines} value={values.plazo} />
         </Field>
       </div>
@@ -215,13 +216,11 @@ export function ContactForm({
 function Field({
   id,
   label,
-  optional,
   error,
   children,
 }: {
   id: string;
   label: string;
-  optional?: boolean;
   error?: string;
   children: React.ReactNode;
 }) {
@@ -229,7 +228,6 @@ function Field({
     <div>
       <label htmlFor={id} className="mb-2 block font-semibold">
         {label}
-        {optional && <span className="font-normal text-fg-2"> (opcional)</span>}
       </label>
       {children}
       {error && <FieldError id={`${id}-error`} text={error} />}
@@ -265,7 +263,7 @@ function Choices({ legend, name, options, value }: { legend: string; name: strin
     // La clave reaplica el valor devuelto por el servidor tras un envío con errores.
     <fieldset key={value ?? ""}>
       <legend className="mb-3 font-semibold">
-        {legend} <span className="font-normal text-fg-2">(opcional)</span>
+        {legend}
       </legend>
       <div className="flex flex-wrap gap-2">
         {options.map((o) => (
