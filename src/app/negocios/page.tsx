@@ -30,9 +30,9 @@ export default function NegociosPage() {
       >
         <div className="shell grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-x-8">
           <div className="lg:col-span-5">
-            <h1 className="t-h2 max-w-[16ch]">{negocios.headline}</h1>
-            <p className="t-lead mt-5 max-w-[44ch] lg:mt-7">{negocios.intro}</p>
-            <div className="mt-8 hidden lg:block">
+            <h1 className="neg-in t-h2 max-w-[16ch]" style={{ "--i": 0 } as React.CSSProperties}>{negocios.headline}</h1>
+            <p className="neg-in t-lead mt-5 max-w-[44ch] lg:mt-7" style={{ "--i": 1 } as React.CSSProperties}>{negocios.intro}</p>
+            <div className="neg-in mt-8 hidden lg:block" style={{ "--i": 2 } as React.CSSProperties}>
               <ContactButtons lime />
             </div>
           </div>
@@ -46,10 +46,10 @@ export default function NegociosPage() {
       </header>
 
       <Section id="que-hago" sheet title="Qué hago">
-        <ol className="grid gap-5 md:grid-cols-3">
+        <ol className="grid gap-5 md:grid-cols-3" data-reveal="neg-cards">
           {negocios.services.map((s, i) => (
-            <li key={s.title} className="rounded-[1.5rem] p-7 ring-1 ring-line md:p-8">
-              <p className="num text-fg-2">{String(i + 1).padStart(2, "0")}</p>
+            <li key={s.title} className="neg-card rounded-[1.5rem] p-7 ring-1 ring-line md:p-8" style={{ "--i": i } as React.CSSProperties}>
+              <p className="neg-card-n num text-fg-2">{String(i + 1).padStart(2, "0")}</p>
               <h3 className="mt-3 text-[1.35rem] font-bold">{s.title}</h3>
               <p className="mt-3 text-fg-2">{s.text}</p>
             </li>
@@ -63,18 +63,18 @@ export default function NegociosPage() {
         title="Ejemplos por sector"
         intro="Cuatro webs de negocios inventados para que veáis cómo quedaría la vuestra. Abridlas en el móvil: funcionan."
       >
-        <ul className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
-          {negocios.examples.map((ex) => (
-            <li key={ex.slug}>
+        <ul className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4" data-reveal="neg-phones">
+          {negocios.examples.map((ex, i) => (
+            <li key={ex.slug} style={{ "--i": i } as React.CSSProperties}>
               <a href={`/ejemplos/${ex.slug}`} className="group block">
-                <span className="block overflow-hidden rounded-[1.4rem] ring-1 ring-line">
+                <span className="neg-phone block overflow-hidden rounded-[1.4rem] ring-1 ring-line">
                   <Image
                     src={`/ejemplos/capturas/${ex.slug}.webp`}
                     alt={`Web de ejemplo de ${ex.name} en el móvil`}
                     width={780}
                     height={1688}
                     sizes="(min-width: 64rem) 22vw, 45vw"
-                    className="h-auto w-full transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-1 motion-reduce:transition-none"
+                    className="neg-phone-img h-auto w-full"
                   />
                 </span>
                 <span className="t-label mt-4 block">{ex.sector}</span>
@@ -90,15 +90,17 @@ export default function NegociosPage() {
         <ul className="grid gap-8 md:grid-cols-2">
           {work.map((p) =>
             p?.image ? (
-              <li key={p.slug}>
+              <li key={p.slug} data-reveal="neg-work">
                 <Link href={`/proyectos/${p.slug}`} className="group block">
-                  <Image
-                    src={p.image.src}
-                    alt={p.image.alt}
-                    placeholder="blur"
-                    sizes="(min-width: 48rem) 45vw, calc(100vw - 2.5rem)"
-                    className="h-auto w-full rounded-[1.25rem] ring-1 ring-line"
-                  />
+                  <span className="neg-work-frame block overflow-hidden rounded-[1.25rem] ring-1 ring-line">
+                    <Image
+                      src={p.image.src}
+                      alt={p.image.alt}
+                      placeholder="blur"
+                      sizes="(min-width: 48rem) 45vw, calc(100vw - 2.5rem)"
+                      className="neg-work-img h-auto w-full"
+                    />
+                  </span>
                   <h3 className="mt-4 text-[1.25rem] font-bold group-hover:underline">{p.title}</h3>
                   <p className="mt-1 text-fg-2">{p.summary}</p>
                 </Link>
@@ -109,11 +111,12 @@ export default function NegociosPage() {
       </Section>
 
       <Section id="precios-negocios" theme="night" sheet title="Precios" intro="Precio cerrado, con el total con IVA a la vista.">
-        <ul className="grid gap-4 lg:grid-cols-3">
-          {plans.map((plan) => (
+        <ul className="grid gap-4 lg:grid-cols-3" data-reveal="neg-plans">
+          {plans.map((plan, i) => (
             <li
               key={plan.id}
-              className={`flex flex-col rounded-[1.5rem] p-7 md:p-9 ${plan.featured ? "bg-volt text-white" : "bg-night-2 ring-1 ring-white/10"}`}
+              style={{ "--i": i } as React.CSSProperties}
+              className={`neg-plan flex flex-col rounded-[1.5rem] p-7 md:p-9 ${plan.featured ? "bg-volt text-white" : "bg-night-2 ring-1 ring-white/10"}`}
             >
               <h3 className="text-[1.5rem] font-extrabold">{plan.name}</h3>
               <p className={plan.featured ? "text-white/85" : "text-fg-2"}>{plan.description}</p>
@@ -126,8 +129,10 @@ export default function NegociosPage() {
                 {plan.per && `/${plan.per}`} con IVA incluido{plan.time && !plan.per ? ` · Plazo: ${plan.time}` : ""}
               </p>
               <ul className={`mt-6 flex flex-col gap-2 border-t pt-6 ${plan.featured ? "border-white/25" : "border-white/10"}`}>
-                {plan.features.map((f) => (
-                  <li key={f}>✓ {f}</li>
+                {plan.features.map((f, j) => (
+                  <li key={f} className="neg-feature" style={{ "--j": j } as React.CSSProperties}>
+                    <span aria-hidden="true" className="neg-check">✓</span> {f}
+                  </li>
                 ))}
               </ul>
             </li>
@@ -138,10 +143,10 @@ export default function NegociosPage() {
 
       <Section id="como-trabajamos" sheet title="Cómo trabajamos">
         <div className="grid gap-12 lg:grid-cols-2">
-          <ol className="flex flex-col gap-6">
+          <ol className="flex flex-col gap-6" data-reveal="neg-steps">
             {negocios.steps.map((s, i) => (
-              <li key={s.title} className="flex gap-4">
-                <span aria-hidden="true" className="num grid size-9 shrink-0 place-items-center rounded-full bg-volt font-bold text-white">
+              <li key={s.title} className="neg-step flex gap-4" style={{ "--i": i } as React.CSSProperties}>
+                <span aria-hidden="true" className="neg-step-n num grid size-9 shrink-0 place-items-center rounded-full bg-volt font-bold text-white">
                   {i + 1}
                 </span>
                 <p className="pt-1.5">
@@ -152,9 +157,9 @@ export default function NegociosPage() {
           </ol>
           <div>
             <h3 className="t-label">Lo que garantizo</h3>
-            <ul className="mt-5 flex flex-col gap-3">
-              {negocios.guarantees.map((g) => (
-                <li key={g.title}>
+            <ul className="mt-5 flex flex-col gap-3" data-reveal="neg-list">
+              {negocios.guarantees.map((g, i) => (
+                <li key={g.title} className="neg-guarantee" style={{ "--i": i } as React.CSSProperties}>
                   <strong>{g.title}:</strong> <span className="text-fg-2">{g.text}</span>
                 </li>
               ))}
@@ -164,7 +169,9 @@ export default function NegociosPage() {
       </Section>
 
       <Section id="hablamos" theme="night" sheet title={negocios.cta.title} intro={negocios.cta.text} hideMobileCta>
-        <ContactButtons lime />
+        <div data-reveal="neg-cta">
+          <ContactButtons lime />
+        </div>
         {site.email && (
           <p className="mt-8 text-fg-2">
             {site.channels.find((c) => c.href.startsWith("tel:"))?.value} · <a href={`mailto:${site.email}`} className="link-line">{site.email}</a>
