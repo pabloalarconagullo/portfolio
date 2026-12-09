@@ -58,14 +58,14 @@ function Growth() {
   const months = ["ene", "abr", "jul", "oct", "ene"];
   return (
     <>
-      <text x={x0} y="18" fontSize="12" fontWeight="600" fill={C.text}>Impresiones y clics en Google</text>
+      <text x={x0} y="18" fontSize="14" fontWeight="600" fill={C.text}>Impresiones y clics en Google</text>
       <Grid x0={x0} y0={y0} w={w} h={h} />
       <path className="chart-fill" d={area(imp, y0 + h)} fill={C.soft} fillOpacity="0.35" />
       <path className="chart-line" pathLength={1} d={line(imp)} fill="none" stroke={C.accent} strokeWidth="2" />
       <path className="chart-fill" d={area(clicks, y0 + h)} fill={C.main} fillOpacity="0.12" />
       <path className="chart-line" pathLength={1} d={line(clicks)} fill="none" stroke={C.main} strokeWidth="2" />
       {months.map((m, i) => (
-        <text key={i} x={x0 + (i * w) / 4} y={y0 + h + 20} fontSize="11" fill={C.text} textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"}>
+        <text key={i} x={x0 + (i * w) / 4} y={y0 + h + 20} fontSize="13" fill={C.text} textAnchor={i === 0 ? "start" : i === 4 ? "end" : "middle"}>
           {m}
         </text>
       ))}
@@ -97,7 +97,7 @@ function Dashboard() {
         return (
           <g key={k.label}>
             <rect x={x} y="4" width="122" height="66" rx="8" fill="#fff" stroke={C.grid} />
-            <text x={x + 12} y="24" fontSize="11" fill={C.text}>{k.label}</text>
+            <text x={x + 12} y="24" fontSize="13" fill={C.text}>{k.label}</text>
             <text x={x + 12} y="40" fontSize="14" fontWeight="700" fill="#111a30">{k.value}</text>
             <path className="chart-line" pathLength={1} d={line(spark)} fill="none" stroke={k.color} strokeWidth="1.8" />
           </g>
@@ -137,11 +137,11 @@ function Keywords() {
   ];
   return (
     <>
-      <text x={x0} y="16" fontSize="12" fontWeight="600" fill={C.text}>Palabras clave posicionadas, por intención</text>
+      <text x={x0} y="16" fontSize="14" fontWeight="600" fill={C.text}>Palabras clave posicionadas, por intención</text>
       {lines.map((l, i) => (
-        <g key={l.label} transform={`translate(${x0 + i * 92} 26)`}>
+        <g key={l.label} transform={`translate(${x0 + i * 96} 26)`}>
           <rect width="8" height="8" rx="2" fill={l.color} />
-          <text x="13" y="8" fontSize="11" fill={C.text}>{l.label}</text>
+          <text x="13" y="8" fontSize="13" fill={C.text}>{l.label}</text>
         </g>
       ))}
       <Grid x0={x0} y0={y0} w={w} h={h} />
