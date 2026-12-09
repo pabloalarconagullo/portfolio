@@ -9,12 +9,12 @@
   --night: #14213d;
   --night-2: #1c2c4f;
   --night-3: #283a63;
-  --paper: #f6f3ee;
+  --paper: #f3f5f9;
   --white: #ffffff;
   --ink: #111a30;
   --muted: #555d70;
   --mist: #b9c2d8;
-  --rule: #e0dbd1;
+  --rule: #dde2ea;
   --volt: #c2410c;
   --volt-deep: #9a3412;
   --volt-soft: #ff7a59;
@@ -30,7 +30,7 @@
   --fg: var(--ink);
   --fg-2: var(--muted);
   --line: var(--rule);
-  --line-strong: #c2bcb0;
+  --line-strong: #b8c0cd;
   --surface: var(--white);
   --accent-text: var(--volt);
   --focus: var(--volt);
@@ -54,7 +54,7 @@
   --fg: var(--ink);
   --fg-2: var(--muted);
   --line: var(--rule);
-  --line-strong: #c2bcb0;
+  --line-strong: #b8c0cd;
   --surface: var(--white);
   --accent-text: var(--volt);
   --focus: var(--volt);
