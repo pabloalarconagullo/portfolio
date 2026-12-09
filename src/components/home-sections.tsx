@@ -115,7 +115,7 @@ export function HomeTypes() {
           </div>
         </li>
       </ul>
-      <p className="mt-8 max-w-[80ch] text-sm text-fg-2">
+      <p className="mt-8 max-w-[65ch] text-sm text-fg-2">
         {pricing.taxNote} {pricing.terms.join(" ")}
       </p>
     </Section>
