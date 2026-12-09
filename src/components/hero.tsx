@@ -1,8 +1,7 @@
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
 import { homeHero } from "@content/home";
-import { getProject } from "@content/projects";
 import { site } from "@content/site";
 
 /**
@@ -16,12 +15,7 @@ import { site } from "@content/site";
 export function Hero() {
   const phone = site.channels.find((c) => c.href.startsWith("tel:"));
   const headline = homeHero.lines.join(" ");
-  type Screen = { key: string; src: StaticImageData | string; label: string };
-  const screens = homeHero.screens.flatMap((s): Screen[] => {
-    if ("src" in s) return [{ key: s.label, src: s.src, label: s.label }];
-    const p = getProject(s.project);
-    return p?.image ? [{ key: s.label, src: p.image.src, label: s.label }] : [];
-  });
+  const screens = homeHero.screens;
 
   return (
     <section aria-labelledby="hero-titulo" className="hero theme-night overflow-hidden">
@@ -76,13 +70,13 @@ export function Hero() {
       {/* Tres webs reales o de ejemplo en pantallas; decorativas (están enlazadas más abajo). */}
       <div className="hero-screens" aria-hidden="true">
         {screens.map((s, i) => (
-          <figure key={s.key} className={`hero-screen ${i === 1 ? "hero-screen-main" : ""}`}>
+          <figure key={s.label} className={`hero-screen ${i === 1 ? "hero-screen-main" : ""}`}>
             <span className="hero-browser-bar">
               <i />
               <i />
               <i />
             </span>
-            <Image src={s.src} alt="" {...(typeof s.src === "string" ? { width: 1200, height: 750 } : {})} sizes={i === 1 ? "(min-width: 64rem) 40vw, 90vw" : "30vw"} priority={i === 1} className="block h-auto w-full" />
+            <Image src={s.src} alt="" width={960} height={1200} sizes={i === 1 ? "(min-width: 64rem) 40vw, 90vw" : "30vw"} priority={i === 1} className="block h-auto w-full" />
             <figcaption>{s.label}</figcaption>
           </figure>
         ))}

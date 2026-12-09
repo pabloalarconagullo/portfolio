@@ -60,9 +60,11 @@ export const homeHero = {
   checks: ["Presupuesto cerrado antes de empezar", "Te respondo en menos de 24 h laborables, sin compromiso"],
   /** Capturas de escritorio de la fila de pantallas (la del centro, más grande). */
   screens: [
-    { src: "/ejemplos/capturas/bar-escritorio.webp", label: "Casa Ventura, bar" },
-    { project: "a-pie-de-tierra", label: "A Pie de Tierra, bodega" },
-    { src: "/ejemplos/capturas/peluqueria-escritorio.webp", label: "Estudio Alba, peluquería" },
+    // Capturas altas (960 × 1200, ventana de 1440 px): al pasar el ratón la pantalla se levanta
+    // y enseña la parte de la página que queda por debajo.
+    { src: "/hero/bar.webp", label: "Casa Ventura, bar" },
+    { src: "/hero/a-pie-de-tierra.webp", label: "A Pie de Tierra, bodega" },
+    { src: "/hero/peluqueria.webp", label: "Estudio Alba, peluquería" },
   ],
 } as const;
 
