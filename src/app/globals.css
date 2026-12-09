@@ -718,6 +718,13 @@ body {
     opacity: 1 !important;
     translate: none !important;
     clip-path: none !important;
+    scale: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  [data-reveal]::after,
+  [data-reveal] *::before {
+    scale: none !important;
   }
 }
 
@@ -1166,11 +1173,196 @@ body {
   color: var(--ink);
 }
 
+/* Botón oscuro sobre la tarjeta amarilla. Al pasar el ratón sube el verde de acento con el texto
+   en blanco (antes subía blanco y, como esta regla va fuera de @layer y gana a .btn:hover, el
+   texto seguía blanco: blanco sobre blanco). */
 .btn-ink {
   background-color: var(--ink);
   color: #fff;
-  --btn-fill: #fff;
-  --btn-fill-ink: var(--ink);
+  --btn-fill: var(--volt);
+  --btn-fill-ink: #fff;
+}
+
+.btn-ink:hover {
+  color: #fff;
+}
+
+/* ── Movimiento en precios, «Lo que llevan todas mis webs» y pasos ───────
+   Entradas al llegar (data-reveal + RevealObserver: sin JS o con «reducir movimiento» todo se ve
+   quieto) y respuestas al pasar el ratón. Los checks se dibujan (pathLength=1). */
+.included-item {
+  position: relative;
+}
+
+.included-item::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--line);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Tipos de web: la fila sube por partes, la imagen se destapa de izquierda a derecha y la lista
+     de lo que incluye va apareciendo punto a punto con su check dibujándose. */
+  html[data-reveal-ready] [data-reveal="row"] > * {
+    transition:
+      opacity 700ms var(--ease-out),
+      translate 800ms var(--ease-out),
+      clip-path 900ms var(--ease-io),
+      transform 600ms var(--ease-out),
+      box-shadow 400ms;
+  }
+
+  html[data-reveal-ready] [data-reveal="row"] > :nth-child(2) {
+    transition-delay: 90ms, 90ms, 0ms, 0ms, 0ms;
+  }
+
+  html[data-reveal-ready] [data-reveal="row"] > :nth-child(4) {
+    transition-delay: 260ms, 260ms, 0ms, 0ms, 0ms;
+  }
+
+  html[data-reveal-ready] [data-reveal="row"][data-pending] > * {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+
+  html[data-reveal-ready] [data-reveal="row"] .home-type-img {
+    clip-path: inset(0 0 0 0 round 0.6rem);
+  }
+
+  html[data-reveal-ready] [data-reveal="row"][data-pending] .home-type-img {
+    clip-path: inset(0 100% 0 0 round 0.6rem);
+  }
+
+  html[data-reveal-ready] [data-reveal="row"][data-pending] > .home-type-features {
+    opacity: 1;
+    translate: none;
+  }
+
+  html[data-reveal-ready] [data-reveal="row"] .home-type-features > li {
+    transition:
+      opacity 500ms var(--ease-out),
+      translate 600ms var(--ease-out);
+    transition-delay: calc(200ms + var(--j, 0) * 70ms);
+  }
+
+  html[data-reveal-ready] [data-reveal="row"][data-pending] .home-type-features > li {
+    opacity: 0;
+    translate: -0.75rem 0;
+  }
+
+  html[data-reveal-ready] [data-reveal] .check-path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 500ms var(--ease-out) calc(380ms + var(--j, var(--i, 0)) * 70ms);
+  }
+
+  html[data-reveal-ready] [data-reveal][data-pending] .check-path {
+    stroke-dashoffset: 1;
+  }
+
+  /* Lo que llevan todas: cada garantía sube (la columna derecha un poco después) y su raya de
+     abajo se traza de izquierda a derecha. */
+  html[data-reveal-ready] [data-reveal="item"] {
+    transition:
+      opacity 700ms var(--ease-out),
+      translate 800ms var(--ease-out);
+    transition-delay: calc(var(--i, 0) * 140ms);
+  }
+
+  html[data-reveal-ready] [data-reveal="item"][data-pending] {
+    opacity: 0;
+    translate: 0 1.25rem;
+  }
+
+  html[data-reveal-ready] [data-reveal="item"]::after {
+    transition:
+      scale 1000ms var(--ease-io) calc(200ms + var(--i, 0) * 140ms),
+      background-color 300ms,
+      height 300ms;
+  }
+
+  html[data-reveal-ready] [data-reveal="item"][data-pending]::after {
+    scale: 0 1;
+  }
+
+  /* Pasos: los números saltan uno tras otro, la línea que los une se va trazando y el texto
+     de cada paso sube detrás de su número. */
+  html[data-reveal-ready] [data-reveal="steps"] .home-step-n {
+    transition:
+      scale 600ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(var(--i, 0) * 180ms),
+      opacity 300ms ease-out calc(var(--i, 0) * 180ms),
+      transform 300ms var(--ease-out),
+      background-color 250ms,
+      border-color 250ms,
+      color 250ms;
+  }
+
+  html[data-reveal-ready] [data-reveal="steps"][data-pending] .home-step-n {
+    scale: 0.3;
+    opacity: 0;
+  }
+
+  html[data-reveal-ready] [data-reveal="steps"] > li > :not(.home-step-n) {
+    transition:
+      opacity 600ms var(--ease-out),
+      translate 700ms var(--ease-out);
+    transition-delay: calc(150ms + var(--i, 0) * 180ms);
+  }
+
+  html[data-reveal-ready] [data-reveal="steps"][data-pending] > li > :not(.home-step-n) {
+    opacity: 0;
+    translate: 0 1rem;
+  }
+
+  html[data-reveal-ready] [data-reveal="steps"] > li::before {
+    transform-origin: left;
+    transition: scale 500ms var(--ease-io) calc(250ms + var(--i, 0) * 180ms);
+  }
+
+  html[data-reveal-ready] [data-reveal="steps"][data-pending] > li::before {
+    scale: 0 1;
+  }
+}
+
+/* Al pasar el ratón (solo con ratón y sin «reducir movimiento»). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-type {
+    transition: background-color 300ms;
+  }
+
+  .home-type:hover {
+    background-color: color-mix(in srgb, var(--lime) 8%, var(--bg));
+  }
+
+  .home-type:hover .home-type-img {
+    transform: translateY(-4px) rotate(-1.5deg) scale(1.05);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 18px 30px -18px rgb(0 0 0 / 0.45);
+  }
+
+  .included-item svg {
+    transition: transform 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .included-item:hover svg {
+    transform: scale(1.35) rotate(-8deg);
+  }
+
+  .included-item:hover::after {
+    height: 2px;
+    background-color: var(--lime);
+  }
+
+  .home-steps > li:hover .home-step-n {
+    transform: scale(1.15);
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--ink);
+  }
 }
 
 /* Acordeón: el + gira a × al abrir. */

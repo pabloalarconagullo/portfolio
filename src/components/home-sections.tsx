@@ -16,7 +16,7 @@ import { StrategyChart } from "./strategy-charts";
 function Check({ className = "" }: { className?: string }) {
   return (
     <svg aria-hidden="true" viewBox="0 0 16 16" className={`mt-[0.3em] size-4 shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="m3 8.5 3.2 3L13 4.5" />
+      <path className="check-path" pathLength={1} d="m3 8.5 3.2 3L13 4.5" />
     </svg>
   );
 }
@@ -69,15 +69,15 @@ export function HomeTypes() {
     <Section id="precios" theme="white" align="split" title="Tipos de web y precios" intro="Estos son los encargos más habituales, con lo que incluye cada uno y su precio cerrado. Si no tienes claro cuál te conviene, lo vemos juntos en la primera llamada.">
       <ul className="home-types">
         {rows.map(({ plan, image, text }) => (
-          <li key={plan.id} className="home-type">
+          <li key={plan.id} className="home-type" data-reveal="row">
             <Image src={image} alt="" width={1200} height={750} sizes="(min-width: 64rem) 10rem, 40vw" className="home-type-img" />
             <div>
               <h3 className="t-h4">{plan.name}</h3>
               <p className="mt-2 max-w-[38ch] text-[0.97rem] text-fg-2">{text}</p>
             </div>
             <ul className="home-type-features">
-              {plan.features.map((f) => (
-                <li key={f} className="flex gap-2.5">
+              {plan.features.map((f, j) => (
+                <li key={f} className="flex gap-2.5" style={{ "--j": j } as React.CSSProperties}>
                   <Check className="text-volt" />
                   {f}
                 </li>
@@ -100,7 +100,7 @@ export function HomeTypes() {
             </div>
           </li>
         ))}
-        <li className="home-type">
+        <li className="home-type" data-reveal="row">
           <Image src={homeCustom.image} alt="" width={1200} height={750} sizes="(min-width: 64rem) 10rem, 40vw" className="home-type-img" />
           <div>
             <h3 className="t-h4">{homeCustom.name}</h3>
@@ -174,8 +174,8 @@ export function HomeIncluded() {
           <p className="mt-6 max-w-[40ch] text-fg-2">{homeIncluded.text}</p>
         </div>
         <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
-          {homeIncluded.items.map((it) => (
-            <li key={it.title} className="flex gap-3 border-b border-line py-6">
+          {homeIncluded.items.map((it, i) => (
+            <li key={it.title} className="included-item flex gap-3 py-6" data-reveal="item" style={{ "--i": i % 2 } as React.CSSProperties}>
               <Check className="text-lime" />
               <div>
                 <h3 className="text-[1.1rem] font-bold">{it.title}</h3>
@@ -193,9 +193,9 @@ export function HomeIncluded() {
 export function HomeSteps() {
   return (
     <Section id="proceso" theme="paper" sheet align="split" title="Cómo hago tu web, paso a paso" intro="Desde la primera llamada hasta que la web está publicada, sabes en qué fase estamos y qué necesito de ti en cada momento.">
-      <ol className="home-steps">
+      <ol className="home-steps" data-reveal="steps">
         {homeSteps.map((s, i) => (
-          <li key={s.title}>
+          <li key={s.title} style={{ "--i": i } as React.CSSProperties}>
             <span aria-hidden="true" className={`home-step-n num ${i === homeSteps.length - 1 ? "is-last" : ""}`}>
               {i + 1}
             </span>
@@ -222,6 +222,7 @@ export function HomeAbout() {
               src={photo}
               alt={`${site.name ?? "Pablo"} en su puesto de trabajo, con camisa azul clara, delante de dos monitores con código.`}
               placeholder="blur"
+              quality={90}
               sizes="(min-width: 64rem) 55vw, 100vw"
               className="aspect-[4/3] h-auto w-full object-cover object-[50%_30%]"
             />
