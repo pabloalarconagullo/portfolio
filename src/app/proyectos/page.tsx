@@ -12,6 +12,14 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  const rows = visibleProjects.map(({ slug, title, summary, kinds, image }) => ({
+    slug,
+    title,
+    summary,
+    kinds,
+    image: image && { src: image.src.src, width: image.src.width, height: image.src.height },
+  }));
+
   return (
     <PageTransition>
       <header className="theme-night pb-24 pt-[calc(var(--header-h)+3rem)] md:pb-32 md:pt-[calc(var(--header-h)+4.5rem)]">
@@ -24,7 +32,7 @@ export default function ProjectsPage() {
       </header>
       <div className="theme-paper sheet pb-24 pt-14 md:pt-20">
         <div className="shell">
-          <ProjectIndex projects={visibleProjects} headingLevel={2} />
+          <ProjectIndex projects={rows} headingLevel={2} />
         </div>
       </div>
     </PageTransition>

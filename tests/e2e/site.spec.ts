@@ -7,6 +7,17 @@ async function sitemapPages(request: APIRequestContext) {
   return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
 }
 
+/** Direcciones `mailto:` que la página intenta abrir (el navegador de pruebas no tiene programa de correo). */
+async function watchMailto(page: Page) {
+  const opened: string[] = [];
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Page.enable");
+  cdp.on("Page.frameRequestedNavigation", (e) => {
+    if (e.url.startsWith("mailto:")) opened.push(e.url);
+  });
+  return opened;
+}
+
 /** Recorre la página para que se monten las capas que dependen de la posición. */
 async function settle(page: Page) {
   await page.evaluate(async () => {
@@ -150,30 +161,58 @@ test("filtro de proyectos por tipo", async ({ page }) => {
   await expect(rows).toHaveCount(total);
 });
 
-test("formulario: valida, conserva datos y no finge el envío sin credenciales", async ({ page }) => {
-  test.skip(!!process.env.RESEND_API_KEY, "Con credenciales reales este test enviaría un correo.");
+test("formulario: valida, abre el correo con el mensaje escrito y no dice que se ha enviado", async ({ page }) => {
   await page.goto("/contacto?proyecto=pabloku");
+  const opened = await watchMailto(page);
   await expect(page.getByText("Quieres algo como")).toBeVisible();
 
   await page.getByRole("button", { name: "Pedir presupuesto" }).click();
-  await expect(page.locator("p[id$='-error']")).toHaveCount(4);
+  await expect(page.locator("p[id$='-error']")).toHaveCount(2);
   await expect(page.getByLabel("Nombre")).toBeFocused();
   await expect(page.getByLabel("Nombre")).toHaveAttribute("aria-invalid", "true");
+  expect(opened).toEqual([]);
 
   await page.getByLabel("Nombre").fill("Persona de prueba");
-  await page.getByLabel("Correo").fill("persona@example.com");
+  await page.getByRole("radio", { name: "Herramientas a medida" }).check({ force: true });
   await page.getByLabel("Plazo").selectOption("Lo antes posible");
-  await page.getByLabel("Cuéntame tu caso").fill("Necesito una herramienta para ordenar documentos.");
-  await page.getByRole("checkbox").check();
+  await page.getByLabel("Cuéntame tu caso").fill("Necesito ordenar documentos & facturas.\nCon tildes: está, año.");
   await page.getByRole("button", { name: "Pedir presupuesto" }).click();
 
-  await expect(page.locator("form [role=alert]")).toContainText("no se ha enviado nada");
-  await expect(page.getByText("Mensaje enviado")).toHaveCount(0);
+  await expect.poll(() => opened.length).toBe(1);
+  const mail = new URL(opened[0]);
+  expect(mail.pathname).toBe("contacto@graduadosocialred.es");
+  const query = new Map(mail.search.slice(1).split("&").map((p) => p.split("=").map(decodeURIComponent) as [string, string]));
+  expect(query.get("subject")).toBe("Solicitud de presupuesto: Persona de prueba");
+  expect(query.get("body")).toBe(
+    [
+      "Nombre: Persona de prueba",
+      "Qué necesito: Herramientas a medida",
+      "Plazo: Lo antes posible",
+      "Quiero algo como: Caso Dodi",
+      "",
+      "Necesito ordenar documentos & facturas.",
+      "Con tildes: está, año.",
+    ].join("\r\n"),
+  );
+
+  // El aviso dice que falta enviarlo, ofrece salida si no se abre nada y no se pierde lo escrito.
+  const notice = page.locator("form [role=status]");
+  await expect(notice).toContainText("Falta un paso");
+  await expect(notice.getByRole("link", { name: "abre el correo" })).toHaveAttribute("href", opened[0]);
+  await expect(page.locator("main")).not.toContainText(/Mensaje enviado|no está conectado/);
   await expect(page.getByLabel("Nombre")).toHaveValue("Persona de prueba");
-  await expect(page.getByLabel("Plazo")).toHaveValue("Lo antes posible");
 
   await page.getByRole("button", { name: "Quitar referencia" }).click();
   await expect(page.getByText("Quieres algo como")).toHaveCount(0);
+});
+
+test("formulario: un mensaje largo se abre entero en el correo", async ({ page }) => {
+  await page.goto("/contacto");
+  await page.getByLabel("Nombre").fill("Persona de prueba");
+  await page.getByLabel("Cuéntame tu caso").fill("Una web con tildes, según mi opinión. ".repeat(60));
+  await page.getByRole("button", { name: "Pedir presupuesto" }).click();
+  const href = await page.getByRole("link", { name: "abre el correo" }).getAttribute("href");
+  expect(href!.length).toBeLessThan(2000);
 });
 
 test("referencia desconocida en ?proyecto= se ignora", async ({ page }) => {
@@ -271,11 +310,10 @@ test("un plan antiguo en la URL no rompe el formulario", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Pedir presupuesto" })).toBeVisible();
 });
 
-test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimiento»", async ({ page }) => {
+test("movimiento: scroll suave y titular activos, ausentes con «reducir movimiento»", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   const html = page.locator("html");
-  await expect(html).toHaveAttribute("data-motion", "");
   await expect(html).toHaveClass(/\blenis\b/);
   // El único gesto automático: el titular abre su anchura al cargar (en escritorio).
   expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("hero-open");
@@ -283,7 +321,6 @@ test("animaciones GSAP: activas con movimiento, ausentes con «reducir movimient
 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await expect(html).not.toHaveAttribute("data-motion", "");
   await expect(html).not.toHaveClass(/\blenis\b/);
   expect(await page.locator("#hero-titulo").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
 });
@@ -358,36 +395,57 @@ test("escaparate: todas las webs con filtro por tipo y «Ver las N»", async ({ 
   expect(broken).toBe(0);
 });
 
-test("portada: tipos de web, lo que incluye cada web y webs publicadas reales", async ({ page }) => {
+test("portada: tipos de web, lo que incluye cada web y trabajos sin decir que todos están publicados", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#precios h3")).toHaveText(["Web básica", "Web completa", "Mantenimiento", "Aplicación a medida"]);
   await expect(page.locator("#incluido h3")).toHaveCount(6);
-  await expect(page.locator("section[aria-label='Webs publicadas'] li")).toContainText(["A Pie de Tierra"]);
+  await expect(page.locator("section[aria-label='Webs para negocios'] li")).toContainText(["A Pie de Tierra"]);
+  await expect(page.locator("main")).not.toContainText(/webs publicadas/i);
   // Nada inventado: ni reseñas ni valoraciones.
   await expect(page.locator("main")).not.toContainText(/opiniones de clientes|valoraciones|★/i);
 });
 
-test("revisión gratuita: pide la web, valida la dirección y no finge el envío", async ({ page }) => {
-  test.skip(!!process.env.RESEND_API_KEY, "Con credenciales reales este test enviaría un correo.");
+test("revisión gratuita: pide la web, valida la dirección y abre el correo", async ({ page }) => {
   await page.goto("/#revision");
+  const opened = await watchMailto(page);
   const form = page.locator("#revision form");
   const send = form.getByRole("button", { name: "Pedir la revisión gratis" });
   await send.click();
-  await expect(form.locator("p[id$='-error']")).toHaveCount(4);
+  await expect(form.locator("p[id$='-error']")).toHaveCount(2);
   await expect(form.getByLabel("Tu web")).toBeFocused();
 
   await form.getByLabel("Tu web").fill("esto no es una web");
   await form.getByLabel("Nombre").fill("Persona de prueba");
-  await form.getByLabel("Correo").fill("persona@example.com");
-  await form.getByRole("checkbox").check();
   await send.click();
   await expect(form.getByLabel("Tu web")).toHaveAttribute("aria-invalid", "true");
   await expect(form).toContainText("minegocio.es");
+  expect(opened).toEqual([]);
 
   await form.getByLabel("Tu web").fill("www.minegocio.es/carta");
   await send.click();
-  await expect(form.locator("[role=alert]")).toContainText("no se ha enviado nada");
-  await expect(form.getByLabel("Nombre")).toHaveValue("Persona de prueba");
+  await expect.poll(() => opened.length).toBe(1);
+  expect(opened[0]).toContain("mailto:contacto@graduadosocialred.es?subject=");
+  expect(decodeURIComponent(opened[0])).toContain("Web: www.minegocio.es/carta");
+  await expect(form.getByRole("status")).toContainText("Falta un paso");
+});
+
+test("páginas legales: datos completos, sin marcas de pendiente ni de texto provisional", async ({ page }) => {
+  for (const path of ["/aviso-legal", "/privacidad"]) {
+    await page.goto(path);
+    const main = page.locator("main");
+    await expect(main).toContainText("Pablo Alarcón Agulló");
+    await expect(main).toContainText("Av. Juan Carlos I, 03202 Elche");
+    await expect(main).not.toContainText(/pendiente|provisional/i);
+  }
+});
+
+test("móvil: no descarga la librería de scroll suave y la portada no pasa de 16 pantallas", async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await page.goto("/", { waitUntil: "networkidle" });
+  await expect(page.locator("html")).not.toHaveClass(/\blenis\b/);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight / 844)).toBeLessThan(16);
+  await context.close();
 });
 
 test("formulario: el tipo de proyecto y el presupuesto se conservan tras un error", async ({ page }) => {

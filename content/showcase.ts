@@ -1,12 +1,11 @@
-import type { StaticImageData } from "next/image";
-
 import { negocios } from "./negocios";
 import { visibleProjects } from "./projects";
+import type { ShowcaseItem } from "./showcase-categories";
 
 /**
  * Escaparate de la portada: todas las webs y aplicaciones en un solo sitio, con filtro.
  *
- * - Webs de negocio: proyectos reales publicados para negocios y profesionales.
+ * - Webs de negocio: webs hechas para negocios y profesionales (no todas están publicadas: no digas que lo están).
  * - Ejemplos por sector: las webs de ejemplo de public/ejemplos (negocios ficticios).
  * - Aplicaciones: el resto de proyectos con captura (herramientas, apps móviles, juegos…).
  *
@@ -14,34 +13,18 @@ import { visibleProjects } from "./projects";
  * negocio, añade su `slug` a `businessSlugs`.
  */
 
-export type ShowcaseCategory = "negocio" | "ejemplo" | "aplicacion";
+/** Webs de negocios y profesionales, en este orden. */
+const businessSlugs = ["a-pie-de-tierra", "cym-web", "pablo-alarcon", "graduado-social-red"];
 
-export const showcaseCategories: { id: ShowcaseCategory; label: string }[] = [
-  { id: "negocio", label: "Webs de negocio" },
-  { id: "ejemplo", label: "Ejemplos por sector" },
-  { id: "aplicacion", label: "Aplicaciones" },
-];
-
-export type ShowcaseItem = {
-  id: string;
-  title: string;
-  category: ShowcaseCategory;
-  /** Una línea: qué es. */
-  summary: string;
-  href: string;
-  image: StaticImageData | { src: string; width: number; height: number };
-  alt: string;
-};
-
-/** Webs reales de negocios y profesionales, en este orden. */
-const businessSlugs = ["a-pie-de-tierra", "cym-web", "pablo-alarcon", "graduado-social-red", "web-boda"];
+/** Solo ruta y medidas: la miniatura borrosa de cada captura engordaría el HTML de la portada. */
+const size = ({ src, width, height }: ShowcaseItem["image"]) => ({ src, width, height });
 
 const withImage = visibleProjects.filter((p) => !!p.image);
 
 const business: ShowcaseItem[] = businessSlugs.flatMap((slug) => {
   const p = withImage.find((x) => x.slug === slug);
   return p?.image
-    ? [{ id: p.slug, title: p.title, category: "negocio" as const, summary: p.summary, href: `/proyectos/${p.slug}`, image: p.image.src, alt: p.image.alt }]
+    ? [{ id: p.slug, title: p.title, category: "negocio" as const, summary: p.summary, href: `/proyectos/${p.slug}`, image: size(p.image.src), alt: p.image.alt }]
     : [];
 });
 
@@ -63,7 +46,7 @@ const apps: ShowcaseItem[] = withImage
     category: "aplicacion",
     summary: p.summary,
     href: `/proyectos/${p.slug}`,
-    image: p.image!.src,
+    image: size(p.image!.src),
     alt: p.image!.alt,
   }));
 

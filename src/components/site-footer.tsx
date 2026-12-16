@@ -9,7 +9,7 @@ import { navItems } from "@/lib/nav";
  */
 export function SiteFooter() {
   return (
-    <footer className="theme-night relative overflow-hidden border-t border-line pb-28 pt-20 sm:pb-10 md:pt-28">
+    <footer className="theme-night relative overflow-hidden border-t border-line pb-24 pt-14 sm:pb-10 sm:pt-20 md:pt-28">
       <div className="shell">
         <p className="t-lead max-w-[34ch]">¿Tienes un negocio y quieres que te encuentren?</p>
         <Link
@@ -33,7 +33,7 @@ export function SiteFooter() {
         </div>
       </div>
 
-      <div className="shell mt-20 grid gap-10 border-t border-line pt-10 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto]">
+      <div className="shell mt-12 grid gap-10 sm:mt-20 border-t border-line pt-10 md:mt-28 md:grid-cols-[minmax(0,1fr)_auto]">
         <div className="max-w-[30ch]">
           <p className="font-bold">{site.name ?? "Portfolio"}</p>
           <p className="mt-1 text-fg-2">

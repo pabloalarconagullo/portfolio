@@ -6,8 +6,8 @@ botón principal). Una sola familia tipográfica, Archivo variable, usada con su
 normal para leer. El atrevimiento está en el hero: el nombre a todo el ancho y tres ventanas con capturas reales que se
 mueven con el cursor. Cada proyecto destacado lleva el color de su propia interfaz como escenario.
 
-Stack: Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. Animaciones con GSAP (ScrollTrigger y
-SplitText) y scroll suave con Lenis; las entradas sencillas y la entrada del hero son CSS.
+Stack: Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS 4. Las animaciones son CSS; el scroll suave es de
+Lenis y solo se descarga con ratón o trackpad.
 
 ## Comandos
 
@@ -24,7 +24,7 @@ npm run test:e2e   # pruebas de extremo a extremo (compila y arranca producción
 Las pruebas (`tests/e2e/site.spec.ts`, Playwright + axe-core) recorren todas las páginas del sitemap y comprueban:
 errores de consola, red e hidratación; accesibilidad WCAG 2.2 AA en claro y oscuro; SEO básico; enlaces internos;
 desbordamiento horizontal de 320 a 1440 px; menú móvil; botón fijo de móvil; filtros; formulario; teclado;
-servicios (pestañas con teclado y acordeón móvil), proyectos destacados y movimiento reducido. Si defines `RESEND_API_KEY`, la prueba del formulario se salta para no enviar correos.
+servicios (pestañas con teclado y acordeón móvil), proyectos destacados y movimiento reducido.
 
 ## Qué tienes que personalizar
 
@@ -37,7 +37,7 @@ discontinuo, para que no se publique sin querer.
 | `content/site.ts` → `hero` y `about` | Titular, entradilla, descripción para buscadores, frase de «Sobre mí», forma de trabajar y tecnologías. Textos **PROPUESTOS**. |
 | `content/services.ts` | Siete servicios (problema, para quién, qué desarrollo, qué aporta y proyectos que lo demuestran) y los cinco pasos del proceso. Textos **PROPUESTOS**. |
 | `content/projects.ts` | Proyectos. Los textos salen de los README de tus carpetas en `X:\PABLO\PROYECTO` y las capturas de sus propias pruebas o de la app arrancada en local con datos de ejemplo ficticios. Revisa que todo sea publicable. |
-| `src/app/privacidad`, `src/app/aviso-legal` | Textos legales **provisionales**: revísalos antes de publicar. |
+| `src/app/privacidad`, `src/app/aviso-legal` | Textos legales; los datos del titular salen de `site.legal`. Si cambias cómo se recogen datos, cambia también la privacidad. |
 
 ### Proyectos: puntos a revisar antes de publicar
 
@@ -64,25 +64,19 @@ discontinuo, para que no se publique sin querer.
 - `robots.txt` bloquea la indexación y las páginas llevan `noindex`.
 - Las URL absolutas (sitemap, Open Graph, canonical) usan `http://localhost:3000`.
 
-## Integraciones que requieren credenciales
+## Formularios de contacto
 
-**Formulario de contacto (Resend).** Copia `.env.example` a `.env.local` y rellena:
-
-```
-RESEND_API_KEY=...
-CONTACT_TO_EMAIL=tu@correo.es
-CONTACT_FROM_EMAIL="Portfolio <hola@tudominio.es>"   # dominio verificado en Resend
-```
-
-Sin estas variables el formulario **no envía nada**. Valida los datos, dice que el envío no está conectado y ofrece
-abrir el correo con el mensaje ya escrito (si has configurado `site.email`). El envío real con Resend no se ha probado
-porque no hay clave en este equipo.
+Los dos formularios (presupuesto y revisión gratuita) **no envían ni guardan nada**: comprueban los datos y abren el
+programa de correo del visitante con un mensaje ya escrito para `site.email`. No hacen falta claves ni servidor.
+La web nunca dice «enviado»: avisa de que falta pulsar «Enviar» y ofrece copiar el mensaje a quien no tenga programa de
+correo. El texto se compone en `src/lib/contact.ts` y el envío está en `src/components/use-mail-form.tsx`. El mensaje
+se limita a 1.000 caracteres porque algunos programas cortan los enlaces `mailto:` largos.
 
 ## Archivos principales
 
 - `src/app/page.tsx`: portada (hero, proyectos, servicios, proceso, sobre mí, contacto).
 - `src/app/proyectos/page.tsx` y `src/app/proyectos/[slug]/page.tsx`: índice filtrable y caso de cada proyecto.
-- `src/app/contacto/page.tsx` y `src/app/actions.ts`: página de contacto y acción de servidor del formulario.
+- `src/app/contacto/page.tsx` y `src/components/use-mail-form.tsx`: página de contacto y apertura del correo.
 - `src/components/hero.tsx` y `hero-stage.tsx`: primera pantalla y paralaje de las ventanas con el cursor.
 - `src/components/selected-work.tsx`: los seis proyectos destacados (`selectedSlugs` y `tone` en `content/projects.ts`).
 - `src/components/services-explorer.tsx`: servicios en pestañas (escritorio) y acordeón (móvil).
@@ -91,14 +85,10 @@ porque no hay clave en este equipo.
 ## Accesibilidad y rendimiento
 
 - Sin JavaScript la web se lee entera: nada se oculta hasta que el script confirma que puede mostrarlo.
-- Animaciones con GSAP y Lenis (`src/components/motion/`), declaradas con atributos:
-  - `data-split="lines"`: los títulos de sección suben por líneas desde detrás de una máscara. Al terminar se restaura el texto original.
-  - `data-parallax`: el elemento se desplaza más despacio que la página. `data-magnetic`: botones que siguen al puntero.
-    `data-cursor`: la etiqueta «Ver caso» sigue al puntero sobre las capturas.
-  - `data-process`: en escritorio, la línea de tiempo se queda fija mientras el scroll rellena el progreso y enciende
-    cada paso.
-  - Los precios cuentan hasta su importe al aparecer y al cambiar de grupo; la cabecera se aparta al bajar y vuelve
-    al subir; barra de progreso de lectura en la portada y en los casos.
+- Scroll suave con Lenis (`src/components/motion/smooth-scroll.tsx`), solo con ratón o trackpad.
+- `data-stretch`: la firma del pie se ensancha con el scroll (`animation-timeline: view()`, sin JavaScript).
+- Los componentes de navegador no importan `content/projects.ts` ni `content/showcase.ts`: usan `project-kinds.ts` y
+  `showcase-categories.ts`, para no descargar el contenido de todos los proyectos.
 - Animaciones CSS:
   - Los bloques suben al llegar a ellos; las capturas se descubren de abajo arriba con un ligero zoom; los
     principios de «Sobre mí» dibujan su filete. Se controla con
@@ -107,7 +97,7 @@ porque no hay clave en este equipo.
   - Al abrir un caso desde la portada, su captura viaja a la nueva página (View Transitions de React, Chromium,
     Safari y Firefox recientes; en el resto el cambio es normal).
   - Solo se oculta lo que espera fuera de la pantalla: sin JavaScript todo se ve.
-- Con «reducir movimiento» no se carga Lenis ni se ejecuta ninguna animación de GSAP: no hay animaciones de entrada,
+- Con «reducir movimiento» no se carga Lenis: no hay animaciones de entrada,
   trazos animados ni transiciones de página, y el scroll no es suave.
 - Enlace para saltar al contenido, foco visible, menú móvil que se cierra con Esc y devuelve el foco, errores del
   formulario asociados a cada campo.
@@ -124,6 +114,9 @@ Las capturas de los proyectos destacados están a 2× (2880×1800 en escritorio,
   `npx astro preview --host 127.0.0.1 --port 4321` en su carpeta).
 - `node scripts/capturas.mjs trading`: Trading Simulator Pro en su modo local (`npm run dev:local`, datos en memoria y
   precios de prueba). En la unidad de red X: sus workspaces de npm no se instalan: hay que copiar el código a un disco local.
+- `node scripts/capturas.mjs p360`: PROTOCOLOS360, siempre sobre una **copia** (`git archive`) con su propia base de datos
+  vacía y la empresa ficticia de sus pruebas, nunca sobre la instalación de uso diario.
+- `node scripts/capturas.mjs letra`: Letra pequeña, servida como página estática en el puerto 4320.
 - `scripts/capturas-pdf-studio.mjs` (Electron con un perfil temporal y su PDF de ejemplo) y `scripts/capturas-jarvis.mjs`
   (interfaz de JARVIS sin servidor, con respuestas de demostración inventadas).
 

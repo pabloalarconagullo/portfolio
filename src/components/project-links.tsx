@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { kindLabels, type Project } from "@content/projects";
+import { kindLabels } from "@content/project-kinds";
+import type { Project } from "@content/projects";
 
 export function kindsText(project: Project) {
   return project.kinds.map((k) => kindLabels[k]).join(", ");

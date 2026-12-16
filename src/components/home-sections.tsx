@@ -24,7 +24,7 @@ function Check({ className = "" }: { className?: string }) {
 /** Franja de color con los servicios, justo bajo la primera pantalla. */
 export function HomeBand() {
   return (
-    <div className="home-band">
+    <div className="home-band hidden sm:block">
       <p className="sr-only">Servicios:</p>
       <ul className="shell flex flex-wrap items-center justify-center gap-x-5 gap-y-1 py-4 text-[0.95rem] font-semibold">
         {homeBand.map((s, i) => (
@@ -38,16 +38,16 @@ export function HomeBand() {
   );
 }
 
-/** Nombres de webs publicadas (reales), en lugar de logos de clientes. */
+/** Nombres de webs hechas para negocios y profesionales, en lugar de logos de clientes. No todas están publicadas. */
 export function HomeClients() {
   const names = showcase.filter((s) => s.category === "negocio").map((s) => s.title);
   return (
-    <section aria-label="Webs publicadas" className="theme-white border-b border-line">
-      <div className="shell flex flex-col gap-5 py-10 md:flex-row md:items-center md:gap-12">
-        <p className="t-label shrink-0 md:max-w-[12rem]">Algunas webs publicadas para negocios y profesionales</p>
-        <ul className="flex flex-wrap items-center gap-x-10 gap-y-3">
+    <section aria-label="Webs para negocios" className="theme-white border-b border-line">
+      <div className="shell flex flex-col gap-4 py-8 md:flex-row md:py-10 md:items-center md:gap-12">
+        <p className="t-label shrink-0 md:max-w-[12rem]">Algunas webs que he hecho para negocios y profesionales</p>
+        <ul className="flex flex-wrap items-center gap-x-6 gap-y-1.5 md:gap-x-10 md:gap-y-3">
           {names.map((n) => (
-            <li key={n} className="t-wide text-[1.15rem] font-extrabold tracking-[-0.03em] text-fg-2 [--wdth:112]">
+            <li key={n} className="t-wide text-[1rem] font-extrabold tracking-[-0.03em] md:text-[1.15rem] text-fg-2 [--wdth:112]">
               {n}
             </li>
           ))}
@@ -126,7 +126,7 @@ export function HomeTypes() {
 export function HomeStrategy() {
   return (
     <Section id="estrategia" theme="paper" sheet align="split" title={homeStrategy.title} intro={homeStrategy.intro}>
-      <ul className="grid gap-6 md:grid-cols-3 md:gap-5 lg:gap-8">
+      <ul className="strategy-list">
         {homeStrategy.cards.map((c, i) => (
           <li key={c.title} className="strategy-card" style={{ "--i": i } as React.CSSProperties}>
             <div className="strategy-chart-box">
@@ -154,7 +154,7 @@ export function HomeShowcase() {
       sheet
       align="split"
       title="Algunas webs que he diseñado"
-      intro="Webs publicadas para negocios y profesionales, ejemplos por sector que puedes abrir y probar, y las aplicaciones que he programado."
+      intro="Webs para negocios y profesionales, ejemplos por sector que puedes abrir y probar, y las aplicaciones que he programado."
     >
       <Showcase items={showcase} />
     </Section>
@@ -164,8 +164,8 @@ export function HomeShowcase() {
 /** Lo que llevan todas las webs: bloque oscuro con la lista de garantías. */
 export function HomeIncluded() {
   return (
-    <section id="incluido" aria-labelledby="incluido-titulo" className="theme-night sheet pb-24 pt-20 md:pb-32 md:pt-28">
-      <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+    <section id="incluido" aria-labelledby="incluido-titulo" className="theme-night sheet section-pad">
+      <div className="shell grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-4">
           <p className="t-label text-lime">Incluido en todas las webs</p>
           <h2 id="incluido-titulo" className="t-h3 mt-4 max-w-[12ch]">
@@ -175,7 +175,7 @@ export function HomeIncluded() {
         </div>
         <ul className="grid gap-x-10 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
           {homeIncluded.items.map((it, i) => (
-            <li key={it.title} className="included-item flex gap-3 py-6" data-reveal="item" style={{ "--i": i % 2 } as React.CSSProperties}>
+            <li key={it.title} className="included-item flex gap-3 py-4 md:py-6" data-reveal="item" style={{ "--i": i % 2 } as React.CSSProperties}>
               <Check className="text-lime" />
               <div>
                 <h3 className="text-[1.1rem] font-bold">{it.title}</h3>
@@ -214,7 +214,7 @@ export function HomeSteps() {
 /** Sobre mí: foto con cifras debajo y, encima, la tarjeta de acento con el texto. */
 export function HomeAbout() {
   return (
-    <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" className="theme-white sheet pb-24 pt-20 md:pb-32 md:pt-28">
+    <section id="sobre-mi" aria-labelledby="sobre-mi-titulo" className="theme-white sheet section-pad">
       <div className="shell grid gap-10 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-7 lg:col-start-1 lg:row-start-1">
           <figure className="relative overflow-hidden rounded-[1.25rem] bg-night">
@@ -230,7 +230,7 @@ export function HomeAbout() {
               {site.name} · {site.location}
             </figcaption>
           </figure>
-          <dl className="mt-8 grid grid-cols-2 gap-6 border-t-2 border-fg pt-6 sm:grid-cols-4">
+          <dl className="mt-8 hidden grid-cols-4 gap-6 border-t-2 border-fg pt-6 sm:grid">
             {homeAbout.stats.map((s) => (
               <div key={s.label}>
                 <dt className="sr-only">{s.label}</dt>
@@ -273,7 +273,7 @@ export function HomeFaq() {
       <div className="home-faq border-t-2 border-fg">
         {homeFaq.map((f) => (
           <details key={f.q} className="border-b border-line">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-[1.15rem] font-semibold">
+            <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-4 text-[1.05rem] md:py-6 md:text-[1.15rem] font-semibold">
               {f.q}
               <span aria-hidden="true" className="faq-icon" />
             </summary>
@@ -288,13 +288,13 @@ export function HomeFaq() {
 /** Revisión gratuita de la web que ya tiene el negocio. */
 export function HomeReview() {
   return (
-    <section id="revision" aria-labelledby="revision-titulo" className="theme-white sheet pb-24 pt-20 md:pb-32 md:pt-28">
-      <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-x-8">
+    <section id="revision" aria-labelledby="revision-titulo" className="theme-white sheet section-pad">
+      <div className="shell grid gap-8 md:gap-12 lg:grid-cols-12 lg:gap-x-8">
         <div className="lg:col-span-5">
           <h2 id="revision-titulo" className="t-h3 max-w-[18ch]">
             {homeReview.title}
           </h2>
-          <p className="t-lead mt-8 max-w-[44ch]">{homeReview.text}</p>
+          <p className="t-lead mt-5 max-w-[44ch] md:mt-8">{homeReview.text}</p>
         </div>
         <div className="rounded-[0.8rem] bg-surface p-6 ring-1 ring-line sm:p-8 lg:col-span-6 lg:col-start-7">
           <ReviewForm email={site.email} />

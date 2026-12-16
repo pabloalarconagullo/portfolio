@@ -4,7 +4,16 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 
-import { kindLabels, type Project, type ProjectKind } from "@content/projects";
+import { kindLabels, type ProjectKind } from "@content/project-kinds";
+
+/** Solo lo que pinta la lista: el caso completo se queda en el servidor. */
+export type ProjectRow = {
+  slug: string;
+  title: string;
+  summary: string;
+  kinds: ProjectKind[];
+  image?: { src: string; width: number; height: number };
+};
 
 type Filter = ProjectKind | "todos";
 
@@ -13,7 +22,7 @@ type Filter = ProjectKind | "todos";
  * Con ratón, la captura del proyecto aparece flotando junto al cursor; en pantallas pequeñas
  * cada fila lleva su miniatura.
  */
-export function ProjectIndex({ projects, headingLevel = 3 }: { projects: Project[]; headingLevel?: 2 | 3 | 4 }) {
+export function ProjectIndex({ projects, headingLevel = 3 }: { projects: ProjectRow[]; headingLevel?: 2 | 3 | 4 }) {
   const [filter, setFilter] = useState<Filter>("todos");
   const [hovered, setHovered] = useState<string | null>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -84,6 +93,8 @@ export function ProjectIndex({ projects, headingLevel = 3 }: { projects: Project
                 {project.image ? (
                   <Image
                     src={project.image.src}
+                    width={project.image.width}
+                    height={project.image.height}
                     alt=""
                     sizes="6rem"
                     className="row-span-2 aspect-[4/3] w-20 rounded-md object-cover object-top sm:w-24 md:order-3 md:row-span-1 lg:hidden"
@@ -121,6 +132,8 @@ export function ProjectIndex({ projects, headingLevel = 3 }: { projects: Project
                 <Image
                   key={p.slug}
                   src={p.image.src}
+                  width={p.image.width}
+                  height={p.image.height}
                   alt=""
                   sizes="22rem"
                   className={`col-start-1 row-start-1 aspect-[16/10] w-full rounded-xl object-cover object-top shadow-[0_30px_60px_-20px_rgb(8_11_31/0.55)] transition-[opacity,scale,rotate] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
