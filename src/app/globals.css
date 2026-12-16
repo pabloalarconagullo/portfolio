@@ -1502,6 +1502,17 @@ details[open] .faq-icon {
     animation-delay: calc(100ms + var(--i, 0) * 130ms);
   }
 
+  /* El titular solo se mueve, sin fundido: si empieza transparente, tarda más en poder leerse. */
+  h1.neg-in {
+    animation: neg-title-in 900ms var(--ease-out) both;
+  }
+
+  @keyframes neg-title-in {
+    from {
+      translate: 0 1.25rem;
+    }
+  }
+
   header .hero-site-phone {
     animation: neg-phone-in 1100ms var(--ease-out) 550ms both;
   }
