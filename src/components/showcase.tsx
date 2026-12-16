@@ -5,11 +5,13 @@ import Link from "next/link";
 import { useState } from "react";
 import { flushSync } from "react-dom";
 
-import { showcaseCategories, type ShowcaseCategory, type ShowcaseItem } from "@content/showcase";
+import { showcaseCategories, type ShowcaseCategory, type ShowcaseItem } from "@content/showcase-categories";
 
 type Filter = ShowcaseCategory | "todas";
 
 const PAGE = 9;
+/** En el móvil se enseñan menos de entrada: la portada ya es larga. */
+const PAGE_MOBILE = 6;
 
 /**
  * Escaparate: todas las webs y aplicaciones con un filtro por tipo.
@@ -24,6 +26,7 @@ export function Showcase({ items }: { items: ShowcaseItem[] }) {
 
   const filtered = filter === "todas" ? items : items.filter((i) => i.category === filter);
   const shown = expanded ? filtered : filtered.slice(0, PAGE);
+  const collapsed = !expanded && filtered.length > PAGE;
   const count = (f: Filter) => (f === "todas" ? items.length : items.filter((i) => i.category === f).length);
 
   const change = (update: () => void) => {
@@ -36,7 +39,7 @@ export function Showcase({ items }: { items: ShowcaseItem[] }) {
 
   return (
     <div>
-      <div role="group" aria-label="Filtrar por tipo" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Filtrar por tipo" className="-mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:p-0">
         {filters.map((f) => (
           <button
             key={f.id}
@@ -48,7 +51,7 @@ export function Showcase({ items }: { items: ShowcaseItem[] }) {
                 setExpanded(false);
               })
             }
-            className="showcase-filter"
+            className="showcase-filter shrink-0 whitespace-nowrap"
           >
             {f.label} <span className="num">{count(f.id)}</span>
           </button>
@@ -56,12 +59,14 @@ export function Showcase({ items }: { items: ShowcaseItem[] }) {
       </div>
 
       <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 sm:gap-y-12 lg:grid-cols-3" aria-live="polite">
-        {shown.map((item) => (
-          <li key={item.id} style={{ viewTransitionName: `ficha-${item.id}` }}>
+        {shown.map((item, i) => (
+          <li key={item.id} className={collapsed && i >= PAGE_MOBILE ? "max-sm:hidden" : undefined} style={{ viewTransitionName: `ficha-${item.id}` }}>
             <Link href={item.href} className="showcase-card group block">
               <span className="block overflow-hidden rounded-[0.6rem] ring-1 ring-line">
                 <Image
-                  src={item.image}
+                  src={item.image.src}
+                  width={item.image.width}
+                  height={item.image.height}
                   alt={item.alt}
                   sizes="(min-width: 64rem) 30vw, 45vw"
                   className="aspect-[16/10] w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03] motion-reduce:transition-none"

@@ -81,14 +81,14 @@ export default function Home() {
         id="contacto"
         aria-labelledby="contacto-titulo"
         data-hide-mobile-cta=""
-        className="theme-night sheet pb-24 pt-20 md:pb-32 md:pt-28"
+        className="theme-night sheet section-pad"
       >
         <div className="shell">
-          <div className="mb-14 md:mb-20">
+          <div className="mb-9 md:mb-20">
             <h2 id="contacto-titulo" className="t-h2 max-w-[14ch]">
               {site.contact.title}
             </h2>
-            <p className="t-lead mt-8 max-w-[52ch]">
+            <p className="t-lead mt-5 max-w-[52ch] md:mt-8">
               {site.contact.intro}
             </p>
           </div>

@@ -26,7 +26,7 @@ export default function NegociosPage() {
     <PageTransition>
       <header
         data-hide-mobile-cta=""
-        className="theme-night pb-14 pt-[calc(var(--header-h)+1.75rem)] md:pb-24 lg:pt-[calc(var(--header-h)+3.5rem)]"
+        className="overflow-x-clip theme-night pb-14 pt-[calc(var(--header-h)+1.75rem)] md:pb-24 lg:pt-[calc(var(--header-h)+3.5rem)]"
       >
         <div className="shell grid gap-7 lg:grid-cols-12 lg:items-center lg:gap-x-8">
           <div className="lg:col-span-5">
@@ -86,7 +86,7 @@ export default function NegociosPage() {
         </ul>
       </Section>
 
-      <Section id="trabajos" theme="paper" title="Trabajos recientes" intro="Webs reales, publicadas y en uso.">
+      <Section id="trabajos" theme="paper" title="Trabajos recientes" intro="Webs diseñadas y programadas de principio a fin.">
         <ul className="grid gap-8 md:grid-cols-2">
           {work.map((p) =>
             p?.image ? (

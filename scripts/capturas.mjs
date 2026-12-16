@@ -25,6 +25,8 @@ const BASES = {
   apiedetierra: process.env.APT_URL ?? "http://127.0.0.1:4321",
   trading: process.env.TRADING_URL ?? "http://127.0.0.1:5173",
   cym: process.env.CYM_URL ?? "http://127.0.0.1:4318",
+  p360: process.env.P360_URL ?? "http://127.0.0.1:3099",
+  letra: process.env.LETRA_URL ?? "http://127.0.0.1:4320",
 };
 
 /** Rechaza avisos de cookies si aparecen (nunca acepta analítica). */
@@ -198,6 +200,70 @@ const groups = {
       await mob.close();
       return out;
     },
+  },
+  // Local: una COPIA de PROTOCOLOS360 (`git archive`) con su propia base de datos vacía y la empresa ficticia
+  // de sus pruebas (`npx tsx tests/e2e/seed.ts crear demo@protocolos360.invalid`). Nunca la instalación de uso diario.
+  p360: {
+    slug: "protocolos360",
+    local: true,
+    run: async (browser) => {
+      const base = BASES.p360;
+      const out = [];
+      const login = async (device) => {
+        const context = await newContext(browser, device);
+        const r = await context.request.post(`${base}/api/auth/login`, {
+          data: { email: "demo@protocolos360.invalid", password: "PruebaE2E2026" },
+          headers: { origin: base },
+        });
+        if (!r.ok()) throw new Error(`PROTOCOLOS360: acceso ${r.status()}`);
+        return context.newPage();
+      };
+      const shot = async (page, name) => {
+        await page.waitForTimeout(1500);
+        out.push([name, await page.screenshot()]);
+      };
+
+      const page = await login(DESKTOP);
+      await page.goto(`${base}/panel`);
+      const href = await page.locator('a[href^="/panel/documentos/"]').first().getAttribute("href");
+      await page.goto(base + href, { waitUntil: "networkidle" });
+      const generate = page.getByRole("button", { name: "Generar documento" });
+      if (await generate.isVisible().catch(() => false)) await generate.click();
+      await page.getByRole("heading", { name: /Vista previa · versión/ }).waitFor({ timeout: 60_000 });
+      const doc = page.url();
+      await page.evaluate(() => window.scrollTo(0, 0));
+      await shot(page, "documento");
+      await page.goto(`${base}/panel/nuevo`);
+      await shot(page, "catalogo");
+      await page.goto(`${base}/normativa`);
+      await shot(page, "normativa");
+      await page.context().close();
+
+      const phone = await login(MOBILE);
+      await phone.goto(doc);
+      await shot(phone, "movil");
+      await phone.context().close();
+      return out;
+    },
+  },
+  // Local: en adivina-la-norma, `npx serve -l 4320` (es una página estática).
+  letra: {
+    slug: "letra-pequena",
+    local: true,
+    shots: [["partida", DESKTOP, 2], ["movil", MOBILE, 1]].map(([name, device, misses]) => ({
+      name,
+      url: BASES.letra,
+      device,
+      // Partida empezada: unos fallos para que se vean las pistas.
+      before: async (page) => {
+        for (let i = 0; i < misses; i++) {
+          const options = await page.locator("#lista-normas option").evaluateAll((os) => os.map((o) => o.value));
+          await page.locator("#entrada").fill(options[(i * 7 + 3) % options.length]);
+          await page.locator("#boton-comprobar").click();
+        }
+        await page.evaluate(() => document.activeElement?.blur());
+      },
+    })),
   },
   dodi: {
     slug: "pabloku",

@@ -1,39 +1,30 @@
 "use client";
 
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
+import type Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-import "lenis/dist/lenis.css";
-
-gsap.registerPlugin(ScrollTrigger);
-
 /**
- * Scroll suave con Lenis, sincronizado con el reloj de GSAP (un solo requestAnimationFrame)
- * para que las animaciones ligadas al scroll no tiemblen.
- *
- * No se monta con «reducir movimiento». En táctil Lenis deja el scroll nativo.
+ * Scroll suave con Lenis, solo con ratón o trackpad y sin «reducir movimiento». En táctil el
+ * scroll nativo ya es suave, así que el móvil ni siquiera descarga la librería.
  */
 export function SmoothScroll() {
   const lenisRef = useRef<Lenis | null>(null);
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine)").matches) return;
 
-    const lenis = new Lenis({ lerp: 0.1, autoRaf: false });
-    lenisRef.current = lenis;
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
-    lenis.on("scroll", ScrollTrigger.update);
+    let cancelled = false;
+    import("lenis").then(({ default: LenisClass }) => {
+      if (!cancelled) lenisRef.current = new LenisClass({ lerp: 0.1, autoRaf: true });
+    });
 
     // Enlaces a secciones de la portada («/#precios»): desplazamiento suave con Lenis, compensando la cabecera.
     // El menú móvil se queda con el comportamiento normal (cierra el panel al navegar).
     const onClick = (e: MouseEvent) => {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const lenis = lenisRef.current;
+      if (!lenis || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = (e.target as Element).closest<HTMLAnchorElement>("a[href^='/#']");
       if (!link || link.closest("#menu-movil") || window.location.pathname !== "/") return;
       const id = link.getAttribute("href")!.slice(2);
@@ -48,18 +39,16 @@ export function SmoothScroll() {
     window.addEventListener("click", onClick, true);
 
     return () => {
+      cancelled = true;
       window.removeEventListener("click", onClick, true);
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);
 
-  // Página nueva: medidas nuevas para Lenis y para los ScrollTrigger.
+  // Página nueva: medidas nuevas.
   useEffect(() => {
     lenisRef.current?.resize();
-    const id = requestAnimationFrame(() => ScrollTrigger.refresh());
-    return () => cancelAnimationFrame(id);
   }, [pathname]);
 
   return null;

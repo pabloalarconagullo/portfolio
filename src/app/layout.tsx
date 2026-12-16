@@ -3,7 +3,6 @@ import { Archivo } from "next/font/google";
 
 import { displayName, site } from "@content/site";
 import { MobileCta } from "@/components/mobile-cta";
-import { MotionEffects } from "@/components/motion/motion-effects";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SiteFooter } from "@/components/site-footer";
@@ -73,7 +72,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <MobileCta />
         <RevealObserver />
         <SmoothScroll />
-        <MotionEffects />
       </body>
     </html>
   );

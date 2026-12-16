@@ -39,7 +39,7 @@ export function Section({
       id={heading.id}
       aria-labelledby={`${heading.id}-titulo`}
       data-hide-mobile-cta={hideMobileCta ? "" : undefined}
-      className={`${surface} ${sheet ? "sheet" : ""} pb-24 pt-20 md:pb-32 md:pt-28 ${className}`}
+      className={`${surface} ${sheet ? "sheet" : ""} section-pad ${className}`}
     >
       <div className="shell">
         <SectionHeading {...heading} />
@@ -52,7 +52,7 @@ export function Section({
 export function SectionHeading({ id, title, intro, align = "start", variant = "display" }: Heading) {
   if (variant === "label") {
     return (
-      <div className="mb-14 md:mb-20">
+      <div className="mb-9 md:mb-20">
         <h2 id={`${id}-titulo`} className="flex items-center gap-3 text-[1rem] font-semibold">
           <span aria-hidden="true" className="h-px w-10 bg-current" />
           {title}
@@ -83,7 +83,7 @@ export function SectionHeading({ id, title, intro, align = "start", variant = "d
 
   if (align === "split") {
     return (
-      <div className="mb-14 grid gap-10 md:mb-20 lg:grid-cols-12 lg:items-end lg:gap-8">
+      <div className="mb-9 grid gap-5 md:mb-20 md:gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
         <h2 id={`${id}-titulo`} className="t-h2 max-w-[14ch] lg:col-span-6">
           {title}
         </h2>
@@ -94,7 +94,7 @@ export function SectionHeading({ id, title, intro, align = "start", variant = "d
 
   // Título y entradilla en la misma columna: se leen de una vez, en el orden en que se escriben.
   return (
-    <div className="mb-14 md:mb-20">
+    <div className="mb-9 md:mb-20">
       <h2 id={`${id}-titulo`} className="t-h2 max-w-[14ch]">
         {title}
       </h2>

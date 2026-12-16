@@ -29,8 +29,8 @@ export const site = {
   /** Idioma principal del sitio. */
   locale: "es_ES",
 
-  /** Correo de contacto público. Si es `null`, no se ofrece contacto por correo. */
-  email: "contacto@graduadosocialred.es" as string | null,
+  /** Correo de contacto público: es también el destino de los dos formularios. */
+  email: "contacto@graduadosocialred.es",
   /** Otros canales opcionales (WhatsApp, teléfono, agenda de citas…). */
   channels: [
     { label: "Teléfono", href: "tel:+34622957892", value: "622 957 892" },
@@ -119,9 +119,9 @@ export const site = {
     /** Titular de la web (nombre y apellidos o razón social). El aviso legal exige el nombre completo. */
     owner: "Pablo Alarcón Agulló" as string | null,
     /** NIF/NIE del titular. */
-    taxId: null as string | null,
+    taxId: "20084786J" as string | null,
     /** Dirección postal a efectos legales. */
-    address: null as string | null,
+    address: "Av. Juan Carlos I, 03202 Elche (Alicante)" as string | null,
   },
 };
 

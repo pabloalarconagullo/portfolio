@@ -42,15 +42,15 @@ export function Hero() {
                 Llámame · {phone.value}
               </a>
             )}
-            <Link href="/#contacto" className="btn btn-ghost">
+            <Link href="/#contacto" prefetch={false} className="btn btn-ghost">
               Pide presupuesto gratis
             </Link>
           </div>
           <p className="mt-4 flex flex-wrap gap-x-6">
-            <Link href="/#precios" className="link-line py-2 font-semibold">
+            <Link href="/#precios" prefetch={false} className="link-line py-2 font-semibold">
               Ver precios
             </Link>
-            <Link href="/#proyectos" className="link-line py-2 font-semibold">
+            <Link href="/#proyectos" prefetch={false} className="link-line py-2 font-semibold">
               Ver trabajos y ejemplos
             </Link>
           </p>

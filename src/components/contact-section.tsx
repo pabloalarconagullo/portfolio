@@ -3,9 +3,8 @@ import { homeServices } from "@content/home";
 import { site } from "@content/site";
 
 import { ContactForm } from "./contact-form";
-import { Pending } from "./pending";
 
-/** Bloque de contacto: formulario en su tarjeta y, al lado, los canales directos. */
+/** Bloque de contacto: el formulario en su tarjeta y los canales directos, al lado en escritorio y debajo en el móvil. */
 export function ContactBlock({
   reference = null,
   plan = null,
@@ -16,18 +15,24 @@ export function ContactBlock({
 }) {
   return (
     <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <div className="rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-8 lg:order-2 xl:p-12">
+        <ContactForm
+          email={site.email}
+          services={[...homeServices.map((s) => s.title), "Mejorar mi web actual"]}
+          budgets={site.contact.budgets}
+          timelines={site.contact.timelines}
+          reference={reference ? { value: reference.slug, label: reference.title } : null}
+          plan={plan}
+        />
+      </div>
       <aside aria-label="Otras formas de contacto" className="flex flex-col gap-8 lg:order-1">
-        <dl className="flex flex-col gap-6">
-          <div>
+        <dl className="grid grid-cols-2 gap-x-4 gap-y-6 lg:flex lg:flex-col">
+          <div className="col-span-2">
             <dt className="t-label">Correo</dt>
             <dd className="mt-1.5 break-words text-[1.2rem] font-semibold">
-              {site.email ? (
-                <a href={`mailto:${site.email}`} className="link-line">
-                  {site.email}
-                </a>
-              ) : (
-                <Pending what="tu correo" />
-              )}
+              <a href={`mailto:${site.email}`} className="link-line">
+                {site.email}
+              </a>
             </dd>
           </div>
           {site.channels.map((channel) => (
@@ -67,7 +72,7 @@ export function ContactBlock({
             </div>
           )}
         </dl>
-        <ol className="flex flex-col gap-3 border-t border-line pt-6 text-fg-2">
+        <ol className="hidden flex-col gap-3 lg:flex border-t border-line pt-6 text-fg-2">
           <li className="flex gap-3">
             <span aria-hidden="true" className="num font-bold text-fg">1</span>
             Me cuentas el problema con tus palabras.
@@ -77,18 +82,8 @@ export function ContactBlock({
             Te respondo personalmente con preguntas o una primera propuesta.
           </li>
         </ol>
-        <p className="-mt-4 text-sm text-fg-2">Tus datos solo se usan para contestarte.</p>
+        <p className="text-sm lg:-mt-4 text-fg-2">Tus datos solo se usan para contestarte.</p>
       </aside>
-      <div className="rounded-[1.75rem] bg-surface p-6 ring-1 ring-line sm:p-8 lg:order-2 xl:p-12">
-        <ContactForm
-          email={site.email}
-          services={[...homeServices.map((s) => s.title), "Mejorar mi web actual"]}
-          budgets={site.contact.budgets}
-          timelines={site.contact.timelines}
-          reference={reference ? { value: reference.slug, label: reference.title } : null}
-          plan={plan}
-        />
-      </div>
     </div>
   );
 }

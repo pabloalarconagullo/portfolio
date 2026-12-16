@@ -1,5 +1,7 @@
 import type { StaticImageData } from "next/image";
 
+import type { ProjectKind } from "./project-kinds";
+
 import actasShot from "@/assets/projects/actas.png";
 import clasificadorShot from "@/assets/projects/clasificador.png";
 import elementosEsencialesShot from "@/assets/projects/elementos-esenciales.png";
@@ -50,6 +52,12 @@ import pabloAlarconQueHago from "@/assets/projects/pablo-alarcon/que-hago.webp";
 import pabloAlarconNomina from "@/assets/projects/pablo-alarcon/nomina.webp";
 import pabloAlarconMovil from "@/assets/projects/pablo-alarcon/movil.webp";
 import pabloAlarconCalculadora from "@/assets/projects/pablo-alarcon/calculadora.webp";
+import protocolos360Catalogo from "@/assets/projects/protocolos360/catalogo.webp";
+import protocolos360Documento from "@/assets/projects/protocolos360/documento.webp";
+import protocolos360Normativa from "@/assets/projects/protocolos360/normativa.webp";
+import protocolos360Movil from "@/assets/projects/protocolos360/movil.webp";
+import letraPequenaPartida from "@/assets/projects/letra-pequena/partida.webp";
+import letraPequenaMovil from "@/assets/projects/letra-pequena/movil.webp";
 import cymInicio from "@/assets/projects/cym-web/inicio.webp";
 import cymServicio from "@/assets/projects/cym-web/servicio.webp";
 import cymFactura from "@/assets/projects/cym-web/factura.webp";
@@ -69,17 +77,6 @@ import cymMovil from "@/assets/projects/cym-web/movil.webp";
  * - `featured: true` lo destaca en la portada (necesita `image` y estar en `selectedSlugs`).
  * - `notes[].at` coloca la nota sobre la captura (porcentaje desde la esquina superior izquierda).
  */
-
-export type ProjectKind = "web" | "escritorio" | "local" | "pwa" | "juego" | "movil";
-
-export const kindLabels: Record<ProjectKind, string> = {
-  web: "Web",
-  escritorio: "Escritorio",
-  local: "Funciona en local",
-  pwa: "Instalable (PWA)",
-  juego: "Juego",
-  movil: "App móvil",
-};
 
 export type ProjectNote = {
   text: string;
@@ -262,6 +259,40 @@ export const projects: Project[] = [
       { src: pdfStudioOcr, alt: "Panel «OCR»: idiomas del documento, resolución de análisis y páginas con texto.", caption: "OCR local en español e inglés." },
       { src: pdfStudioProteger, alt: "Panel «Proteger»: contraseña de apertura, permisos y redacción.", caption: "Cifrado y permisos." },
       { src: pdfStudioOscuro, alt: "PDF Studio en tema oscuro con el contrato de ejemplo abierto.", caption: "Tema oscuro." },
+    ],
+    visible: true,
+  },
+  {
+    slug: "protocolos360",
+    title: "PROTOCOLOS360",
+    kinds: ["web", "local"],
+    summary: "Genera los protocolos y la documentación laboral de una empresa a partir de un cuestionario, en PDF y Word.",
+    problem:
+      "Una empresa necesita protocolo de acoso, registro retributivo, desconexión digital, plan de igualdad… y cada documento depende de su plantilla, su sector y su convenio. La aplicación pregunta lo necesario y redacta cada documento adaptado, con la normativa citada.",
+    features: [
+      "17 documentos: acoso, LGTBI, desconexión digital, teletrabajo, registro retributivo, plan de igualdad, canal de denuncias…",
+      "Cuestionario guiado que reutiliza los datos de la empresa y se guarda solo",
+      "Diagnóstico de qué documentos son obligatorios para cada empresa y por qué",
+      "Control de calidad de cada documento y comparación entre versiones, palabra a palabra",
+      "PDF con índice y campos rellenables, y Word con los mismos estilos",
+      "Varias empresas y equipos con roles, pensada también para asesorías",
+    ],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "PostgreSQL", "Prisma", "Vitest", "Playwright"],
+    notes: [
+      { text: "Redacta con plantillas jurídicas propias, sin IA: la mejora con Claude es opcional." },
+      { text: "Los preceptos que cita salen del texto consolidado del BOE, y avisa cuando una norma cambia." },
+      { text: "Las respuestas y los documentos se guardan cifrados." },
+      { text: "No sustituye la revisión profesional: un documento no consta como aprobado o firmado sin registrar esa actuación." },
+    ],
+    image: {
+      src: protocolos360Catalogo,
+      alt: "Pantalla «Crear nuevo documento» con una empresa ficticia: catálogo de protocolos, cada uno con su código y una etiqueta que dice si es obligatorio para esa empresa.",
+    },
+    links: [],
+    gallery: [
+      { src: protocolos360Documento, alt: "Documento generado para una empresa ficticia: botones de descarga en PDF y Word, vista previa, estado de tramitación y control de calidad.", caption: "Documento generado, con su control de calidad y su tramitación." },
+      { src: protocolos360Normativa, alt: "Biblioteca normativa: leyes que usa la aplicación, con su estado de vigencia y enlace al texto oficial.", caption: "Biblioteca normativa con enlace al texto oficial." },
+      { src: protocolos360Movil, alt: "Ficha de un documento en el móvil.", caption: "Versión móvil.", mobile: true },
     ],
     visible: true,
   },
@@ -654,6 +685,32 @@ export const projects: Project[] = [
       alt: "Reto del día de Reacción inversa: arriba, cómo acabó el tablero con las bolas y los huecos; abajo, el tablero inicial, donde hay que tocar la bola que se movió.",
     },
     links: [],
+    visible: true,
+  },
+  {
+    slug: "letra-pequena",
+    title: "Letra pequeña",
+    kinds: ["juego", "local"],
+    summary: "Juego diario: adivina a qué norma del BOE pertenece un artículo con palabras tapadas.",
+    problem:
+      "Repasar legislación sin que parezca estudiar: cada día, un artículo real con parte del texto oculto y seis intentos para acertar la norma.",
+    features: [
+      "Un artículo distinto cada día, con 365 ya preparados",
+      "Cada fallo desbloquea una pista nueva: tipo y año, iniciales, número oficial…",
+      "Racha, estadísticas y resultado para compartir",
+      "Enlace a la norma en el BOE para comprobar la respuesta",
+    ],
+    stack: ["JavaScript", "HTML", "CSS", "Node.js"],
+    notes: [
+      { text: "Los textos son fragmentos literales de la legislación consolidada del BOE, descargados con un script." },
+      { text: "Funciona abriendo un archivo: sin servidor ni instalación." },
+    ],
+    image: {
+      src: letraPequenaPartida,
+      alt: "Partida empezada de Letra pequeña: un artículo con palabras tapadas, las pistas desbloqueadas y dos intentos fallidos.",
+    },
+    links: [],
+    gallery: [{ src: letraPequenaMovil, alt: "Partida de Letra pequeña en el móvil.", caption: "Versión móvil.", mobile: true }],
     visible: true,
   },
   {
